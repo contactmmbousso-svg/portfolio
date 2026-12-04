@@ -8,11 +8,11 @@ import { cn } from "@/lib/utils";
 const icones = { briefcase: Briefcase, trophy: Trophy, badge: BadgeCheck };
 
 // Position de chaque carte flottante autour de la photo (inspiration bachirjeeng.netlify.app)
-// La photo étant à gauche, les cartes débordent surtout vers la droite (vers les textes).
+// Cartes placées sur les côtés de la photo, sans cacher le visage (haut-centre de la photo).
 const positionsCartes = [
-  "top-[3%] -right-2 sm:-right-12",
-  "bottom-[6%] -left-2 sm:-left-12",
-  "bottom-[34%] -right-4 sm:-right-14 hidden sm:flex",
+  "bottom-[30%] -left-2 sm:bottom-auto sm:top-[6%] sm:-left-24",
+  "-bottom-2 -right-2 sm:bottom-[6%] sm:-right-16",
+  "bottom-[38%] -right-4 sm:-right-20 hidden sm:flex",
 ];
 
 // Section 1 — Hero (REGLES_DESIGN.md) : photo détourée à gauche, textes à droite
@@ -26,7 +26,7 @@ export async function Hero() {
 
   return (
     <section id="accueil" className="relative overflow-x-clip">
-      <div className="conteneur grid items-center gap-16 py-12 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1fr_1.1fr] lg:py-16">
+      <div className="conteneur grid items-center gap-16 py-12 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1fr_1.4fr] lg:py-16">
         {/* --- Colonne textes --- */}
         <div className="flex flex-col items-start gap-6">
           <p className="animate-in fade-in slide-in-from-bottom-4 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-petit font-medium duration-500">
@@ -75,7 +75,7 @@ export async function Hero() {
         </div>
 
         {/* --- Colonne photo : à gauche sur ordinateur (lg:order-first), sous les textes sur mobile --- */}
-        <div className="animate-in fade-in zoom-in-95 relative mx-auto aspect-[4/5] w-full max-w-[440px] duration-500 lg:order-first">
+        <div className="animate-in fade-in zoom-in-95 relative mx-auto aspect-[4/5] w-full max-w-[300px] duration-500 sm:max-w-[340px] lg:order-first">
           {/* Halo lumineux orange derrière la personne (inspiration Hawra) */}
           <div
             aria-hidden
@@ -108,13 +108,13 @@ export async function Hero() {
               <div
                 key={c.texte}
                 className={cn(
-                  "animer-flottement absolute z-10 flex max-w-[15rem] items-center gap-3 rounded-2xl border bg-card p-3 pr-4 shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--encre),transparent_60%)]",
+                  "animer-flottement absolute z-10 flex max-w-[13rem] items-center gap-2 rounded-2xl border bg-card p-2 pr-4 shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--encre),transparent_60%)]",
                   positionsCartes[i]
                 )}
                 style={{ animationDelay: `${i * -2}s` }}
               >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                  <Icone className="size-5" aria-hidden />
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  <Icone className="size-4" aria-hidden />
                 </span>
                 <span className="flex flex-col leading-tight">
                   <span className="text-[0.75rem] font-bold uppercase tracking-wider text-lien">{c.surTitre}</span>
