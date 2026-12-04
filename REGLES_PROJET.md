@@ -24,7 +24,7 @@
 | Ajout | Pourquoi |
 |-------|----------|
 | `@supabase/ssr` | Méthode officielle pour utiliser Supabase Auth avec Next.js (sessions dans les cookies, côté serveur) |
-| `zod` + `react-hook-form` | Validation des formulaires **côté client et côté serveur** avec les mêmes règles (exigé par la section 7) ; c'est ce que shadcn/ui utilise pour ses formulaires |
+| `zod` + `react-hook-form` | Validation des formulaires **côté client et côté serveur** avec les mêmes règles (exigé par la section 7) ; c'est ce que shadcn/ui utilise pour ses formulaires. Formulaire de contact : seul `zod` est installé (schéma partagé `src/lib/schema-contact.ts` + `useActionState`, méthode officielle Next.js 16) ; `react-hook-form` ne sera ajouté que si les formulaires de l'Admin en ont besoin. |
 | *(aucune bibliothèque)* — bilingue | Méthode **intégrée à Next.js 16** (guide officiel « internationalization ») : adresses `/fr/...` et `/en/...`, dossier `src/app/[lang]`, `src/proxy.ts`, dictionnaires JSON dans `src/i18n/`. `next-intl` abandonné : dépendance en moins, compatible avec le cache de Next.js 16. |
 | *(aucune bibliothèque)* — mode sombre | Méthode **officielle Next.js 16** (guide « preventing-flash-before-hydration ») : script dans `<head>` + `src/lib/theme.ts`. `next-themes` abandonné : il provoquait une erreur React 19 (« script tag while rendering »). |
 | `motion` (ex-Framer Motion) | Animations discrètes inspirées de bachirjeeng.netlify.app, faites pour React, gèrent « réduire les animations » |

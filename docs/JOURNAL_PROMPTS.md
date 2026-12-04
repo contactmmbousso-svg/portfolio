@@ -279,6 +279,27 @@
 - **Résultat final :** `lint` et `build` sans erreur ; aucune erreur dans la console ; pas de défilement horizontal sur mobile.
 - **Commit :** `feat: parcours en scènes datées au mois et salle de cinéma épurée`
 
+### Étape 6 (section 6) — Contact
+- **Date :** 2026-12-04
+- **Prompt initial :**
+  > On passe à l'étape suivante, on continue dans le processus.
+- **Résultat obtenu :**
+  1. Section Contact (dernière de l'accueil) : titre « Parlons de *votre projet* », carte orange avec la disponibilité, l'e-mail (lien), le WhatsApp provisoire, la ville et les réseaux ; formulaire à droite (nom, e-mail, message).
+  2. **Mêmes règles dans le navigateur et sur le serveur** : schéma zod partagé (`src/lib/schema-contact.ts`) ; erreurs en rouge sous chaque champ avec une icône, curseur placé sur le premier champ à corriger, saisie conservée en cas d'erreur.
+  3. Envoi par une **Server Action** (`src/app/[lang]/actions.ts`, fonction exécutée sur le serveur) lue avec `useActionState` (bouton « Envoi en cours… », message de réussite).
+  4. **Anti-spam** (règle de sécurité n°8) : champ piège invisible (honeypot), délai minimal de 3 secondes, 3 messages maximum par adresse IP toutes les 10 minutes ; messages d'erreur génériques (règle n°9).
+  5. Champs shadcn/ui ajoutés (input, textarea, label), adaptés au design : 48 px de haut, arrondi 12 px, anneau orange au focus. Dépendance ajoutée : `zod` (déjà prévue dans REGLES_PROJET.md).
+  6. Les messages ne sont **pas encore enregistrés** : ils le seront dans la table `messages` de Supabase à l'étape 9.
+- **Problèmes rencontrés :**
+  1. Le générateur shadcn a écrit un import incorrect (`from "cn"`) → corrigé en `@/lib/utils`.
+  2. React vide le formulaire après chaque réponse du serveur : l'heure d'affichage, rangée dans un champ caché, disparaissait, et tout second envoi était refusé comme « trop rapide » → heure gardée en mémoire (ref) et ajoutée au moment de l'envoi.
+  3. Sur mobile, l'adresse e-mail était coupée → retour à la ligne autorisé.
+- **Prompt amélioré :**
+  > Lis les règles. Crée la section Contact : carte des coordonnées (sans le numéro du CV) et formulaire nom / e-mail / message validé par le même schéma zod dans le navigateur et dans une Server Action, avec honeypot, délai minimal et limite d'envois, erreurs génériques, bilingue. Prépare l'enregistrement Supabase pour l'étape 9.
+- **Résultat final :** `lint` et `build` sans erreur.
+- **Vérification :** formulaire vide (3 erreurs, curseur sur « Nom »), e-mail invalide, envoi trop rapide refusé, envoi valide accepté, 4e envoi en 10 minutes refusé, champ piège rempli → faux succès ; ordinateur, mobile (375 px, pas de défilement horizontal), anglais et mode sombre.
+- **Commit :** `feat: section Contact avec formulaire validé et anti-spam`
+
 ---
 
 ## Sélection finale
