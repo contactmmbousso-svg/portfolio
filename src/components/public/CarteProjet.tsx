@@ -15,13 +15,13 @@ export type DonneesCarteProjet = {
   image?: { src: string; alt: string };
 };
 
-type Libelles = { details: string; demo: string; code: string; nouvelOnglet: string };
+type Libelles = { details: string; demo: string; code: string; technologies: string; nouvelOnglet: string };
 
 // Carte de projet (REGLES_DESIGN.md, section 5) : image 16:10, catégorie, titre,
 // description, technologies, liens ; arrondi 24 px, bordure 1 px, ombre au survol.
 export function CarteProjet({ projet, libelles }: { projet: DonneesCarteProjet; libelles: Libelles }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_-16px_color-mix(in_srgb,var(--encre),transparent_70%)]">
+    <article className="group relative flex w-full flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_-16px_color-mix(in_srgb,var(--encre),transparent_70%)]">
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         {projet.image ? (
           <Image
@@ -32,8 +32,10 @@ export function CarteProjet({ projet, libelles }: { projet: DonneesCarteProjet; 
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          // Emplacement provisoire tant que l'image n'est pas envoyée depuis l'Admin
-          <div aria-hidden className="flex h-full items-center justify-center font-heading text-h2 text-primary">
+          // Emplacement provisoire tant que l'image n'est pas envoyée depuis l'Admin :
+          // aplat orange + initiales encre (règle de contraste : jamais d'orange sur blanc pour du texte)
+          <div aria-hidden className="flex h-full items-center justify-center bg-primary font-heading text-h1 font-extrabold text-primary-foreground">
+
             {projet.titre.slice(0, 2).toUpperCase()}
           </div>
         )}
@@ -51,7 +53,7 @@ export function CarteProjet({ projet, libelles }: { projet: DonneesCarteProjet; 
           </Link>
         </h3>
         <p className="text-muted-foreground">{projet.descriptionCourte}</p>
-        <ul className="flex flex-wrap gap-2" aria-label="Technologies">
+        <ul className="flex flex-wrap gap-2" aria-label={libelles.technologies}>
           {projet.technologies.map((t) => (
             <li key={t}>
               <Pastille>{t}</Pastille>

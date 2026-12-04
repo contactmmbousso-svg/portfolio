@@ -25,6 +25,7 @@
   "projets": {
     "demo": "View demo",
     "code": "View code",
-    "details": "View project"
+    "details": "View project",
+    "technologies": "Methods and tools"
   }
 }

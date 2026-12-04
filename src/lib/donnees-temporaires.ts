@@ -186,6 +186,86 @@ export const competencesTemporaires = {
   ],
 } as const;
 
+// Projets (section 4) — les 3 projets de CADRAGE.md. Future table `projets`.
+// Images provisoires (public/temporaire, jamais sur GitHub) : pas de visage reconnaissable
+// à part celui de Mame Bousso (règle n°7). IKIGAÏ Market : pas encore d'image.
+export const projetsTemporaires = {
+  fr: {
+    surTitre: "Projets",
+    titreDebut: "Des projets menés",
+    titreMotCle: "de bout en bout",
+    introduction: "Trois projets qui montrent ma façon de travailler : cadrer, organiser l'équipe et livrer un résultat concret.",
+  },
+  en: {
+    surTitre: "Projects",
+    titreDebut: "Projects led",
+    titreMotCle: "end to end",
+    introduction: "Three projects that show how I work: scoping, organising the team and delivering a concrete result.",
+  },
+  liste: [
+    {
+      slug: "ikigai-market",
+      image: undefined,
+      fr: {
+        titre: "IKIGAÏ Market",
+        categorie: "Gestion de projet",
+        descriptionCourte:
+          "Projet fil rouge à Sonatel Academy, mené en Scrumban : des besoins et de l'étude de marché jusqu'au site web et à la communication.",
+        technologies: ["Scrumban", "Trello", "Business Model Canvas", "Figma"],
+        altImage: "",
+      },
+      en: {
+        titre: "IKIGAÏ Market",
+        categorie: "Project management",
+        descriptionCourte:
+          "Capstone project at Sonatel Academy, run with Scrumban: from needs and market research to the website and communication.",
+        technologies: ["Scrumban", "Trello", "Business Model Canvas", "Figma"],
+        altImage: "",
+      },
+    },
+    {
+      slug: "hackathon-adepme",
+      image: "/temporaire/projets/hackathon-adepme.webp",
+      fr: {
+        titre: "Hackathon Challenge ADEPME",
+        categorie: "Travail d'équipe · 2e prix",
+        descriptionCourte:
+          "2e prix (1 000 000 F CFA) avec Belladone, une équipe de 6 femmes devenue depuis une agence de communication digitale.",
+        technologies: ["Charte graphique", "Brand guidelines", "Landing page", "Pitch"],
+        altImage: "Écran présentant la charte graphique proposée pour l'ADEPME : logo, couleurs et police",
+      },
+      en: {
+        titre: "ADEPME Hackathon Challenge",
+        categorie: "Teamwork · 2nd prize",
+        descriptionCourte:
+          "2nd prize (1,000,000 F CFA) with Belladone, a team of 6 women that has since become a digital communication agency.",
+        technologies: ["Visual identity", "Brand guidelines", "Landing page", "Pitch"],
+        altImage: "Screen showing the visual identity proposed for ADEPME: logo, colours and font",
+      },
+    },
+    {
+      slug: "atelier-branding",
+      image: "/temporaire/projets/atelier-branding.webp",
+      fr: {
+        titre: "Atelier « Branding et identité de marque »",
+        categorie: "Formation",
+        descriptionCourte:
+          "Une journée de formation pour des entrepreneurs et des PME/PMI, dont le module « Connaître sa cible ».",
+        technologies: ["Branding", "Pédagogie", "Prise de parole"],
+        altImage: "Mame Bousso Thioune animant l'atelier, devant la diapositive « Connaître sa cible »",
+      },
+      en: {
+        titre: "“Branding and brand identity” workshop",
+        categorie: "Training",
+        descriptionCourte:
+          "A one-day training for entrepreneurs and SMEs, including the “Know your target audience” module.",
+        technologies: ["Branding", "Teaching", "Public speaking"],
+        altImage: "Mame Bousso Thioune leading the workshop, in front of the “Know your target audience” slide",
+      },
+    },
+  ],
+} as const;
+
 export const reseauxTemporaires = [
   { reseau: "LinkedIn", url: "https://www.linkedin.com/in/mame-bousso-thioune-519413352" },
   { reseau: "Instagram", url: "https://www.instagram.com/maame_boousso" },

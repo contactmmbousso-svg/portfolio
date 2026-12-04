@@ -138,6 +138,28 @@
 - **Vérification :** ordinateur (1280 px), mobile (375 px, pas de défilement horizontal), mode sombre ; le bandeau défile en boucle sans saut.
 - **Commit :** voir l'historique (`feat: section Compétences…`)
 
+### Retouche Hero — photo plus petite
+- **Prompt :** « Pour le header, l'image est trop grande. Comme sur l'image que je t'avais envoyée : l'image détourée n'a pas la même taille que le texte à droite. »
+- **Résultat :** photo réduite (340 px de large maximum) et colonne de textes élargie ; cartes flottantes plus petites et déplacées pour ne plus cacher le visage (positions différentes sur mobile et sur ordinateur).
+- **Problème :** en réduisant la photo, la carte « Actuellement » se retrouvait sur le visage → repositionnement vérifié en capture d'écran sur les deux tailles.
+- **Commit :** `a31db49` — fix: photo du Hero plus petite que le bloc de textes, cartes hors du visage
+
+### Étape 6 (section 4) — Projets
+- **Date :** 2026-12-04
+- **Prompt initial :**
+  > Oui, Projets d'abord.
+- **Résultat obtenu :** section « Projets » : titre « Des projets menés *de bout en bout*. », 3 cartes (IKIGAÏ Market, Hackathon ADEPME, Atelier branding) avec catégorie, description, méthodes et outils en pastilles, lien « Voir le projet » vers `/[langue]/projets/[slug]` (page créée à l'étape 7). Le bloc de démonstration de l'étape 5 est retiré. FR et EN.
+- **Problèmes rencontrés :**
+  1. **Règle n°7 (données personnelles)** : plusieurs photos du hackathon montrent d'autres personnes reconnaissables → choix d'une photo de l'écran (charte graphique de l'équipe), recadrée pour ne garder aucun visage ; pour l'atelier, une photo où Mame Bousso est seule.
+  2. Pas de photo pour IKIGAÏ Market dans `ref/` → emplacement orange avec les initiales (l'image sera ajoutée depuis l'Admin).
+  3. L'ancien emplacement d'image affichait des lettres orange sur fond crème (contraste insuffisant) → aplat orange + lettres encre.
+  4. L'étiquette « Technologies » de la liste était écrite en dur en anglais → traduite via les dictionnaires (« Méthodes et outils »).
+- **Prompt amélioré :**
+  > Crée la section Projets avec le composant CarteProjet : les 3 projets de CADRAGE.md, images 16:10 en WebP < 300 Ko sans visage reconnaissable d'autres personnes, lien vers la future page de détail. Retire le bloc de démonstration. FR et EN, contenus provisoires.
+- **Résultat final :** `lint` et `build` sans erreur ; images de 47 et 71 Ko.
+- **Vérification :** ordinateur (1280 px, 3 cartes alignées), mobile (375 px, pas de défilement horizontal), mode sombre, version anglaise.
+- **Commit :** voir l'historique (`feat: section Projets…`)
+
 ---
 
 ## Sélection finale
