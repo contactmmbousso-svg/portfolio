@@ -270,6 +270,33 @@
   animation: scintiller 0.4s steps(1) infinite;
 }
 
+/* Salle de cinéma : ampoules de la marquise qui clignotent en alternance */
+@keyframes clignoter {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+@utility animer-ampoule {
+  animation: clignoter 1s steps(1) infinite;
+}
+
+/* Salle de cinéma : projecteurs de lumière qui balaient le ciel, comme une avant-première */
+@keyframes balayer {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}
+@utility animer-balayage {
+  animation: balayer 7s ease-in-out infinite alternate;
+}
+
 /* Préférence « réduire les animations » : tout est désactivé (section 7) */
 @media (prefers-reduced-motion: reduce) {
   *,

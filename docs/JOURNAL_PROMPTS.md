@@ -246,6 +246,22 @@
 - **Vérification :** clic sur le billet → arrivée dans la salle avec le son autorisé ; clic sur chaque année (2023 : 1 étape, 2024 : 2, 2025 : 9, 2026 : 3) ; mobile (pas de défilement horizontal) et ordinateur (détails sur 2 colonnes).
 - **Commit :** `feat: parcours par année avec détails et ambiance sonore vintage`
 
+### Salle de cinéma : histoire plus touchante, son plus joyeux, décor tape-à-l'œil
+- **Date :** 2026-12-04
+- **Prompt initial :**
+  > Je veux que l'histoire soit plus touchante, le son moins triste et plus cinéma, avec plus de volume. Et revois le design de la salle : plus joli, plus cinéma, plus tape-à-l'œil, qu'on voie tout de suite que c'est un cinéma.
+- **Résultat obtenu :**
+  1. Récits réécrits à la première personne, avec plus d'émotion, sans inventer de faits : « Là où tout commence », « Deux rêves à la fois », « L'année où j'ai osé », « Et maintenant… » (FR et EN). Sous-titre : « Une histoire vraie, une année par chapitre ».
+  2. Son : fanfare de cuivres à l'ouverture, puis piano ragtime joyeux façon cinéma muet (ton majeur, basse « oum-pa »), volume plus fort avec un limiteur (évite que le son sature).
+  3. Décor : marquise orange « À l'affiche » avec ampoules qui clignotent et grande année lumineuse, rideaux et lambrequin festonné autour de l'écran (visibles aussi sur mobile), rampe de lumières, trois rangées de fauteuils en arc, deux projecteurs qui balaient le haut de la page, titre avec un halo orange.
+  4. Sur mobile, le récit s'affiche sous l'écran (il est plus long et cachait la photo).
+- **Problème rencontré :** sur mobile, « 03/04 » passait seul à la ligne dans la marquise → groupe insécable et espacement des lettres réduit.
+- **Prompt amélioré :**
+  > Lis les règles. Salle de cinéma : réécris les récits de chaque année de façon plus émouvante (première personne, faits réels uniquement). Remplace la musique par une ambiance cinéma joyeuse (fanfare puis piano ragtime), plus forte mais sans saturer. Rends le décor spectaculaire : marquise à ampoules, rideaux et lambrequin, rampe de lumières, fauteuils, projecteurs dans le ciel, en gardant le thème orange et « réduire les animations ».
+- **Résultat final :** `lint` et `build` sans erreur ; aucune erreur dans la console ; pas de défilement horizontal sur mobile.
+- **Vérification :** ordinateur (1280 px) et mobile (375 px) ; son à écouter par Mame Bousso (je ne peux pas l'entendre).
+- **Commit :** `feat: salle de cinéma plus spectaculaire, récits touchants et son joyeux`
+
 ---
 
 ## Sélection finale

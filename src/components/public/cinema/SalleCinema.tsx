@@ -28,6 +28,7 @@ export type ChapitreCinema = {
 
 export type TextesCinema = {
   presente: string;
+  alAffiche: string;
   titrePage: string;
   sousTitrePage: string;
   chapitre: string;
@@ -93,6 +94,24 @@ function Bobine({ tourne }: { tourne: boolean }) {
       ))}
       <circle cx="32" cy="32" r="4" fill="currentColor" />
     </svg>
+  );
+}
+
+// Rangée d'ampoules de la marquise : elles clignotent une sur deux, en alternance
+function Ampoules({ nombre, className, fixe = false }: { nombre: number; className: string; fixe?: boolean }) {
+  return (
+    <div aria-hidden className={cn("pointer-events-none flex justify-between", className)}>
+      {Array.from({ length: nombre }, (_, i) => (
+        <span
+          key={i}
+          className={cn(
+            "size-2 rounded-full bg-foreground shadow-[0_0_8px_2px_color-mix(in_srgb,var(--foreground),transparent_35%)] sm:size-2.5",
+            !fixe && "animer-ampoule",
+            !fixe && i % 2 === 1 && "[animation-delay:-0.5s]"
+          )}
+        />
+      ))}
+    </div>
   );
 }
 
@@ -238,11 +257,27 @@ export function SalleCinema({
 
   return (
     // Classe « dark » : la salle est toujours plongée dans le noir, quel que soit le thème choisi
-    <section aria-labelledby="titre-parcours" className="dark overflow-hidden bg-background py-8 text-foreground lg:py-12">
+    <section aria-labelledby="titre-parcours" className="dark relative isolate overflow-hidden bg-background py-8 text-foreground lg:py-12">
+      {/* Décor : halo orange en haut et deux projecteurs qui balaient le ciel, comme une avant-première */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem] overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--primary),transparent_78%),transparent_65%)]" />
+        <div className="animer-balayage absolute bottom-0 left-[8%] h-[140%] w-40 origin-bottom bg-linear-to-t from-primary/45 via-primary/10 to-transparent blur-md [clip-path:polygon(46%_100%,54%_100%,100%_0,0_0)]" />
+        <div className="animer-balayage absolute right-[8%] bottom-0 h-[140%] w-40 origin-bottom bg-linear-to-t from-primary/45 via-primary/10 to-transparent blur-md [animation-delay:-3.5s] [clip-path:polygon(46%_100%,54%_100%,100%_0,0_0)]" />
+      </div>
+
       <div className="conteneur flex flex-col items-center gap-6">
         <header className="flex flex-col items-center gap-2 text-center">
-          <p className="text-petit font-bold uppercase tracking-[0.3em] text-lien">{textes.presente}</p>
-          <h1 id="titre-parcours" className="text-h2">{textes.titrePage}</h1>
+          <p className="text-petit font-bold uppercase tracking-[0.3em] text-lien">
+            <span aria-hidden>★ </span>
+            {textes.presente}
+            <span aria-hidden> ★</span>
+          </p>
+          <h1
+            id="titre-parcours"
+            className="text-h1 [text-shadow:0_0_32px_color-mix(in_srgb,var(--primary),transparent_35%)]"
+          >
+            {textes.titrePage}
+          </h1>
           <p className="text-muted-foreground">{textes.sousTitrePage}</p>
           {sonDisponible && (
             <button
@@ -260,29 +295,59 @@ export function SalleCinema({
         </header>
 
         {/* --- Marquise lumineuse : l'année « à l'affiche » --- */}
-        <div className="relative w-full max-w-3xl rounded-2xl border-2 border-primary bg-card px-6 py-4 text-center">
-          <span aria-hidden className="pointer-events-none absolute inset-1.5 rounded-xl border-2 border-dotted border-primary/70" />
-          {fin ? (
-            <p className="font-heading text-h3">{textes.fin}</p>
-          ) : (
-            <div className="flex flex-col items-center gap-1">
-              <p className="text-petit font-bold uppercase tracking-widest text-lien">
-                {textes.chapitre} {numero}/{String(total).padStart(2, "0")} · {chapitre.annee}
-              </p>
-              <h2 className="text-h3">{chapitre.titre}</h2>
-              <p className="text-petit text-muted-foreground">
-                {chapitre.details.length} {textes.etapes}
-              </p>
-            </div>
-          )}
+        <div className="relative w-full max-w-3xl rounded-2xl bg-primary px-3 py-6 shadow-[0_0_70px_-12px_var(--primary)] sm:px-4 sm:py-7">
+          <Ampoules nombre={14} className="absolute inset-x-5 top-2 sm:top-2.5 sm:inset-x-6" />
+          <Ampoules nombre={14} className="absolute inset-x-5 bottom-2 sm:bottom-2.5 sm:inset-x-6" />
+          <div className="rounded-lg bg-card px-4 py-4 text-center sm:px-6">
+            {fin ? (
+              <p className="font-heading text-h2 italic">{textes.fin}</p>
+            ) : (
+              <div className="flex flex-col items-center gap-1">
+                <p className="text-petit font-bold uppercase tracking-[0.15em] text-lien sm:tracking-[0.25em]">
+                  {textes.alAffiche} ·{" "}
+                  <span className="whitespace-nowrap">
+                    {textes.chapitre} {numero}/{String(total).padStart(2, "0")}
+                  </span>
+                </p>
+                <p
+                  aria-hidden
+                  className="font-heading text-[clamp(2.75rem,9vw,4.5rem)] leading-none font-extrabold text-primary [text-shadow:0_0_24px_color-mix(in_srgb,var(--primary),transparent_45%)]"
+                >
+                  {chapitre.annee}
+                </p>
+                <h2 className="text-h3">
+                  <span className="sr-only">{chapitre.annee} : </span>
+                  {chapitre.titre}
+                </h2>
+                <p className="text-petit text-muted-foreground">
+                  {chapitre.details.length} {textes.etapes}
+                </p>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* --- Scène : rideaux + écran --- */}
-        <div className="relative w-full max-w-3xl">
-          <div aria-hidden className="absolute -inset-y-4 -left-20 hidden w-16 rounded-r-3xl lg:block" style={styleRideau} />
-          <div aria-hidden className="absolute -inset-y-4 -right-20 hidden w-16 rounded-l-3xl lg:block" style={styleRideau} />
+        <div className="relative w-full max-w-4xl px-6 pt-10 pb-5 sm:px-12 sm:pt-14 lg:px-16">
+          {/* Rideaux de velours (côtés) et lambrequin festonné (en haut), devant l'écran */}
+          <div
+            aria-hidden
+            className="absolute inset-y-0 left-0 z-10 w-8 rounded-br-[70%] shadow-[8px_0_24px_-6px_var(--background)] sm:w-14 lg:w-20"
+            style={styleRideau}
+          />
+          <div
+            aria-hidden
+            className="absolute inset-y-0 right-0 z-10 w-8 rounded-bl-[70%] shadow-[-8px_0_24px_-6px_var(--background)] sm:w-14 lg:w-20"
+            style={styleRideau}
+          />
+          <div aria-hidden className="absolute inset-x-0 top-0 z-20">
+            <div className="h-7 sm:h-10" style={styleRideau} />
+            <div className="h-3 bg-[radial-gradient(circle_at_50%_0,var(--primary)_65%,transparent_68%)] bg-size-[24px_12px] bg-repeat-x sm:h-4 sm:bg-size-[32px_16px]" />
+          </div>
+          {/* Rampe de lumières au bord de la scène */}
+          <Ampoules nombre={18} fixe className="absolute inset-x-10 bottom-0 z-20 sm:inset-x-20 lg:inset-x-28" />
 
-          <div className="relative aspect-video overflow-hidden rounded-lg bg-card shadow-[0_0_80px_-12px_color-mix(in_srgb,var(--foreground),transparent_70%)]">
+          <div className="relative aspect-video overflow-hidden rounded-md bg-card ring-4 ring-card shadow-[0_0_110px_-8px_color-mix(in_srgb,var(--foreground),transparent_62%)]">
             {introVisible ? (
               // Amorce de film : compte à rebours 3, 2, 1
               <div className="absolute inset-0 flex items-center justify-center">
@@ -351,9 +416,9 @@ export function SalleCinema({
             />
             {enLecture && <div aria-hidden className="animer-scintillement pointer-events-none absolute inset-0 bg-foreground/[0.04]" />}
 
-            {/* Sous-titres : le récit de l'année */}
+            {/* Sous-titres : le récit de l'année (sur l'écran à partir des tablettes, sous l'écran sur mobile) */}
             {!introVisible && !fin && (
-              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background/90 to-transparent px-4 pt-12 pb-4 sm:px-8 sm:pb-6">
+              <div className="absolute inset-x-0 bottom-0 hidden bg-linear-to-t from-background/90 to-transparent px-8 pt-12 pb-6 sm:block">
                 <p className="mx-auto max-w-2xl text-center text-petit italic sm:text-corps">« {chapitre.recit} »</p>
               </div>
             )}
@@ -369,14 +434,25 @@ export function SalleCinema({
           </div>
         </div>
 
-        {/* --- La salle : faisceau lumineux au-dessus des fauteuils --- */}
-        <div aria-hidden className="relative -my-8 h-24 w-full max-w-3xl sm:h-32">
-          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1.5 overflow-hidden">
-            {[14, 12].map((nombre, rang) => (
-              <div key={rang} className={cn("flex gap-1.5", rang === 1 && "translate-x-4")}>
-                {Array.from({ length: nombre }, (_, i) => (
-                  <span key={i} className="h-6 w-7 rounded-t-xl border border-border bg-card sm:h-8 sm:w-10" />
-                ))}
+        {!introVisible && !fin && (
+          <p className="-mt-2 max-w-md text-center text-petit italic sm:hidden">« {chapitre.recit} »</p>
+        )}
+
+        {/* --- La salle : faisceau lumineux au-dessus des rangées de fauteuils, disposées en arc --- */}
+        <div aria-hidden className="relative -my-6 h-28 w-full max-w-4xl sm:h-36">
+          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 overflow-hidden pb-1">
+            {[13, 15, 17].map((nombre, rang) => (
+              <div key={rang} className="flex gap-1 sm:gap-1.5">
+                {Array.from({ length: nombre }, (_, i) => {
+                  const ecart = i - (nombre - 1) / 2;
+                  return (
+                    <span
+                      key={i}
+                      className="h-6 w-6 rounded-t-[45%] border-t-2 border-primary/50 bg-card sm:h-8 sm:w-9"
+                      style={{ transform: `translateY(${-(ecart * ecart) * 0.25}px)` }}
+                    />
+                  );
+                })}
               </div>
             ))}
           </div>
