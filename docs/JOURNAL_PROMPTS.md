@@ -55,7 +55,9 @@
 - **Prompt amélioré :** —
 - **Résultat final :** les deux fichiers de règles sont présents (vérification de l'étape 3, côté fichiers).
 - **Vérification :** relecture des fichiers ; `ref/` et `.env*` exclus de Git dans `.gitignore`.
-- **Commit :** (en attente du nom d'utilisateur GitHub)
+- **Commit :** `a153f73` — docs: cadrage, règles de design et règles du projet (étapes 1 à 3)
+- **Problème rencontré à l'envoi :** `git push` lancé depuis le terminal de l'IA → « terminal prompts disabled » (impossible d'ouvrir la connexion GitHub). **Solution :** relancer dans mon propre Terminal, connexion GitHub dans le navigateur (Git Credential Manager), puis envoi réussi.
+- **Vérification étape 3 :** dépôt public `contactmmbousso-svg/portfolio` créé, les deux fichiers de règles présents en ligne, `ref/` absent du dépôt.
 
 ---
 
