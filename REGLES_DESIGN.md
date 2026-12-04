@@ -1,0 +1,84 @@
+# REGLES_DESIGN.md
+
+> Étape 2. Règle : aucune case ne doit rester vide. L'IA doit lire ce fichier avant de produire la moindre interface.
+> Statut : **validé par Mame Bousso le 2026-12-04** (version 1). Toute modification doit être validée par elle et notée dans le journal de prompts.
+
+## 1. Identité et ambiance
+- Nom du portfolio : Mame Bousso THIOUNE — Portfolio
+- Logo : provisoire = texte « Mame Bousso » en Bricolage Grotesque 800, couleur encre, avec un point final orange (« Mame Bousso. ») ; sera remplacé par le logo orange (image envoyée depuis l'Admin)
+- Public visé : recruteurs (priorité) et clients en freelance
+- 3 mots qui décrivent l'ambiance : **lumineux, structuré, chaleureux**
+- Inspirations :
+  1. *Hawra Graphics* (image) : la composition du Hero — portrait mis en valeur par une **lumière orange derrière la personne**, éléments superposés autour. (Couleurs sombres et rouges **rejetées**.)
+  2. *Randy Fahmi* (image) : la couleur vive qui **ressort en aplats** (formes pleines derrière la photo, soulignements), sur fond clair. Repris en **orange** au lieu du jaune.
+  3. *bachirjeeng.netlify.app* : les **animations** au défilement (apparitions, compteurs, bandeau de logos qui défile) et les **cartes superposées** sur la photo du Hero (« Actuellement… », « Formé à… »).
+  4. *blackbuur.pro* : la **propreté**, beaucoup d'air, boutons en forme de pilule, une seule couleur vive qui guide l'œil, process en étapes numérotées. (Son fond noir n'est utilisé que pour **notre mode sombre**.)
+- Ce que je ne veux surtout pas : fond sombre par défaut, rouge, ambiance lourde, surcharge, plus d'une couleur vive.
+
+## 2. Couleurs (codes hexadécimaux)
+- Couleur principale : **Orange #F97316** (provisoire : sera ajustée au code exact du futur logo, depuis le module Apparence de l'Admin)
+- Couleur secondaire : Encre #0F172A (titres, bouton secondaire, pied de page)
+- Couleur d'accent (boutons, liens) : boutons = fond #F97316 + texte #0F172A ; liens et petits textes orange = **#C2410C** (lisible sur blanc)
+- Fond clair / Fond sombre : #FFFFFF (surface douce #FFF7ED) / #0B0B0C (surface #161616)
+- Texte principal / Texte secondaire : clair → #0F172A / #475569 ; sombre → #F5F5F4 / #A8A29E
+- Couleurs d'état (succès, erreur, avertissement) : #16A34A / #DC2626 / #D97706
+- Règle de contraste : le texte doit rester lisible sur chaque fond. **Jamais de texte blanc sur l'orange #F97316** (contraste insuffisant) ; jamais de petit texte en #F97316 sur fond blanc.
+
+## 3. Typographie
+- Police des titres : **Bricolage Grotesque** (Google Fonts) ; police alternative autorisée dans l'Admin : Sora
+- Police du texte : **DM Sans** (Google Fonts) ; police alternative autorisée dans l'Admin : Inter
+- Tailles (mobile → ordinateur) : H1 40 → 72 px ; H2 32 → 48 px ; H3 22 → 28 px ; texte 16 → 18 px ; petit texte 14 px
+- Graisses autorisées : titres 600 et 800 ; texte 400, 500 et 700
+- Hauteur de ligne et longueur maximale d'une ligne de texte : titres 1,1 ; texte 1,6 ; 70 caractères maximum par ligne
+
+## 4. Espacements et grille
+- Unité d'espacement de base : 8 px (toutes les marges sont des multiples de 8)
+- Largeur maximale du contenu : 1200 px
+- Marges et espaces entre sections : 64 px sur mobile, 96 px sur ordinateur ; marges latérales 16 / 24 / 32 px
+- Grille : 4 colonnes (mobile), 8 (tablette), 12 (ordinateur)
+- Points de rupture réactifs : 640 px, 768 px, 1024 px, 1280 px (ceux de Tailwind)
+
+## 5. Composants
+- Boutons :
+  - principal : pilule (arrondi complet), hauteur 48 px, fond orange, texte encre, flèche →
+  - secondaire : pilule, contour 1 px encre, fond transparent
+  - texte : souligné orange foncé, flèche →
+  - états : survol = légère montée (−2 px) + orange plus foncé ; clic = rétrécit à 98 % ; désactivé = opacité 50 %, curseur interdit ; focus clavier = anneau orange 2 px
+- Cartes de projet : image 16:10 en haut, étiquette catégorie, titre, description courte, technologies en pastilles, liens ; arrondi 24 px ; bordure 1 px #E5E7EB ; ombre douce uniquement au survol
+- Formulaires : étiquette au-dessus du champ, champs de 48 px, arrondi 12 px, anneau orange au focus, message d'erreur rouge sous le champ avec une icône
+- Navigation : barre fixe en haut, fond blanc légèrement transparent et flouté ; sur mobile, bouton menu qui ouvre un panneau plein écran ; sélecteur FR/EN et bouton clair/sombre toujours visibles
+- Pied de page : fond encre #0F172A, texte clair, logo, liens rapides, réseaux sociaux, copyright
+
+## 6. Images et icônes
+- Style des images : vraies photos uniquement (pas d'illustrations génériques) ; portrait du Hero **détouré** sur une forme orange avec halo lumineux derrière ; cartes d'information superposées sur la photo
+- Rapport largeur/hauteur des images de projet : 16:10
+- Bibliothèque d'icônes unique : Lucide (celle de shadcn/ui)
+- Textes alternatifs obligatoires sur toutes les images (FR et EN)
+
+## 7. Animations et interactions
+- Animations autorisées : apparition douce vers le haut au défilement, cartes du Hero qui flottent légèrement, compteurs chiffrés, bandeau de logos qui défile, défilement fluide
+- Durée maximale : 600 ms par animation (hors bandeau continu)
+- Respect de la préférence « réduire les animations » : si elle est activée, toutes les animations sont désactivées
+
+## 8. Accessibilité et performance
+- Contraste minimal à respecter : WCAG AA (4,5:1 pour le texte, 3:1 pour les gros titres)
+- Navigation au clavier et focus visible sur tous les éléments cliquables
+- Poids maximal d'une image : 300 Ko, au format WebP
+- Score Lighthouse minimal visé : 90 en performance, accessibilité, bonnes pratiques et SEO
+
+## 9. Ton éditorial
+- Langue(s) du site : français (par défaut) et anglais
+- Ton des textes : professionnel et chaleureux, phrases courtes, orienté résultats
+- Personne utilisée : « je »
+
+## 10. Interdits
+L'IA n'a PAS le droit de :
+- ajouter une couleur hors de cette palette (y compris rouge, violet, dégradés multicolores) ;
+- utiliser une autre police que Bricolage Grotesque et DM Sans (ou leurs alternatives Sora et Inter, uniquement si choisies dans l'Admin) ;
+- mettre du texte blanc sur l'orange ;
+- utiliser une autre bibliothèque d'icônes que Lucide ;
+- créer un composant sans respecter les règles ci-dessus (arrondis, tailles, états) ;
+- mettre un fond sombre par défaut (le sombre n'existe qu'en mode sombre) ;
+- écrire une couleur en dur dans un composant : toujours passer par les variables du thème (pour que l'Admin puisse les changer) ;
+- ajouter une animation de plus de 600 ms ou qui ignore « réduire les animations » ;
+- afficher une image sans texte alternatif.

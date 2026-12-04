@@ -1,0 +1,20 @@
+# contenus personnels sources (jamais sur GitHub)
+/ref/
+
+# secrets
+.env
+.env*.local
+
+# dépendances et builds
+node_modules/
+.next/
+out/
+build/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# divers
+.DS_Store
+Thumbs.db
+npm-debug.log*
