@@ -57,7 +57,7 @@
 
 ## 6. Images et icônes
 - Style des images : vraies photos uniquement (pas d'illustrations génériques) ; portrait du Hero **détouré** sur une forme orange avec halo lumineux derrière ; cartes d'information superposées sur la photo
-- **Mise en page du Hero (validée le 2026-12-04, inversée le même jour à la demande de Mame Bousso)** : comme le modèle Hawra Graphics — **photo détourée à gauche, textes à droite** ; sur mobile, les textes passent au-dessus de la photo
+- **Mise en page du Hero (validée le 2026-12-04 ; un essai photo à gauche / photo plus petite a été testé puis annulé à sa demande)** : comme le modèle Hawra Graphics — **textes à gauche, photo détourée à droite** (largeur 440 px maximum) ; sur mobile, les textes passent au-dessus de la photo
 - Rapport largeur/hauteur des images de projet : 16:10
 - Bibliothèque d'icônes unique : Lucide (celle de shadcn/ui). Lucide ne fournit pas les logos des marques : les réseaux sociaux s'affichent avec leur **nom en texte + flèche ↗** (ajout du 2026-12-04, étape 5)
 - Textes alternatifs obligatoires sur toutes les images (FR et EN)
