@@ -59,6 +59,22 @@
 - **Problème rencontré à l'envoi :** `git push` lancé depuis le terminal de l'IA → « terminal prompts disabled » (impossible d'ouvrir la connexion GitHub). **Solution :** relancer dans mon propre Terminal, connexion GitHub dans le navigateur (Git Credential Manager), puis envoi réussi.
 - **Vérification étape 3 :** dépôt public `contactmmbousso-svg/portfolio` créé, les deux fichiers de règles présents en ligne, `ref/` absent du dépôt.
 
+### Étape 4 — Initialiser le projet
+- **Date :** 2026-12-04
+- **Prompt initial :** (prompt type du cahier des charges)
+  > Lis REGLES_PROJET.md et REGLES_DESIGN.md. Initialise un projet Next.js avec TypeScript, Tailwind CSS et shadcn/ui. Configure les couleurs et les polices de Tailwind exactement comme dans REGLES_DESIGN.md. Ne crée aucune page pour l'instant.
+- **Résultat obtenu :** projet Next.js 16.5 + TypeScript + Tailwind v4 + shadcn/ui créé ; palette et polices (Bricolage Grotesque, DM Sans) configurées sous forme de variables CSS.
+- **Problèmes rencontrés :**
+  1. `create-next-app` refuse un dossier qui contient déjà des fichiers, et refuse un nom commençant par « _ » → projet créé dans un dossier temporaire `portfolio-init`, puis déplacé.
+  2. Tailwind v4 n'a plus de fichier `tailwind.config` : les couleurs se configurent dans `globals.css` (`@theme`). Le prompt type du cahier des charges date d'avant ce changement.
+  3. shadcn/ui crée ses propres couleurs grises par défaut (hors palette) → toutes remplacées par les couleurs de REGLES_DESIGN.md.
+  4. Pour vérifier visuellement, il faut une page : une page **temporaire** de vérification du thème a été créée (à supprimer à l'étape 6).
+- **Prompt amélioré :**
+  > Lis REGLES_PROJET.md et REGLES_DESIGN.md. Initialise Next.js + TypeScript + Tailwind + shadcn/ui. Configure les couleurs et polices sous forme de **variables CSS** dans globals.css (Tailwind v4), pour que l'Admin puisse les changer plus tard. Remplace toutes les couleurs par défaut de shadcn par la palette. Crée seulement une page temporaire de vérification du thème.
+- **Résultat final :** `npm run lint` et `npm run build` sans erreur ; site local sur http://localhost:3000.
+- **Vérification :** mesurée dans le navigateur : titres en Bricolage Grotesque 800 (41 px sur mobile, 72 px sur ordinateur), texte en DM Sans 16 px, fond #FFFFFF, texte #0F172A, liens #C2410C ; mode sombre testé (fond #0B0B0C).
+- **Commit :** voir l'historique (`feat: initialisation Next.js…`)
+
 ---
 
 ## Sélection finale

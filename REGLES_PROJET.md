@@ -33,6 +33,11 @@
 
 Aucune autre dépendance ne peut être ajoutée sans être justifiée ici.
 
+### Versions installées (étape 4)
+- Next.js **16.5** (Turbopack, **Cache Components activé par défaut** : la mise en cache des pages doit être gérée avec soin pour que l'Admin mette le site à jour immédiatement), React 19.3, Tailwind CSS **v4** (configuration dans `src/app/globals.css`, il n'y a plus de `tailwind.config`).
+- shadcn/ui 4 (style `radix-nova`, base Radix), qui installe aussi `cn` (fusion des classes, paquet officiel shadcn), `class-variance-authority`, `lucide-react`, `radix-ui` et `tw-animate-css`.
+- `AGENTS.md` est généré par Next.js : avant d'écrire du code Next.js, lire le guide correspondant dans `node_modules/next/dist/docs/`, car cette version diffère des anciennes.
+
 ---
 
 ## 2. Structure des dossiers
@@ -88,7 +93,9 @@ Aucune autre dépendance ne peut être ajoutée sans être justifiée ici.
 - **Composants** : un composant par fichier ; Server Components par défaut, `"use client"` seulement si nécessaire (formulaire, animation, interaction).
 - **Écritures en base** : uniquement via des **Server Actions** placées dans un fichier `actions.ts` à côté de la page admin concernée.
 - **Après chaque écriture** dans l'Admin : appeler `revalidatePath()` sur les pages publiques concernées, pour que le site se mette à jour **immédiatement** (indispensable pour la démonstration en direct).
-- **Couleurs** : jamais de code couleur dans un composant ; uniquement les variables CSS du thème (`--couleur-principale`…) branchées dans Tailwind, et lues depuis la table `apparence`.
+- **Couleurs** : jamais de code couleur dans un composant ; uniquement les classes du thème défini dans `src/app/globals.css` (`bg-primary`, `text-lien`, `bg-muted`, `text-erreur`…). Le module Apparence remplacera les variables (`--orange`, `--encre`…) par les valeurs de la table `apparence`.
+- **Typographie** : classes `text-h1`, `text-h2`, `text-h3`, `text-corps`, `text-petit`, `font-heading` ; conteneur de page = classe `conteneur` (1200 px max) ; paragraphes longs = `texte-lisible` (70 caractères).
+- **Espacements** : unité de base 8 px. Avec Tailwind (1 unité = 4 px), on n'utilise que des valeurs **paires** pour les marges et espacements (`p-2`, `gap-4`, `py-16`, `mt-24`…).
 - **Textes** : jamais de texte de contenu écrit en dur ; il vient de la base (FR et EN).
 - **TypeScript** : pas de `any` ; types générés depuis Supabase.
 - **Commits** : un commit par étape validée, message clair au format `type: description` en français (`feat: section Hero`, `fix: contraste du bouton`, `docs: journal étape 6`).

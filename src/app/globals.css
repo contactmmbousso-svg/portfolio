@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Mode sombre : activé par la classe .dark sur <html> (next-themes, étape suivante) */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * =====================================================================
+ *  THÈME — source : REGLES_DESIGN.md (version 1, validée le 2026-12-04)
+ *  Règle : aucune couleur en dur dans les composants. Tout passe par
+ *  ces variables, pour que le module « Apparence » de l'Admin puisse
+ *  les remplacer plus tard (valeurs lues dans la table `apparence`).
+ * =====================================================================
+ */
+
+:root {
+  /* --- Palette de base (section 2) --- */
+  --orange: #f97316;            /* couleur principale (provisoire, futur logo) */
+  --orange-fonce: #c2410c;      /* liens et petits textes orange sur fond clair */
+  --encre: #0f172a;             /* couleur secondaire */
+  --surface-douce: #fff7ed;     /* fond secondaire clair */
+  --texte-secondaire: #475569;
+  --bordure: #e5e7eb;
+  --succes: #16a34a;
+  --erreur: #dc2626;
+  --avertissement: #d97706;
+
+  /* --- Correspondance avec les noms attendus par shadcn/ui --- */
+  --background: #ffffff;
+  --foreground: var(--encre);
+  --card: #ffffff;
+  --card-foreground: var(--encre);
+  --popover: #ffffff;
+  --popover-foreground: var(--encre);
+  --primary: var(--orange);
+  --primary-foreground: var(--encre);   /* jamais de texte blanc sur l'orange */
+  --secondary: var(--encre);
+  --secondary-foreground: #ffffff;
+  --muted: var(--surface-douce);
+  --muted-foreground: var(--texte-secondaire);
+  --accent: var(--surface-douce);
+  --accent-foreground: var(--encre);
+  --destructive: var(--erreur);
+  --border: var(--bordure);
+  --input: var(--bordure);
+  --ring: var(--orange);
+  --lien: var(--orange-fonce);
+
+  /* Espace Admin (menu latéral) : mêmes règles que le site */
+  --sidebar: var(--surface-douce);
+  --sidebar-foreground: var(--encre);
+  --sidebar-primary: var(--orange);
+  --sidebar-primary-foreground: var(--encre);
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: var(--encre);
+  --sidebar-border: var(--bordure);
+  --sidebar-ring: var(--orange);
+
+  /* Arrondis (section 5) : champs 12 px, cartes 24 px, boutons en pilule */
+  --radius: 0.75rem;
+}
+
+.dark {
+  /* Fond sombre #0B0B0C, surface #161616, textes #F5F5F4 / #A8A29E */
+  --background: #0b0b0c;
+  --foreground: #f5f5f4;
+  --card: #161616;
+  --card-foreground: #f5f5f4;
+  --popover: #161616;
+  --popover-foreground: #f5f5f4;
+  --primary: var(--orange);
+  --primary-foreground: var(--encre);
+  --secondary: #f5f5f4;
+  --secondary-foreground: #0b0b0c;
+  --muted: #161616;
+  --muted-foreground: #a8a29e;
+  --accent: #161616;
+  --accent-foreground: #f5f5f4;
+  --destructive: var(--erreur);
+  --border: rgb(245 245 244 / 0.12);
+  --input: rgb(245 245 244 / 0.16);
+  --ring: var(--orange);
+  --lien: var(--orange);        /* #F97316 sur #0B0B0C : contraste ≈ 7:1 */
+
+  --sidebar: #161616;
+  --sidebar-foreground: #f5f5f4;
+  --sidebar-primary: var(--orange);
+  --sidebar-primary-foreground: var(--encre);
+  --sidebar-accent: #0b0b0c;
+  --sidebar-accent-foreground: #f5f5f4;
+  --sidebar-border: rgb(245 245 244 / 0.12);
+  --sidebar-ring: var(--orange);
+}
+
+@theme inline {
+  /* Couleurs utilisables en classes Tailwind : bg-primary, text-lien, etc. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-lien: var(--lien);
+  --color-succes: var(--succes);
+  --color-erreur: var(--erreur);
+  --color-avertissement: var(--avertissement);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Polices (section 3) : variables créées par next/font dans layout.tsx */
+  --font-sans: var(--font-texte);
+  --font-heading: var(--font-titres);
+
+  /* Tailles (section 3) : mobile → ordinateur, de façon fluide */
+  --text-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);      /* 40 → 72 px */
+  --text-h1--line-height: 1.1;
+  --text-h2: clamp(2rem, 1.55rem + 1.8vw, 3rem);         /* 32 → 48 px */
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);   /* 22 → 28 px */
+  --text-h3--line-height: 1.2;
+  --text-corps: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);  /* 16 → 18 px */
+  --text-corps--line-height: 1.6;
+  --text-petit: 0.875rem;                                /* 14 px */
+  --text-petit--line-height: 1.5;
+
+  /* Arrondis dérivés de --radius */
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);                 /* 12 px : champs de formulaire */
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);      /* 24 px : cartes */
+  --radius-3xl: calc(var(--radius) * 2.5);
+  --radius-4xl: calc(var(--radius) * 3);
+}
+
+/* Conteneur : largeur maximale 1200 px, marges latérales 16 / 24 / 32 px (section 4) */
+@utility conteneur {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1200px;
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Texte lisible : 70 caractères maximum par ligne (section 3) */
+@utility texte-lisible {
+  max-width: 70ch;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground text-corps;
+    font-weight: 400;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+    font-weight: 800;
+  }
+  h1 {
+    @apply text-h1;
+  }
+  h2 {
+    @apply text-h2;
+  }
+  h3 {
+    @apply text-h3;
+    font-weight: 600;
+  }
+  a {
+    @apply text-lien;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Focus visible au clavier : anneau orange de 2 px (sections 5 et 8) */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Préférence « réduire les animations » : tout est désactivé (section 7) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
