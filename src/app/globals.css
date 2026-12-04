@@ -236,6 +236,17 @@
   animation: flotter 6s ease-in-out infinite;
 }
 
+/* Bandeau d'outils qui défile en continu (section 7 : bandeau autorisé, hors limite des 600 ms).
+   Le contenu est doublé : on le décale de la moitié pour une boucle sans saut. */
+@keyframes defiler {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@utility animer-defilement {
+  animation: defiler 40s linear infinite;
+}
+
 /* Préférence « réduire les animations » : tout est désactivé (section 7) */
 @media (prefers-reduced-motion: reduce) {
   *,

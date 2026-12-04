@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { APropos } from "@/components/public/APropos";
 import { Button } from "@/components/ui/button";
 import { CarteProjet, type DonneesCarteProjet } from "@/components/public/CarteProjet";
+import { Competences } from "@/components/public/Competences";
 import { Hero } from "@/components/public/Hero";
 import { Section } from "@/components/public/Section";
 import { obtenirDictionnaire } from "@/i18n/dictionnaires";
@@ -43,6 +44,7 @@ export default async function Accueil() {
     <>
       <Hero />
       <APropos />
+      <Competences />
 
       {/* --- Démonstration provisoire des composants (étape 5) --- */}
       <Section surTitre="Démonstration · étape 5" titre={<>Boutons <span className="text-lien">&</span> cartes</>}>

@@ -108,6 +108,84 @@ export const aproposTemporaire = {
   },
 } as const;
 
+// Compétences (section 3) — tirées du CV, regroupées selon les catégories de CADRAGE.md.
+// Future table `competences` (nom, catégorie, icône, ordre). Les niveaux ne sont pas affichés.
+export const competencesTemporaires = {
+  fr: {
+    surTitre: "Compétences",
+    titreDebut: "Ce que je sais",
+    titreMotCle: "faire",
+    introduction:
+      "La gestion de projet au centre, et tout ce qu'il faut autour pour faire avancer une équipe pluridisciplinaire.",
+    outilsTitre: "Mes outils au quotidien",
+    categories: [
+      {
+        icone: "projet",
+        titre: "Gestion de projet",
+        texte: "Cadrer, planifier et livrer, avec des méthodes agiles.",
+        elements: ["Scrum", "Scrumban", "Backlog et user stories", "Planification", "Suivi des livrables", "Business Model Canvas"],
+      },
+      {
+        icone: "coordination",
+        titre: "Coordination & organisation",
+        texte: "Faire travailler les équipes ensemble, sans perte d'information.",
+        elements: ["Coordination interservices", "Comptes rendus de réunion", "Amélioration des processus", "Gestion des priorités", "Animation d'ateliers"],
+      },
+      {
+        icone: "communication",
+        titre: "Digital & communication",
+        texte: "Faire connaître un projet et mesurer les résultats.",
+        elements: ["Stratégie de communication", "Ligne éditoriale", "Réseaux sociaux et Ads", "SEO / SEA", "Analyse et reporting"],
+      },
+      {
+        icone: "design",
+        titre: "Design",
+        texte: "Donner une image claire et cohérente à un projet.",
+        elements: ["Identité visuelle", "UI/UX sur Figma", "Supports de communication", "Montage vidéo"],
+      },
+    ],
+  },
+  en: {
+    surTitre: "Skills",
+    titreDebut: "What I",
+    titreMotCle: "do",
+    introduction:
+      "Project management at the core, plus everything needed around it to move a multidisciplinary team forward.",
+    outilsTitre: "My everyday tools",
+    categories: [
+      {
+        icone: "projet",
+        titre: "Project management",
+        texte: "Scoping, planning and delivering with agile methods.",
+        elements: ["Scrum", "Scrumban", "Backlog and user stories", "Planning", "Deliverable tracking", "Business Model Canvas"],
+      },
+      {
+        icone: "coordination",
+        titre: "Coordination & organisation",
+        texte: "Getting teams to work together, with no information lost.",
+        elements: ["Cross-department coordination", "Meeting reports", "Process improvement", "Priority management", "Workshop facilitation"],
+      },
+      {
+        icone: "communication",
+        titre: "Digital & communication",
+        texte: "Making a project known and measuring the results.",
+        elements: ["Communication strategy", "Editorial line", "Social media and Ads", "SEO / SEA", "Analytics and reporting"],
+      },
+      {
+        icone: "design",
+        titre: "Design",
+        texte: "Giving a project a clear, consistent image.",
+        elements: ["Visual identity", "UI/UX in Figma", "Marketing materials", "Video editing"],
+      },
+    ],
+  },
+  // Catégorie « Outils » : noms de marques, identiques en FR et EN (bandeau qui défile)
+  outils: [
+    "Trello", "Jira", "Asana", "Slack", "Mural", "Google Workspace", "Microsoft Teams", "Excel",
+    "Figma", "Canva", "Photoshop", "Illustrator", "InDesign", "Premiere Pro", "WordPress", "Webflow", "Google Analytics",
+  ],
+} as const;
+
 export const reseauxTemporaires = [
   { reseau: "LinkedIn", url: "https://www.linkedin.com/in/mame-bousso-thioune-519413352" },
   { reseau: "Instagram", url: "https://www.instagram.com/maame_boousso" },

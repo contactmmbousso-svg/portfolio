@@ -124,6 +124,20 @@
 - **Vérification :** ordinateur (1280 px), mobile (375 px, pas de défilement horizontal), mode sombre, version anglaise ; compteurs qui partent de 0 et s'arrêtent à la bonne valeur.
 - **Commit :** voir l'historique (`feat: section À propos…`)
 
+### Étape 6 (section 3) — Compétences (+ Hero inversé)
+- **Date :** 2026-12-04
+- **Prompt initial :**
+  > Oui, on passe à compétences. Mais aussi, sur le header, inverse l'emplacement du texte et de l'image : l'image à gauche et les textes à droite.
+- **Résultat obtenu :**
+  1. Hero : photo à gauche, textes à droite sur ordinateur (sur mobile, textes toujours au-dessus) ; cartes flottantes déplacées pour déborder vers les textes ; REGLES_DESIGN.md mis à jour. Commit séparé (une tâche = un commit).
+  2. Section « Compétences » : titre « Ce que je sais *faire*. », 4 cartes (Gestion de projet en orange plein, Coordination & organisation, Digital & communication, Design), chaque compétence en pastille ; catégorie « Outils » en bandeau orange qui défile (pause au survol, immobile si « réduire les animations »). FR et EN.
+- **Problème rencontré :** le prompt contenait **deux tâches** → traitées l'une après l'autre, avec un commit chacune. Les niveaux (1 à 5) prévus dans la table `competences` ne sont pas affichés : des jauges auto-évaluées sont peu crédibles pour un recruteur.
+- **Prompt amélioré :**
+  > Crée la section Compétences à partir du CV, regroupée selon les catégories de CADRAGE.md : une carte par catégorie (gestion de projet mise en avant en orange), compétences en pastilles, et les outils dans un bandeau qui défile (respecter « réduire les animations »). FR et EN, contenus provisoires.
+- **Résultat final :** `lint` et `build` sans erreur.
+- **Vérification :** ordinateur (1280 px), mobile (375 px, pas de défilement horizontal), mode sombre ; le bandeau défile en boucle sans saut.
+- **Commit :** voir l'historique (`feat: section Compétences…`)
+
 ---
 
 ## Sélection finale
