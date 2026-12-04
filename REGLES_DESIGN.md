@@ -67,7 +67,9 @@
   - Animations continues autorisées sur cette page uniquement : bobines qui tournent et scintillement du projecteur pendant la lecture. La lecture automatique peut être mise en pause ; avec « réduire les animations », rien ne bouge et le film ne démarre pas tout seul.
   - Photos : une seule personne visible par photo (règle n°7), images projetées dans leur format d'origine.
   - Un chapitre = une année (photos de `ref/Parcours/<année>` par numéro croissant) ; sous la pellicule, le détail de toutes les étapes de l'année choisie.
-  - Décor « tape-à-l'œil » validé : marquise orange à ampoules qui clignotent, rideaux et lambrequin festonné autour de l'écran, rampe de lumières, fauteuils en arc, deux projecteurs qui balaient le haut de la page (animations continues autorisées ici seulement, coupées avec « réduire les animations »).
+  - Décor moderne et propre : affiche sombre aux bords orange lumineux (pas d'ampoules blanches clignotantes, refusées : « on dirait Noël »), rideaux de velours orange foncé, filet de lumière au bord de la scène, fauteuils en arc, deux projecteurs qui balaient le haut de la page (animations continues autorisées ici seulement, coupées avec « réduire les animations »).
+  - Chaque année est découpée en scènes (moments) avec leur mois quand il est connu : frise des 12 mois dans l'affiche, étiquette du mois sur l'écran, liste cliquable des moments. Une scène sans photo est projetée sous forme de carton (mois + titre).
+  - 2025 : la première photo est celle du polo noir (début à l'ODC), l'avant-dernière la soutenance, la dernière toujours la toge orange.
   - Son (validé par Mame Bousso, sur cette page uniquement) : ambiance cinéma joyeuse et rétro (fanfare de cuivres à l'ouverture, piano ragtime façon cinéma muet, crépitement de pellicule, cliquetis du projecteur pendant la lecture), fabriquée par le navigateur, sans fichier extérieur. Bouton « Couper le son » visible dès le haut de la page et sur le projecteur. Pas de voix off.
 
 ## 7. Animations et interactions

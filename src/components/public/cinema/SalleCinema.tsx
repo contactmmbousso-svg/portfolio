@@ -17,12 +17,20 @@ export type DetailCinema = {
   enCours: boolean;
 };
 
+// Une scène = un moment de l'année (avec son mois quand il est connu), avec ou sans photo
+export type SceneCinema = {
+  titre: string;
+  recit: string;
+  periode: string | null;
+  mois: { premier: number; dernier: number } | null;
+  images: { src: string; alt: string }[];
+};
+
 // Un chapitre du film = une année
 export type ChapitreCinema = {
   annee: string;
   titre: string;
-  recit: string;
-  images: { src: string; alt: string }[];
+  scenes: SceneCinema[];
   details: DetailCinema[];
 };
 
@@ -48,11 +56,13 @@ export type TextesCinema = {
   couperSon: string;
   detailsAnnee: string;
   etapes: string;
+  moments: string;
 };
 
-// Durée de projection de chaque image (ou du carton quand l'année n'a pas encore de photo)
-const DUREE_IMAGE = 5000;
+// Durée de projection de chaque image (ou du carton d'une scène sans photo)
+const DUREE_IMAGE = 5500;
 const REQUETE_MOUVEMENT = "(prefers-reduced-motion: reduce)";
+const DEPART = { chapitre: 0, scene: 0, image: 0 };
 
 // Lit la préférence « réduire les animations » du visiteur, et suit ses changements
 function abonner(rappel: () => void) {
@@ -76,7 +86,7 @@ function Bobine({ tourne }: { tourne: boolean }) {
     <svg
       viewBox="0 0 64 64"
       aria-hidden
-      className="size-14 animate-[spin_3s_linear_infinite] text-primary sm:size-20"
+      className="size-12 animate-[spin_3s_linear_infinite] text-primary sm:size-16"
       style={{ animationPlayState: tourne ? "running" : "paused" }}
     >
       <circle cx="32" cy="32" r="30" className="fill-card" stroke="currentColor" strokeWidth="3" />
@@ -97,28 +107,12 @@ function Bobine({ tourne }: { tourne: boolean }) {
   );
 }
 
-// Rangée d'ampoules de la marquise : elles clignotent une sur deux, en alternance
-function Ampoules({ nombre, className, fixe = false }: { nombre: number; className: string; fixe?: boolean }) {
-  return (
-    <div aria-hidden className={cn("pointer-events-none flex justify-between", className)}>
-      {Array.from({ length: nombre }, (_, i) => (
-        <span
-          key={i}
-          className={cn(
-            "size-2 rounded-full bg-foreground shadow-[0_0_8px_2px_color-mix(in_srgb,var(--foreground),transparent_35%)] sm:size-2.5",
-            !fixe && "animer-ampoule",
-            !fixe && i % 2 === 1 && "[animation-delay:-0.5s]"
-          )}
-        />
-      ))}
-    </div>
-  );
-}
-
-// Rideau de scène : plis orange obtenus avec les couleurs du thème (aucune couleur en dur)
-const styleRideau = {
-  backgroundImage:
-    "repeating-linear-gradient(90deg, color-mix(in srgb, var(--primary), var(--background) 45%) 0 6px, var(--primary) 14px, color-mix(in srgb, var(--primary), var(--background) 45%) 22px)",
+// Rideau de velours : plis orange profonds, assombris vers le bas (couleurs du thème uniquement)
+const styleVelours = {
+  backgroundImage: [
+    "linear-gradient(to bottom, transparent 55%, color-mix(in srgb, var(--background), transparent 15%))",
+    "repeating-linear-gradient(90deg, color-mix(in srgb, var(--primary), var(--background) 72%) 0, color-mix(in srgb, var(--primary), var(--background) 38%) 9px, color-mix(in srgb, var(--primary), var(--background) 72%) 18px)",
+  ].join(", "),
 };
 
 // Perforations de la pellicule (en haut et en bas), qui défilent avec les images
@@ -132,35 +126,40 @@ const stylePellicule = {
 };
 
 // Page Parcours — « salle de cinéma » (REGLES_DESIGN.md, exception validée pour cette page) :
-// marquise lumineuse, écran entre deux rideaux orange, faisceau du projecteur au-dessus des fauteuils,
-// projecteur à bobines (avec les commandes), pellicule (une année par cadre) et détail de l'année choisie.
-// Une ambiance sonore vintage accompagne la séance ; un bouton permet de la couper à tout moment.
+// affiche lumineuse, écran entre deux rideaux de velours, faisceau au-dessus des fauteuils, projecteur à bobines,
+// moments de l'année (avec leurs mois), pellicule (une année par cadre) et détail de l'année choisie.
+// Une ambiance sonore accompagne la séance ; un bouton permet de la couper à tout moment.
 export function SalleCinema({
   chapitres,
   textes,
+  initialesMois,
   lienContact,
   lienAccueil,
 }: {
   chapitres: ChapitreCinema[];
   textes: TextesCinema;
+  initialesMois: string[];
   lienContact: string;
   lienAccueil: string;
 }) {
   const reduit = usePrefereMoinsDAnimations();
   const sonDisponible = useSonDisponible();
   const total = chapitres.length;
-  const [position, setPosition] = useState({ chapitre: 0, image: 0 });
+  const [position, setPosition] = useState(DEPART);
   const [lecture, setLecture] = useState(false);
   const [compte, setCompte] = useState(3); // compte à rebours d'ouverture (3, 2, 1)
   const [son, setSon] = useState(true); // ambiance sonore voulue par le visiteur
   const pellicule = useRef<HTMLOListElement>(null);
+  const listeScenes = useRef<HTMLOListElement>(null);
   const ambiance = useRef<Ambiance | null>(null);
 
   const introVisible = compte > 0 && !reduit;
   const fin = position.chapitre >= total;
   const enLecture = lecture && !fin && !introVisible;
   const chapitre = chapitres[position.chapitre];
-  const image = chapitre?.images[position.image];
+  const scene = chapitre?.scenes[position.scene];
+  const image = scene?.images[position.image];
+  const anneeAvecMois = chapitre?.scenes.some((s) => s.mois) ?? false;
 
   // Ambiance sonore : démarre dès l'entrée dans la salle si le navigateur l'autorise
   // (c'est le cas quand on arrive en cliquant sur le billet), sinon au premier clic ou à la première touche.
@@ -197,13 +196,15 @@ export function SalleCinema({
     return () => clearTimeout(minuteur);
   }, [compte, introVisible]);
 
-  // Image suivante, ou année suivante quand toutes ses images ont été projetées
+  // Image suivante, sinon scène suivante, sinon année suivante
   const avancer = useCallback(() => {
     setPosition((p) => {
-      const actuel = chapitres[p.chapitre];
-      if (!actuel) return p;
-      if (p.image < actuel.images.length - 1) return { chapitre: p.chapitre, image: p.image + 1 };
-      return { chapitre: p.chapitre + 1, image: 0 };
+      const c = chapitres[p.chapitre];
+      if (!c) return p;
+      const s = c.scenes[p.scene];
+      if (s && p.image < s.images.length - 1) return { ...p, image: p.image + 1 };
+      if (p.scene < c.scenes.length - 1) return { chapitre: p.chapitre, scene: p.scene + 1, image: 0 };
+      return { chapitre: p.chapitre + 1, scene: 0, image: 0 };
     });
   }, [chapitres]);
 
@@ -214,17 +215,21 @@ export function SalleCinema({
     return () => clearTimeout(minuteur);
   }, [enLecture, position, avancer]);
 
-  // Choisir une année arrête aussi le compte à rebours d'ouverture
+  // Choisir une année ou une scène arrête aussi le compte à rebours d'ouverture
   const aller = (index: number) => {
     setCompte(0);
-    setPosition({ chapitre: Math.min(Math.max(index, 0), total), image: 0 });
+    setPosition({ chapitre: Math.min(Math.max(index, 0), total), scene: 0, image: 0 });
+  };
+  const allerScene = (index: number) => {
+    setCompte(0);
+    setPosition((p) => ({ chapitre: p.chapitre, scene: index, image: 0 }));
   };
   const basculerLecture = () => {
     if (introVisible) {
       setCompte(0);
       setLecture(true);
     } else if (fin) {
-      setPosition({ chapitre: 0, image: 0 });
+      setPosition(DEPART);
       setLecture(true);
     } else setLecture((l) => !l);
   };
@@ -234,47 +239,47 @@ export function SalleCinema({
     const auClavier = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") setCompte(0);
-      if (e.key === "ArrowRight") setPosition((p) => ({ chapitre: Math.min(p.chapitre + 1, total), image: 0 }));
-      if (e.key === "ArrowLeft") setPosition((p) => ({ chapitre: Math.max(p.chapitre - 1, 0), image: 0 }));
+      if (e.key === "ArrowRight") setPosition((p) => ({ chapitre: Math.min(p.chapitre + 1, total), scene: 0, image: 0 }));
+      if (e.key === "ArrowLeft") setPosition((p) => ({ chapitre: Math.max(p.chapitre - 1, 0), scene: 0, image: 0 }));
     };
     window.addEventListener("keydown", auClavier);
     return () => window.removeEventListener("keydown", auClavier);
   }, [total]);
 
-  // La pellicule se centre sur l'année projetée
+  // La pellicule se centre sur l'année projetée, et la liste des moments sur la scène projetée
   useEffect(() => {
-    const bande = pellicule.current;
-    const cadre = bande?.querySelector<HTMLElement>(`[data-index="${position.chapitre}"]`);
-    if (!bande || !cadre) return;
-    bande.scrollTo({
-      left: cadre.offsetLeft - bande.clientWidth / 2 + cadre.clientWidth / 2,
-      behavior: reduit ? "auto" : "smooth",
-    });
-  }, [position.chapitre, reduit]);
+    const centrer = (bande: HTMLElement | null, index: number) => {
+      const cadre = bande?.querySelector<HTMLElement>(`[data-index="${index}"]`);
+      if (!bande || !cadre) return;
+      bande.scrollTo({
+        left: cadre.offsetLeft - bande.clientWidth / 2 + cadre.clientWidth / 2,
+        behavior: reduit ? "auto" : "smooth",
+      });
+    };
+    centrer(pellicule.current, position.chapitre);
+    centrer(listeScenes.current, position.scene);
+  }, [position.chapitre, position.scene, reduit]);
 
   const numero = String(position.chapitre + 1).padStart(2, "0");
   const libelleSon = son ? textes.couperSon : textes.activerSon;
+  const surEcran = !introVisible && !fin && scene;
 
   return (
     // Classe « dark » : la salle est toujours plongée dans le noir, quel que soit le thème choisi
     <section aria-labelledby="titre-parcours" className="dark relative isolate overflow-hidden bg-background py-8 text-foreground lg:py-12">
       {/* Décor : halo orange en haut et deux projecteurs qui balaient le ciel, comme une avant-première */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem] overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--primary),transparent_78%),transparent_65%)]" />
-        <div className="animer-balayage absolute bottom-0 left-[8%] h-[140%] w-40 origin-bottom bg-linear-to-t from-primary/45 via-primary/10 to-transparent blur-md [clip-path:polygon(46%_100%,54%_100%,100%_0,0_0)]" />
-        <div className="animer-balayage absolute right-[8%] bottom-0 h-[140%] w-40 origin-bottom bg-linear-to-t from-primary/45 via-primary/10 to-transparent blur-md [animation-delay:-3.5s] [clip-path:polygon(46%_100%,54%_100%,100%_0,0_0)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--primary),transparent_80%),transparent_65%)]" />
+        <div className="animer-balayage absolute bottom-0 left-[8%] h-[140%] w-40 origin-bottom bg-linear-to-t from-primary/30 via-primary/5 to-transparent blur-lg [clip-path:polygon(46%_100%,54%_100%,100%_0,0_0)]" />
+        <div className="animer-balayage absolute right-[8%] bottom-0 h-[140%] w-40 origin-bottom bg-linear-to-t from-primary/30 via-primary/5 to-transparent blur-lg [animation-delay:-3.5s] [clip-path:polygon(46%_100%,54%_100%,100%_0,0_0)]" />
       </div>
 
       <div className="conteneur flex flex-col items-center gap-6">
         <header className="flex flex-col items-center gap-2 text-center">
-          <p className="text-petit font-bold uppercase tracking-[0.3em] text-lien">
-            <span aria-hidden>★ </span>
-            {textes.presente}
-            <span aria-hidden> ★</span>
-          </p>
+          <p className="text-petit font-bold uppercase tracking-[0.3em] text-lien">{textes.presente}</p>
           <h1
             id="titre-parcours"
-            className="text-h1 [text-shadow:0_0_32px_color-mix(in_srgb,var(--primary),transparent_35%)]"
+            className="text-h1 [text-shadow:0_0_40px_color-mix(in_srgb,var(--primary),transparent_45%)]"
           >
             {textes.titrePage}
           </h1>
@@ -284,8 +289,8 @@ export function SalleCinema({
               type="button"
               onClick={() => setSon((s) => !s)}
               className={cn(
-                "mt-2 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-petit transition-colors",
-                son ? "border-primary text-lien" : "border-foreground/30 text-muted-foreground"
+                "mt-2 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-petit backdrop-blur transition-colors",
+                son ? "border-primary/60 bg-primary/10 text-lien" : "border-foreground/20 text-muted-foreground"
               )}
             >
               {son ? <Volume2 className="size-4" aria-hidden /> : <VolumeX className="size-4" aria-hidden />}
@@ -294,60 +299,66 @@ export function SalleCinema({
           )}
         </header>
 
-        {/* --- Marquise lumineuse : l'année « à l'affiche » --- */}
-        <div className="relative w-full max-w-3xl rounded-2xl bg-primary px-3 py-6 shadow-[0_0_70px_-12px_var(--primary)] sm:px-4 sm:py-7">
-          <Ampoules nombre={14} className="absolute inset-x-5 top-2 sm:top-2.5 sm:inset-x-6" />
-          <Ampoules nombre={14} className="absolute inset-x-5 bottom-2 sm:bottom-2.5 sm:inset-x-6" />
-          <div className="rounded-lg bg-card px-4 py-4 text-center sm:px-6">
-            {fin ? (
-              <p className="font-heading text-h2 italic">{textes.fin}</p>
-            ) : (
-              <div className="flex flex-col items-center gap-1">
-                <p className="text-petit font-bold uppercase tracking-[0.15em] text-lien sm:tracking-[0.25em]">
-                  {textes.alAffiche} ·{" "}
-                  <span className="whitespace-nowrap">
-                    {textes.chapitre} {numero}/{String(total).padStart(2, "0")}
-                  </span>
-                </p>
-                <p
-                  aria-hidden
-                  className="font-heading text-[clamp(2.75rem,9vw,4.5rem)] leading-none font-extrabold text-primary [text-shadow:0_0_24px_color-mix(in_srgb,var(--primary),transparent_45%)]"
-                >
+        {/* --- L'affiche : l'année projetée, et ses mois quand ils sont connus --- */}
+        <div className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-primary/30 bg-card/80 px-5 py-6 text-center shadow-[0_0_80px_-28px_var(--primary)] backdrop-blur sm:px-8">
+          <span aria-hidden className="absolute inset-x-10 top-0 h-px bg-linear-to-r from-transparent via-primary to-transparent" />
+          {fin ? (
+            <p className="font-heading text-h2 italic">{textes.fin}</p>
+          ) : (
+            <div className="flex flex-col items-center gap-2">
+              <p className="text-petit font-bold uppercase tracking-[0.15em] text-lien sm:tracking-[0.25em]">
+                {textes.alAffiche} ·{" "}
+                <span className="whitespace-nowrap">
+                  {textes.chapitre} {numero}/{String(total).padStart(2, "0")}
+                </span>
+              </p>
+              <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1">
+                <p aria-hidden className="font-heading text-[clamp(2.5rem,8vw,4rem)] leading-none font-extrabold text-primary">
                   {chapitre.annee}
                 </p>
                 <h2 className="text-h3">
                   <span className="sr-only">{chapitre.annee} : </span>
                   {chapitre.titre}
                 </h2>
-                <p className="text-petit text-muted-foreground">
-                  {chapitre.details.length} {textes.etapes}
-                </p>
               </div>
-            )}
-          </div>
+              {anneeAvecMois && (
+                // Frise des 12 mois : les mois de la scène projetée s'allument
+                <ol aria-hidden className="mt-3 grid w-full max-w-xl grid-cols-12 gap-1">
+                  {initialesMois.map((initiale, i) => {
+                    const m = i + 1;
+                    const allume = scene?.mois && m >= scene.mois.premier && m <= scene.mois.dernier;
+                    const vecu = chapitre.scenes.some((s) => s.mois && m >= s.mois.premier && m <= s.mois.dernier);
+                    return (
+                      <li key={i} className="flex flex-col items-center gap-1">
+                        <span
+                          className={cn(
+                            "h-1.5 w-full rounded-full transition-colors duration-500",
+                            allume ? "bg-primary shadow-[0_0_10px_var(--primary)]" : vecu ? "bg-primary/30" : "bg-foreground/10"
+                          )}
+                        />
+                        <span className={cn("text-[0.7rem] font-bold", allume ? "text-lien" : "text-muted-foreground")}>{initiale}</span>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+            </div>
+          )}
         </div>
 
-        {/* --- Scène : rideaux + écran --- */}
-        <div className="relative w-full max-w-4xl px-6 pt-10 pb-5 sm:px-12 sm:pt-14 lg:px-16">
-          {/* Rideaux de velours (côtés) et lambrequin festonné (en haut), devant l'écran */}
+        {/* --- Scène : rideaux de velours + écran --- */}
+        <div className="relative w-full max-w-4xl px-5 pt-8 pb-6 sm:px-12 sm:pt-11 lg:px-16">
+          <div aria-hidden className="absolute inset-y-0 left-0 z-10 w-6 rounded-br-3xl sm:w-12 lg:w-16" style={styleVelours} />
+          <div aria-hidden className="absolute inset-y-0 right-0 z-10 w-6 rounded-bl-3xl sm:w-12 lg:w-16" style={styleVelours} />
           <div
             aria-hidden
-            className="absolute inset-y-0 left-0 z-10 w-8 rounded-br-[70%] shadow-[8px_0_24px_-6px_var(--background)] sm:w-14 lg:w-20"
-            style={styleRideau}
+            className="absolute inset-x-0 top-0 z-20 h-6 shadow-[0_10px_24px_-8px_var(--background)] sm:h-8"
+            style={styleVelours}
           />
-          <div
-            aria-hidden
-            className="absolute inset-y-0 right-0 z-10 w-8 rounded-bl-[70%] shadow-[-8px_0_24px_-6px_var(--background)] sm:w-14 lg:w-20"
-            style={styleRideau}
-          />
-          <div aria-hidden className="absolute inset-x-0 top-0 z-20">
-            <div className="h-7 sm:h-10" style={styleRideau} />
-            <div className="h-3 bg-[radial-gradient(circle_at_50%_0,var(--primary)_65%,transparent_68%)] bg-size-[24px_12px] bg-repeat-x sm:h-4 sm:bg-size-[32px_16px]" />
-          </div>
-          {/* Rampe de lumières au bord de la scène */}
-          <Ampoules nombre={18} fixe className="absolute inset-x-10 bottom-0 z-20 sm:inset-x-20 lg:inset-x-28" />
+          {/* Lumière douce au bord de la scène */}
+          <span aria-hidden className="absolute inset-x-[15%] bottom-1 z-20 h-px bg-linear-to-r from-transparent via-primary to-transparent shadow-[0_0_18px_3px_var(--primary)]" />
 
-          <div className="relative aspect-video overflow-hidden rounded-md bg-card ring-4 ring-card shadow-[0_0_110px_-8px_color-mix(in_srgb,var(--foreground),transparent_62%)]">
+          <div className="relative aspect-video overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10 shadow-[0_0_120px_-12px_color-mix(in_srgb,var(--foreground),transparent_65%)]">
             {introVisible ? (
               // Amorce de film : compte à rebours 3, 2, 1
               <div className="absolute inset-0 flex items-center justify-center">
@@ -393,19 +404,20 @@ export function SalleCinema({
               </div>
             ) : image ? (
               // Image projetée (format d'origine, bandes floues autour) ; la clé relance l'apparition à chaque image
-              <div key={image.src} className="animate-in fade-in absolute inset-0 duration-500">
+              <div key={image.src} className="animate-in fade-in absolute inset-0 duration-700">
                 <Image src={image.src} alt="" aria-hidden fill sizes="10vw" className="scale-110 object-cover opacity-40 blur-2xl" />
                 <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 900px, 100vw" className="object-contain" />
               </div>
             ) : (
-              // Pas encore de photo pour cette année : carton façon cinéma muet
+              // Scène sans photo : carton avec le mois et le titre
               <div
-                key={position.chapitre}
-                className="animate-in fade-in absolute inset-4 flex flex-col items-center justify-start gap-2 rounded-md border-4 border-double border-foreground/40 p-4 text-center duration-500 sm:inset-8 sm:justify-center sm:p-6"
+                key={`${position.chapitre}-${position.scene}`}
+                className="animate-in fade-in absolute inset-0 flex flex-col items-center justify-start gap-2 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--primary),transparent_85%),transparent_70%)] p-6 pt-8 text-center duration-700 sm:justify-center sm:gap-3 sm:p-10"
               >
-                <p className="font-heading text-[clamp(3rem,10vw,7rem)] leading-none font-extrabold text-primary">{chapitre.annee}</p>
-                {/* Sur mobile, le titre est déjà sur le fronton : on le masque pour laisser la place aux sous-titres */}
-                <p className="hidden font-heading text-h3 sm:block">{chapitre.titre}</p>
+                <span aria-hidden className="h-px w-16 bg-primary" />
+                <p className="text-petit font-bold uppercase tracking-[0.25em] text-lien">{scene?.periode ?? chapitre.annee}</p>
+                <p className="max-w-xl font-heading text-h3 leading-tight sm:text-h2">{scene?.titre}</p>
+                <span aria-hidden className="h-px w-16 bg-primary" />
               </div>
             )}
 
@@ -414,19 +426,27 @@ export function SalleCinema({
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,color-mix(in_srgb,var(--background),transparent_25%))]"
             />
-            {enLecture && <div aria-hidden className="animer-scintillement pointer-events-none absolute inset-0 bg-foreground/[0.04]" />}
+            {enLecture && <div aria-hidden className="animer-scintillement pointer-events-none absolute inset-0 bg-foreground/[0.03]" />}
 
-            {/* Sous-titres : le récit de l'année (sur l'écran à partir des tablettes, sous l'écran sur mobile) */}
-            {!introVisible && !fin && (
-              <div className="absolute inset-x-0 bottom-0 hidden bg-linear-to-t from-background/90 to-transparent px-8 pt-12 pb-6 sm:block">
-                <p className="mx-auto max-w-2xl text-center text-petit italic sm:text-corps">« {chapitre.recit} »</p>
+            {/* Étiquette du mois, en haut à gauche, quand une photo est projetée */}
+            {surEcran && image && scene.periode && (
+              <span className="absolute top-3 left-3 rounded-full bg-background/80 px-3 py-1 text-[0.75rem] font-bold uppercase tracking-wider text-lien backdrop-blur sm:top-4 sm:left-4">
+                {scene.periode}
+              </span>
+            )}
+
+            {/* Sous-titres : titre et récit de la scène (sur l'écran à partir des tablettes, sous l'écran sur mobile) */}
+            {surEcran && (
+              <div className="absolute inset-x-0 bottom-0 hidden bg-linear-to-t from-background/95 via-background/70 to-transparent px-8 pt-16 pb-6 sm:block">
+                {image && <p className="mb-1 text-center font-heading text-corps font-extrabold text-lien">{scene.titre}</p>}
+                <p className="mx-auto max-w-2xl text-center text-petit italic sm:text-corps">« {scene.recit} »</p>
               </div>
             )}
 
-            {/* Repères quand l'année a plusieurs images */}
-            {!introVisible && !fin && chapitre.images.length > 1 && (
+            {/* Repères quand la scène a plusieurs images */}
+            {surEcran && scene.images.length > 1 && (
               <div aria-hidden className="absolute top-4 right-4 flex gap-1.5">
-                {chapitre.images.map((img, i) => (
+                {scene.images.map((img, i) => (
                   <span key={img.src} className={cn("size-2 rounded-full", i === position.image ? "bg-primary" : "bg-foreground/40")} />
                 ))}
               </div>
@@ -434,12 +454,15 @@ export function SalleCinema({
           </div>
         </div>
 
-        {!introVisible && !fin && (
-          <p className="-mt-2 max-w-md text-center text-petit italic sm:hidden">« {chapitre.recit} »</p>
+        {surEcran && (
+          <div className="-mt-2 flex max-w-md flex-col gap-1 text-center sm:hidden">
+            {image && <p className="font-heading text-corps font-extrabold text-lien">{scene.titre}</p>}
+            <p className="text-petit italic">« {scene.recit} »</p>
+          </div>
         )}
 
         {/* --- La salle : faisceau lumineux au-dessus des rangées de fauteuils, disposées en arc --- */}
-        <div aria-hidden className="relative -my-6 h-28 w-full max-w-4xl sm:h-36">
+        <div aria-hidden className="relative -my-6 h-24 w-full max-w-4xl sm:h-32">
           <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 overflow-hidden pb-1">
             {[13, 15, 17].map((nombre, rang) => (
               <div key={rang} className="flex gap-1 sm:gap-1.5">
@@ -448,7 +471,7 @@ export function SalleCinema({
                   return (
                     <span
                       key={i}
-                      className="h-6 w-6 rounded-t-[45%] border-t-2 border-primary/50 bg-card sm:h-8 sm:w-9"
+                      className="h-5 w-6 rounded-t-[45%] border-t border-foreground/15 bg-card sm:h-7 sm:w-9"
                       style={{ transform: `translateY(${-(ecart * ecart) * 0.25}px)` }}
                     />
                   );
@@ -458,7 +481,7 @@ export function SalleCinema({
           </div>
           <div
             className={cn(
-              "absolute inset-0 bg-linear-to-t from-foreground/40 to-foreground/5 mix-blend-screen [clip-path:polygon(0_0,100%_0,52%_100%,48%_100%)]",
+              "absolute inset-0 bg-linear-to-t from-foreground/30 to-foreground/0 mix-blend-screen [clip-path:polygon(0_0,100%_0,52%_100%,48%_100%)]",
               enLecture && "animer-scintillement"
             )}
           />
@@ -470,18 +493,18 @@ export function SalleCinema({
             <Bobine tourne={enLecture} />
             <span
               aria-hidden
-              className="mb-2 size-5 rounded-full bg-foreground shadow-[0_0_24px_10px_color-mix(in_srgb,var(--foreground),transparent_55%)]"
+              className="mb-2 size-4 rounded-full bg-foreground shadow-[0_0_24px_10px_color-mix(in_srgb,var(--foreground),transparent_55%)]"
             />
             <Bobine tourne={enLecture} />
           </div>
-          <div className="-mt-2 flex items-center gap-2 rounded-2xl border-2 border-primary bg-card p-2">
-            <Button variant="ghost" size="icon-sm" onClick={() => aller(position.chapitre - 1)} disabled={position.chapitre === 0} aria-label={textes.precedent}>
+          <div className="-mt-2 flex items-center gap-2 rounded-full border border-primary/40 bg-card/90 p-1.5 shadow-[0_0_40px_-16px_var(--primary)] backdrop-blur">
+            <Button variant="ghost" size="icon-sm" className="rounded-full" onClick={() => aller(position.chapitre - 1)} disabled={position.chapitre === 0} aria-label={textes.precedent}>
               <SkipBack aria-hidden />
             </Button>
-            <Button size="icon" onClick={basculerLecture} aria-label={enLecture ? textes.pause : textes.lecture}>
+            <Button size="icon" className="rounded-full" onClick={basculerLecture} aria-label={enLecture ? textes.pause : textes.lecture}>
               {enLecture ? <Pause aria-hidden /> : <Play aria-hidden />}
             </Button>
-            <Button variant="ghost" size="icon-sm" onClick={() => aller(position.chapitre + 1)} disabled={fin} aria-label={textes.suivant}>
+            <Button variant="ghost" size="icon-sm" className="rounded-full" onClick={() => aller(position.chapitre + 1)} disabled={fin} aria-label={textes.suivant}>
               <SkipForward aria-hidden />
             </Button>
             {sonDisponible && (
@@ -490,13 +513,47 @@ export function SalleCinema({
                 size="icon-sm"
                 onClick={() => setSon((s) => !s)}
                 aria-label={libelleSon}
-                className={cn("ml-1", son && "text-lien")}
+                className={cn("rounded-full", son && "text-lien")}
               >
                 {son ? <Volume2 aria-hidden /> : <VolumeX aria-hidden />}
               </Button>
             )}
           </div>
         </div>
+
+        {/* --- Les moments de l'année (quand il y en a plusieurs) : cliquables, avec leur mois --- */}
+        {!fin && chapitre.scenes.length > 1 && (
+          <nav aria-label={textes.moments} className="w-full max-w-4xl">
+            <ol
+              ref={listeScenes}
+              className="flex snap-x gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {chapitre.scenes.map((s, i) => {
+                const actif = i === position.scene;
+                return (
+                  <li key={s.titre} className="shrink-0 snap-start">
+                    <button
+                      type="button"
+                      data-index={i}
+                      onClick={() => allerScene(i)}
+                      aria-current={actif ? "step" : undefined}
+                      className={cn(
+                        "flex w-44 flex-col gap-1 rounded-2xl border px-4 py-3 text-left transition-colors",
+                        actif ? "border-primary bg-primary/15" : "border-foreground/10 bg-card hover:border-primary/50"
+                      )}
+                    >
+                      <span className={cn("text-[0.75rem] font-bold uppercase tracking-wider", actif ? "text-lien" : "text-muted-foreground")}>
+                        {String(i + 1).padStart(2, "0")}
+                        {s.periode && ` · ${s.periode}`}
+                      </span>
+                      <span className="line-clamp-2 text-petit leading-snug font-bold">{s.titre}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+        )}
 
         {/* --- La pellicule : un cadre par année --- */}
         <div className="w-full">
@@ -511,7 +568,7 @@ export function SalleCinema({
           >
             {[...chapitres, null].map((c, i) => {
               const actif = i === position.chapitre;
-              const vignette = c?.images[0];
+              const vignette = c?.scenes.flatMap((s) => s.images)[0];
               return (
                 <li key={i} className="shrink-0 snap-center">
                   <button
@@ -555,7 +612,7 @@ export function SalleCinema({
             </h2>
             <ol className={cn("mt-6 grid gap-4", chapitre.details.length > 1 && "sm:grid-cols-2")}>
               {chapitre.details.map((d) => (
-                <li key={`${d.intitule}-${d.organisation}`} className="flex flex-col gap-2 rounded-xl border border-border border-l-4 border-l-primary bg-card p-5">
+                <li key={`${d.intitule}-${d.organisation}`} className="flex flex-col gap-2 rounded-2xl border border-foreground/10 border-l-4 border-l-primary bg-card p-5">
                   <p className="flex flex-wrap items-center gap-2 text-petit font-bold uppercase tracking-wider text-lien">
                     {d.periode}
                     {d.enCours && (
@@ -575,9 +632,11 @@ export function SalleCinema({
           </section>
         )}
 
-        {/* Annonce pour les lecteurs d'écran à chaque changement d'année */}
+        {/* Annonce pour les lecteurs d'écran à chaque changement de scène */}
         <p className="sr-only" aria-live="polite">
-          {fin ? `${textes.fin} ${textes.finTexte}` : `${textes.chapitre} ${position.chapitre + 1} / ${total} : ${chapitre.annee}, ${chapitre.titre}. ${chapitre.recit}`}
+          {fin
+            ? `${textes.fin} ${textes.finTexte}`
+            : `${textes.chapitre} ${position.chapitre + 1} / ${total} : ${chapitre.annee}, ${chapitre.titre}. ${scene?.periode ? `${scene.periode}, ` : ""}${scene?.titre}. ${scene?.recit}`}
         </p>
       </div>
     </section>

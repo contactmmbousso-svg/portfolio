@@ -287,7 +287,8 @@ export const parcoursTemporaire = {
     activerSon: "Activer le son",
     couperSon: "Couper le son",
     detailsAnnee: "Tout ce qui s'est passé en",
-    etapes: "étapes",
+    etapes: "moments",
+    moments: "Les moments de l'année",
     titrePage: "Mon parcours",
     sousTitrePage: "Une histoire vraie, une année par chapitre",
     presente: "Mame Bousso présente",
@@ -321,7 +322,8 @@ export const parcoursTemporaire = {
     activerSon: "Turn sound on",
     couperSon: "Turn sound off",
     detailsAnnee: "Everything that happened in",
-    etapes: "milestones",
+    etapes: "moments",
+    moments: "Moments of the year",
     titrePage: "My journey",
     sousTitrePage: "A true story, one year per chapter",
     presente: "Mame Bousso presents",
@@ -340,88 +342,253 @@ export const parcoursTemporaire = {
     boutonContact: "Contact me",
     boutonRetour: "Back to home",
   },
-  // Une année = un chapitre du film. Les photos viennent de ref/Parcours/<année>, dans l'ordre des numéros
-  // (converties en WebP dans public/temporaire/parcours/<année>-<rang>.webp). Future table `annees_parcours`.
+  // Une année = un chapitre du film, découpé en scènes (un moment de l'année, avec son mois quand il est connu).
+  // Photos : ref/Parcours/<année>, converties dans public/temporaire/parcours/<année>-<rang>.webp (rang = numéro).
+  // Une scène sans photo est quand même projetée (carton avec le mois et le titre). Future table `scenes_parcours`.
   annees: [
     {
       annee: "2023",
-      images: ["/temporaire/parcours/2023-1.webp"],
-      fr: {
-        titre: "Là où tout commence",
-        recit: "Guédiawaye, 2023. Des heures de révisions, beaucoup de doutes… et ce bac scientifique enfin entre mes mains. Je ne le sais pas encore, mais c'est le premier chapitre d'une grande histoire.",
-        altImages: ["Mame Bousso souriante, un foulard orange sur la tête, dans la cour du lycée"],
-      },
-      en: {
-        titre: "Where it all begins",
-        recit: "Guédiawaye, 2023. Hours of revision, plenty of doubts… and that science baccalaureate finally in my hands. I don't know it yet, but it's the first chapter of a great story.",
-        altImages: ["Mame Bousso smiling, an orange scarf over her head, in the high school courtyard"],
-      },
+      fr: { titre: "Là où tout commence" },
+      en: { titre: "Where it all begins" },
+      scenes: [
+        {
+          debut: "2023-07",
+          fin: null,
+          images: ["/temporaire/parcours/2023-1.webp"],
+          fr: {
+            titre: "Le bac en poche",
+            recit: "Guédiawaye, 2023. Des heures de révisions, beaucoup de doutes… et ce bac scientifique enfin entre mes mains. Je ne le sais pas encore, mais c'est le premier chapitre d'une grande histoire.",
+            altImages: ["Mame Bousso souriante, un foulard orange sur la tête, dans la cour du lycée"],
+          },
+          en: {
+            titre: "Baccalaureate in hand",
+            recit: "Guédiawaye, 2023. Hours of revision, plenty of doubts… and that science baccalaureate finally in my hands. I don't know it yet, but it's the first chapter of a great story.",
+            altImages: ["Mame Bousso smiling, an orange scarf over her head, in the high school courtyard"],
+          },
+        },
+      ],
     },
     {
       annee: "2024",
-      images: [],
-      fr: {
-        titre: "Deux rêves à la fois",
-        recit: "Je n'ai pas voulu choisir. Le marketing pour comprendre les gens, l'informatique pour construire. Deux licences en même temps : des journées bien remplies, et une certitude — on peut tout apprendre.",
-        altImages: [],
-      },
-      en: {
-        titre: "Two dreams at once",
-        recit: "I didn't want to choose. Marketing to understand people, computer science to build. Two degrees at the same time: very full days, and one certainty — you can learn anything.",
-        altImages: [],
-      },
+      fr: { titre: "Deux rêves à la fois" },
+      en: { titre: "Two dreams at once" },
+      scenes: [
+        {
+          debut: null,
+          fin: null,
+          images: [],
+          fr: {
+            titre: "Deux licences en même temps",
+            recit: "Je n'ai pas voulu choisir. Le marketing pour comprendre les gens, l'informatique pour construire. Deux licences en même temps : des journées bien remplies, et une certitude — on peut tout apprendre.",
+            altImages: [],
+          },
+          en: {
+            titre: "Two degrees at the same time",
+            recit: "I didn't want to choose. Marketing to understand people, computer science to build. Two degrees at the same time: very full days, and one certainty — you can learn anything.",
+            altImages: [],
+          },
+        },
+      ],
     },
     {
       annee: "2025",
-      images: [
-        "/temporaire/parcours/2025-1.webp",
-        "/temporaire/parcours/2025-2.webp",
-        "/temporaire/parcours/2025-3.webp",
-        "/temporaire/parcours/2025-4.webp",
-        "/temporaire/parcours/2025-5.webp",
+      fr: { titre: "L'année où j'ai osé" },
+      en: { titre: "The year I dared" },
+      scenes: [
+        {
+          debut: "2025-02",
+          fin: null,
+          images: ["/temporaire/parcours/2025-1.webp"],
+          fr: {
+            titre: "Les portes de l'Orange Digital Center s'ouvrent",
+            recit: "J'enfile pour la première fois le polo noir de Sonatel Academy. La formation Référent Digital commence : un peu intimidée… et tellement fière d'être là.",
+            altImages: ["Portrait de Mame Bousso en polo Sonatel Orange Digital Center, bras croisés"],
+          },
+          en: {
+            titre: "The Orange Digital Center opens its doors",
+            recit: "For the first time, I put on the black Sonatel Academy polo shirt. The Digital Lead programme begins: a little intimidated… and so proud to be there.",
+            altImages: ["Portrait of Mame Bousso in a Sonatel Orange Digital Center polo shirt, arms crossed"],
+          },
+        },
+        {
+          debut: "2025-03",
+          fin: null,
+          images: ["/temporaire/parcours/2025-2.webp"],
+          fr: {
+            titre: "Apprendre à piloter un projet",
+            recit: "Ateliers, tableaux blancs, grandes feuilles à dessiner : j'apprends la gestion de projet agile, Scrum et Scrumban, et l'art de faire avancer une équipe ensemble.",
+            altImages: ["Mame Bousso dessine sur une grande feuille pendant un atelier à Sonatel Academy"],
+          },
+          en: {
+            titre: "Learning to run a project",
+            recit: "Workshops, whiteboards, big sheets to draw on: I learn agile project management, Scrum and Scrumban, and the art of moving a team forward together.",
+            altImages: ["Mame Bousso drawing on a large sheet during a workshop at Sonatel Academy"],
+          },
+        },
+        {
+          debut: "2025-03",
+          fin: "2025-04",
+          images: ["/temporaire/parcours/2025-6.webp"],
+          fr: {
+            titre: "GreenFuture : le trophée pour notre groupe",
+            recit: "Mon premier rôle de cheffe de projet digital. Le projet est en compétition… et c'est notre groupe qui repart avec le trophée en bois. Je le garde précieusement.",
+            altImages: ["Trophée en bois « Vlog Meeting » tenu à la main, dans une voiture"],
+          },
+          en: {
+            titre: "GreenFuture: the trophy for our team",
+            recit: "My first role as a digital project manager. The project is in a competition… and our team takes home the wooden trophy. I treasure it.",
+            altImages: ["Wooden “Vlog Meeting” trophy held in a hand, inside a car"],
+          },
+        },
+        {
+          debut: "2025-04",
+          fin: "2025-07",
+          images: [],
+          fr: {
+            titre: "Designer graphique et monteuse vidéo",
+            recit: "Projet ALMEMO : un logo, une charte graphique, des affiches, des brochures et des vidéos. J'apprends à donner une image à une idée.",
+            altImages: [],
+          },
+          en: {
+            titre: "Graphic designer and video editor",
+            recit: "ALMEMO project: a logo, brand guidelines, posters, brochures and videos. I learn to give an idea its image.",
+            altImages: [],
+          },
+        },
+        {
+          debut: "2025-07",
+          fin: "2025-08",
+          images: [],
+          fr: {
+            titre: "Community manager",
+            recit: "Je fais parler les marques : stratégie, calendrier éditorial, contenus et campagnes sur Facebook, LinkedIn et Twitter.",
+            altImages: [],
+          },
+          en: {
+            titre: "Community manager",
+            recit: "I give brands a voice: strategy, editorial calendar, content and campaigns on Facebook, LinkedIn and Twitter.",
+            altImages: [],
+          },
+        },
+        {
+          debut: "2025-09",
+          fin: null,
+          images: [],
+          fr: {
+            titre: "Hackathon ADEPME : 2e prix",
+            recit: "Avec Belladone, cinq autres femmes et moi relevons le défi de l'ADEPME : 2e prix et 1 000 000 F CFA.",
+            altImages: [],
+          },
+          en: {
+            titre: "ADEPME Hackathon: 2nd prize",
+            recit: "With Belladone, five other women and I take on the ADEPME challenge: 2nd prize and 1,000,000 F CFA.",
+            altImages: [],
+          },
+        },
+        {
+          debut: "2025-09",
+          fin: "2025-12",
+          images: [],
+          fr: {
+            titre: "UI/UX designer, sites web et SEO",
+            recit: "Le web de A à Z : je dessine des interfaces sur Figma, je monte des sites sur WordPress et Webflow, et je les fais trouver sur Google.",
+            altImages: [],
+          },
+          en: {
+            titre: "UI/UX designer, websites and SEO",
+            recit: "The web from A to Z: I design interfaces in Figma, build websites on WordPress and Webflow, and help them get found on Google.",
+            altImages: [],
+          },
+        },
+        {
+          debut: null,
+          fin: null,
+          images: ["/temporaire/parcours/2025-3.webp", "/temporaire/parcours/2025-4.webp"],
+          fr: {
+            titre: "La soutenance",
+            recit: "Le grand jour : je présente IKIGAÏ Market, le projet que j'ai piloté du besoin jusqu'au site. « Merci de votre attention »… puis le certificat entre mes mains, devant l'Orange Digital Center.",
+            altImages: [
+              "Mame Bousso à côté de l'écran de fin de sa présentation d'IKIGAÏ Market",
+              "Mame Bousso tient son certificat devant l'Orange Digital Center de Sonatel",
+            ],
+          },
+          en: {
+            titre: "The final defence",
+            recit: "The big day: I present IKIGAÏ Market, the project I led from needs to website. “Thank you for your attention”… then the certificate in my hands, in front of the Orange Digital Center.",
+            altImages: [
+              "Mame Bousso next to the closing slide of her IKIGAÏ Market presentation",
+              "Mame Bousso holding her certificate in front of Sonatel's Orange Digital Center",
+            ],
+          },
+        },
+        {
+          debut: null,
+          fin: null,
+          images: ["/temporaire/parcours/2025-5.webp"],
+          fr: {
+            titre: "La remise des diplômes",
+            recit: "Toge orange, écharpe « Graduation », promo 2025. Je repense à la fille au polo noir de février… et je souris.",
+            altImages: ["Mame Bousso en toge orange à la remise des diplômes de l'Orange Digital Center"],
+          },
+          en: {
+            titre: "Graduation day",
+            recit: "Orange gown, “Graduation” sash, class of 2025. I think back to the girl in the black polo shirt in February… and I smile.",
+            altImages: ["Mame Bousso in an orange gown at the Orange Digital Center graduation"],
+          },
+        },
       ],
-      fr: {
-        titre: "L'année où j'ai osé",
-        recit: "Sonatel Academy m'ouvre ses portes. Je mène mes premiers projets, je dessine, je communique, je relève un hackathon avec cinq autres femmes… et je reçois mon diplôme en toge orange, le cœur battant.",
-        altImages: [
-          "Portrait de Mame Bousso en polo Sonatel Orange Digital Center, bras croisés",
-          "Mame Bousso dessine sur une grande feuille pendant un atelier à Sonatel Academy",
-          "Mame Bousso tient son certificat devant l'Orange Digital Center de Sonatel",
-          "Mame Bousso à côté de l'écran de fin de sa présentation d'IKIGAÏ Market",
-          "Mame Bousso en toge orange à la remise des diplômes de l'Orange Digital Center",
-        ],
-      },
-      en: {
-        titre: "The year I dared",
-        recit: "Sonatel Academy opens its doors to me. I lead my first projects, I design, I communicate, I take on a hackathon with five other women… and I receive my diploma in an orange gown, heart pounding.",
-        altImages: [
-          "Portrait of Mame Bousso in a Sonatel Orange Digital Center polo shirt, arms crossed",
-          "Mame Bousso drawing on a large sheet during a workshop at Sonatel Academy",
-          "Mame Bousso holding her certificate in front of Sonatel's Orange Digital Center",
-          "Mame Bousso next to the closing slide of her IKIGAÏ Market presentation",
-          "Mame Bousso in an orange gown at the Orange Digital Center graduation",
-        ],
-      },
     },
     {
       annee: "2026",
-      images: ["/temporaire/parcours/2026-1.webp", "/temporaire/parcours/2026-2.webp"],
-      fr: {
-        titre: "Et maintenant…",
-        recit: "Ma licence en marketing en poche, l'informatique qui continue, et des projets que je coordonne chaque jour au Made In Senegal Center. L'histoire ne fait que commencer.",
-        altImages: [
-          "Portrait de Mame Bousso en chemise blanche et cravate noire, bras croisés",
-          "Mame Bousso en chemise blanche et lunettes de soleil, en extérieur",
-        ],
-      },
-      en: {
-        titre: "And now…",
-        recit: "My marketing degree in hand, computer science still going, and projects I coordinate every day at the Made In Senegal Center. The story is only just beginning.",
-        altImages: [
-          "Portrait of Mame Bousso in a white shirt and black tie, arms crossed",
-          "Mame Bousso in a white shirt and sunglasses, outdoors",
-        ],
-      },
+      fr: { titre: "Et maintenant…" },
+      en: { titre: "And now…" },
+      scenes: [
+        {
+          debut: "2025-12",
+          fin: null,
+          images: ["/temporaire/parcours/2026-1.webp"],
+          fr: {
+            titre: "Chargée de projet au Made In Senegal Center",
+            recit: "À la Delivery Unit du Made In Senegal Center, je coordonne des projets : planifier, suivre les livrables, faire travailler les services ensemble. Tout ce que j'ai appris, je le vis chaque jour.",
+            altImages: ["Portrait de Mame Bousso en chemise blanche et cravate noire, bras croisés"],
+          },
+          en: {
+            titre: "Project officer at the Made In Senegal Center",
+            recit: "At the Made In Senegal Center's Delivery Unit, I coordinate projects: planning, tracking deliverables, getting departments to work together. Everything I learned, I live every day.",
+            altImages: ["Portrait of Mame Bousso in a white shirt and black tie, arms crossed"],
+          },
+        },
+        {
+          debut: null,
+          fin: null,
+          images: ["/temporaire/parcours/2026-2.webp"],
+          fr: {
+            titre: "Licence en marketing obtenue",
+            recit: "Ma licence en marketing communication digitale est obtenue. L'informatique, elle, continue : je n'ai pas fini d'apprendre.",
+            altImages: ["Mame Bousso en chemise blanche et lunettes de soleil, en extérieur"],
+          },
+          en: {
+            titre: "Marketing degree completed",
+            recit: "My bachelor's in digital marketing and communication is done. Computer science goes on: I'm not done learning.",
+            altImages: ["Mame Bousso in a white shirt and sunglasses, outdoors"],
+          },
+        },
+        {
+          debut: null,
+          fin: null,
+          images: ["/temporaire/parcours/2026-3.webp"],
+          fr: {
+            titre: "Les séances de coaching",
+            recit: "À mon tour de transmettre : j'anime des séances de coaching pour des entrepreneurs, comme ici sur « Connaître sa cible ». L'histoire ne fait que commencer.",
+            altImages: ["Mame Bousso anime une séance de coaching devant l'écran « Connaître sa cible »"],
+          },
+          en: {
+            titre: "Coaching sessions",
+            recit: "My turn to pass it on: I lead coaching sessions for entrepreneurs, like this one on “Know your target”. The story is only just beginning.",
+            altImages: ["Mame Bousso leading a coaching session in front of the “Know your target” slide"],
+          },
+        },
+      ],
     },
   ],
   // Les étapes (formations, expériences, événements), affichées sous l'écran dans le détail de chaque année

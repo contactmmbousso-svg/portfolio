@@ -262,6 +262,23 @@
 - **Vérification :** ordinateur (1280 px) et mobile (375 px) ; son à écouter par Mame Bousso (je ne peux pas l'entendre).
 - **Commit :** `feat: salle de cinéma plus spectaculaire, récits touchants et son joyeux`
 
+### Salle de cinéma : 2025 raconté mois par mois, 2026 enrichi, design épuré
+- **Date :** 2026-12-04
+- **Prompt initial :**
+  > Élargis 2025 : tout ce que j'ai fait (certification, gestion de projet, GreenFuture avec la coupe en bois gagnée par notre groupe, design graphique et montage, community management, UI/UX…), coupé par mois si possible, même sans photo. Première photo : le polo noir à l'ODC ; avant-dernière : la soutenance ; dernière : toujours la toge orange. En 2026, explique que je suis chargée de projet et ajoute les séances de coaching. Actualise depuis ref/Parcours. Rends la salle plus jolie, plus propre, plus moderne : pas de points blancs qui clignotent, on dirait Noël.
+- **Résultat obtenu :**
+  1. Chaque année est maintenant découpée en **scènes** (moments). 2025 en compte 9 : arrivée à l'ODC (févr.), gestion de projet (mars), GreenFuture et le trophée (mars–avr.), design graphique et montage (avr.–juil.), community manager (juil.–août), hackathon (sept.), UI/UX (sept.–déc.), soutenance, remise des diplômes. 2026 : chargée de projet au Made In Senegal Center (depuis déc. 2025), licence en marketing obtenue, séances de coaching.
+  2. Photos actualisées depuis `ref/Parcours` (10 photos, dans l'ordre des numéros ; la nouvelle photo du trophée est placée sur la scène GreenFuture). Une scène sans photo est projetée en carton « mois + titre ».
+  3. Les mois sont visibles : frise des 12 mois dans l'affiche (les mois de la scène s'allument), étiquette du mois sur l'écran, liste cliquable des moments sous le projecteur.
+  4. Design épuré : plus d'ampoules blanches ni de festons ; affiche sombre au liseré orange, rideaux de velours orange foncé, filet lumineux au bord de la scène, commandes arrondies.
+- **Problèmes rencontrés :**
+  1. Une scène sans date de fin pouvait s'afficher « juil. 2023 — aujourd'hui » → règle : sans date de fin, c'est un seul mois, sauf si la scène a commencé l'année d'avant (poste actuel).
+  2. Mois de la soutenance et de la remise des diplômes inconnus → pas de mois affiché (à compléter par Mame Bousso).
+- **Prompt amélioré :**
+  > Lis les règles. Page Parcours : découpe chaque année en scènes datées au mois quand c'est connu (frise des mois, étiquette sur l'écran, liste cliquable), projette aussi les scènes sans photo. Ordre 2025 : polo noir en premier, soutenance en avant-dernier, toge orange en dernier. Ajoute le poste de chargée de projet et le coaching en 2026. Design plus moderne, sans ampoules clignotantes.
+- **Résultat final :** `lint` et `build` sans erreur ; aucune erreur dans la console ; pas de défilement horizontal sur mobile.
+- **Commit :** `feat: parcours en scènes datées au mois et salle de cinéma épurée`
+
 ---
 
 ## Sélection finale
