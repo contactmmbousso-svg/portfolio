@@ -194,6 +194,24 @@
 - **Vérification :** ordinateur (1280 px) et mobile (375 px, pas de défilement horizontal) ; clic sur un cadre de la pellicule, défilement automatique des images d'un chapitre, flèches du clavier, carton de fin, version anglaise, aucune erreur dans la console.
 - **Commits :** `0ca89e3` — revert: Hero remis comme avant ; puis `feat: parcours en salle de cinéma…`
 
+### Parcours : billet de cinéma sur l'accueil + voix off
+- **Date :** 2026-12-04
+- **Prompt initial :**
+  > Améliore le design à l'accueil, ce qui pousse à cliquer sur « Entrer dans la salle » : plus attractif, plus wow et plus simple. Cheffe de projet digital, c'est en 2025, pas en 2024. Est-ce qu'on peut avoir une voix off qui lit les phrases ? Je vais créer un dossier parcours et te donner les images pour chaque année ; pour Sonatel Academy, remplace les photos.
+- **Résultat obtenu :**
+  1. Accueil : la bande orange contient maintenant un grand **billet de cinéma** cliquable (« Séance unique — Mon parcours », début 2022, 10 chapitres, fin « À suivre… », talon avec un bouton lecture orange), un halo de lumière et deux grandes bobines décoratives.
+  2. GreenFuture corrigé : mars → avril 2025.
+  3. **Voix off** : bouton « Activer la voix off » sur le compte à rebours et sur le projecteur. Elle utilise la synthèse vocale intégrée au navigateur (Web Speech API, gratuite, rien n'est envoyé à un service extérieur). Le film attend la fin de la phrase avant de passer au chapitre suivant. Désactivée par défaut (les navigateurs bloquent le son sans clic).
+  4. Dossier `parcours/` créé à la racine, un sous-dossier par chapitre, ignoré par Git (photos personnelles).
+- **Problèmes rencontrés :**
+  1. Sur mobile, les sous-titres recouvraient l'intitulé du carton « cinéma muet » → sur petit écran, seule l'année reste sur le carton (l'intitulé est déjà sur le fronton).
+  2. Accessibilité : le bouton changeait à la fois de texte et d'état « enfoncé », ce qui se contredit pour un lecteur d'écran → on garde seulement le texte qui change.
+- **Prompt amélioré :**
+  > Lis les règles. Sur l'accueil, rends l'appel vers la salle de cinéma plus attractif et simple (un seul grand élément cliquable). Corrige la date GreenFuture (2025). Ajoute une voix off optionnelle (synthèse vocale du navigateur, désactivée par défaut) qui lit le récit de chaque chapitre, et attends la fin de la phrase avant de passer au suivant. Prépare un dossier non versionné pour mes photos, un sous-dossier par chapitre.
+- **Résultat final :** `lint` et `build` sans erreur.
+- **Vérification :** billet sur ordinateur et mobile (375 px, pas de défilement horizontal) ; voix off testée (voix « Microsoft Hortense », passage au chapitre suivant ~1,5 s après la fin de la phrase) ; plus de chevauchement sur mobile.
+- **Commit :** `feat: billet de cinéma sur l'accueil et voix off dans la salle`
+
 ---
 
 ## Sélection finale

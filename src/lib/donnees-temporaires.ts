@@ -279,6 +279,13 @@ export const parcoursTemporaire = {
     introduction:
       "Du bac scientifique à la coordination de projets : installez-vous, les lumières s'éteignent, mon histoire est projetée chapitre par chapitre.",
     boutonEntrer: "Entrer dans la salle",
+    billetSeance: "Séance unique",
+    billetDebut: "Début",
+    billetChapitres: "Chapitres",
+    billetFin: "Fin",
+    voixOff: "Voix off",
+    activerVoix: "Activer la voix off",
+    couperVoix: "Couper la voix off",
     titrePage: "Mon parcours",
     sousTitrePage: "Un film en plusieurs chapitres",
     presente: "Mame Bousso présente",
@@ -303,6 +310,13 @@ export const parcoursTemporaire = {
     introduction:
       "From a science baccalaureate to project coordination: take a seat, the lights go down, and my story plays chapter by chapter.",
     boutonEntrer: "Enter the theatre",
+    billetSeance: "One-time screening",
+    billetDebut: "Starts",
+    billetChapitres: "Chapters",
+    billetFin: "Ending",
+    voixOff: "Voice-over",
+    activerVoix: "Turn on voice-over",
+    couperVoix: "Turn off voice-over",
     titrePage: "My journey",
     sousTitrePage: "A film in several chapters",
     presente: "Mame Bousso presents",
@@ -425,8 +439,8 @@ export const parcoursTemporaire = {
       type: "experience",
       organisation: "GreenFuture, Sonatel Academy",
       lieu: "Dakar",
-      debut: "2024-03",
-      fin: "2024-04",
+      debut: "2025-03", // corrigé par Mame Bousso : en 2025 (le CV indiquait 2024)
+      fin: "2025-04",
       images: [],
       fr: {
         recit: "Mon premier rôle de cheffe de projet digital : je découvre le plaisir de coordonner une équipe.",

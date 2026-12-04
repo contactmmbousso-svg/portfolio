@@ -35,6 +35,7 @@ export default async function PageParcours() {
     <SalleCinema
       chapitres={chapitres}
       textes={textes}
+      langue={langue}
       lienContact={`/${langue}#contact`}
       lienAccueil={`/${langue}`}
     />

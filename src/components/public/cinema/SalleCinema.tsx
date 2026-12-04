@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
+import { Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -33,6 +33,9 @@ export type TextesCinema = {
   finTexte: string;
   boutonContact: string;
   boutonRetour: string;
+  voixOff: string;
+  activerVoix: string;
+  couperVoix: string;
 };
 
 // Durée de projection de chaque image (ou de chaque carton sans image)
@@ -47,6 +50,22 @@ function abonner(rappel: () => void) {
 }
 function usePrefereMoinsDAnimations() {
   return useSyncExternalStore(abonner, () => window.matchMedia(REQUETE_MOUVEMENT).matches, () => false);
+}
+
+// La synthèse vocale du navigateur (voix off) est-elle disponible ? (faux côté serveur)
+const sansAbonnement = () => () => {};
+function useVoixDisponible() {
+  return useSyncExternalStore(sansAbonnement, () => "speechSynthesis" in window, () => false);
+}
+
+// Lit une phrase avec la meilleure voix disponible dans la langue de la page
+function creerLecture(texte: string, langue: "fr" | "en") {
+  const lecture = new SpeechSynthesisUtterance(texte);
+  lecture.lang = langue === "fr" ? "fr-FR" : "en-GB";
+  const voix = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(langue));
+  lecture.voice = voix.find((v) => /natural|google|online/i.test(v.name)) ?? voix[0] ?? null;
+  lecture.rate = 0.95;
+  return lecture;
 }
 
 // Bobine de film (dessin) : tourne quand le film est en lecture
@@ -98,20 +117,26 @@ const stylePellicule = {
 export function SalleCinema({
   chapitres,
   textes,
+  langue,
   lienContact,
   lienAccueil,
 }: {
   chapitres: ChapitreCinema[];
   textes: TextesCinema;
+  langue: "fr" | "en";
   lienContact: string;
   lienAccueil: string;
 }) {
   const reduit = usePrefereMoinsDAnimations();
+  const voixDisponible = useVoixDisponible();
   const total = chapitres.length;
   const [position, setPosition] = useState({ chapitre: 0, image: 0 });
   const [lecture, setLecture] = useState(false);
   const [compte, setCompte] = useState(3); // compte à rebours d'ouverture (3, 2, 1)
+  const [voix, setVoix] = useState(false); // voix off activée par le visiteur (jamais automatique)
+  const [chapitreLu, setChapitreLu] = useState(-1); // dernier chapitre dont la voix off a fini de lire
   const pellicule = useRef<HTMLOListElement>(null);
+  const debutImage = useRef(0);
 
   const introVisible = compte > 0 && !reduit;
   const fin = position.chapitre >= total;
@@ -139,11 +164,43 @@ export function SalleCinema({
     });
   }, [chapitres]);
 
+  // Heure d'apparition de l'image projetée (pour savoir combien de temps elle est déjà restée)
+  useEffect(() => {
+    debutImage.current = performance.now();
+  }, [position]);
+
+  // Voix off : lit le récit du chapitre ; se coupe en pause, à la fin ou si on la désactive
+  const voixActive = voix && voixDisponible;
+  useEffect(() => {
+    if (!voixDisponible) return;
+    const synthese = window.speechSynthesis;
+    if (!voixActive || !enLecture || !chapitre) {
+      synthese.cancel();
+      return;
+    }
+    synthese.cancel();
+    const phrase = creerLecture(chapitre.recit, langue);
+    const index = position.chapitre;
+    phrase.onend = () => setChapitreLu(index);
+    phrase.onerror = () => setChapitreLu(index); // en cas de souci, le film continue quand même
+    synthese.speak(phrase);
+    return () => {
+      phrase.onend = null;
+      phrase.onerror = null;
+      synthese.cancel();
+    };
+  }, [voixActive, voixDisponible, enLecture, chapitre, position.chapitre, langue]);
+
+  // Lecture automatique : image suivante après DUREE_IMAGE ; avec la voix off, on attend
+  // qu'elle ait fini de lire avant de quitter la dernière image du chapitre.
   useEffect(() => {
     if (!enLecture) return;
-    const minuteur = setTimeout(avancer, DUREE_IMAGE);
+    const derniereImage = !chapitre || position.image >= chapitre.images.length - 1;
+    if (voixActive && derniereImage && chapitreLu !== position.chapitre) return;
+    const dejaEcoule = performance.now() - debutImage.current;
+    const minuteur = setTimeout(avancer, Math.max(1200, DUREE_IMAGE - dejaEcoule));
     return () => clearTimeout(minuteur);
-  }, [enLecture, position, avancer]);
+  }, [enLecture, position, avancer, voixActive, chapitreLu, chapitre]);
 
   // Choisir un chapitre arrête aussi le compte à rebours d'ouverture
   const aller = (index: number) => {
@@ -241,13 +298,28 @@ export function SalleCinema({
                 >
                   {compte}
                 </span>
-                <button
-                  type="button"
-                  onClick={basculerLecture}
-                  className="absolute right-4 bottom-4 rounded-full border border-foreground/30 px-4 py-2 text-petit text-foreground"
-                >
-                  {textes.passerIntro}
-                </button>
+                <div className="absolute inset-x-4 bottom-4 flex flex-wrap justify-end gap-2">
+                  {voixDisponible && (
+                    <button
+                      type="button"
+                      onClick={() => setVoix((v) => !v)}
+                      className={cn(
+                        "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-petit",
+                        voix ? "border-primary bg-primary text-primary-foreground" : "border-foreground/30 text-foreground"
+                      )}
+                    >
+                      {voix ? <Volume2 className="size-4" aria-hidden /> : <VolumeX className="size-4" aria-hidden />}
+                      {voix ? textes.couperVoix : textes.activerVoix}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={basculerLecture}
+                    className="rounded-full border border-foreground/30 px-4 py-2 text-petit text-foreground"
+                  >
+                    {textes.passerIntro}
+                  </button>
+                </div>
               </div>
             ) : fin ? (
               // Carton de fin
@@ -277,10 +349,11 @@ export function SalleCinema({
               // Pas encore d'image : carton façon cinéma muet
               <div
                 key={position.chapitre}
-                className="animate-in fade-in absolute inset-4 flex flex-col items-center justify-center gap-2 rounded-md border-4 border-double border-foreground/40 p-6 text-center duration-500 sm:inset-8"
+                className="animate-in fade-in absolute inset-4 flex flex-col items-center justify-start gap-2 rounded-md border-4 border-double border-foreground/40 p-4 text-center duration-500 sm:inset-8 sm:justify-center sm:p-6"
               >
                 <p className="font-heading text-[clamp(3rem,10vw,7rem)] leading-none font-extrabold text-primary">{chapitre.annee}</p>
-                <p className="font-heading text-h3">{chapitre.intitule}</p>
+                {/* Sur mobile, l'intitulé est déjà sur le fronton : on le masque pour laisser la place aux sous-titres */}
+                <p className="hidden font-heading text-h3 sm:block">{chapitre.intitule}</p>
               </div>
             )}
 
@@ -348,6 +421,18 @@ export function SalleCinema({
             <Button variant="ghost" size="icon-sm" onClick={() => aller(position.chapitre + 1)} disabled={fin} aria-label={textes.suivant}>
               <SkipForward aria-hidden />
             </Button>
+            {voixDisponible && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setVoix((v) => !v)}
+                aria-label={voix ? textes.couperVoix : textes.activerVoix}
+                className={cn("ml-1 border-l pl-3", voix && "text-lien")}
+              >
+                {voix ? <Volume2 aria-hidden /> : <VolumeX aria-hidden />}
+                <span className="hidden sm:inline">{textes.voixOff}</span>
+              </Button>
+            )}
           </div>
         </div>
 
