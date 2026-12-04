@@ -51,6 +51,63 @@ export const heroTemporaire = {
   },
 } as const;
 
+// À propos (section 2) — textes provisoires tirés du CV (profil, langues, centres d'intérêt)
+export const aproposTemporaire = {
+  // Chiffres clés (future table `chiffres_cles`) : valeur numérique animée + texte autour
+  chiffres: [
+    { valeur: 5, fr: { suffixe: "", libelle: "expériences professionnelles" }, en: { suffixe: "", libelle: "professional experiences" } },
+    { valeur: 2, fr: { suffixe: "e", libelle: "prix au Hackathon ADEPME 2025" }, en: { suffixe: "nd", libelle: "prize at the ADEPME Hackathon 2025" } },
+    { valeur: 1, fr: { suffixe: "", libelle: "certification Référent Digital" }, en: { suffixe: "", libelle: "Digital Lead certification" } },
+    { valeur: 3, fr: { suffixe: "", libelle: "langues parlées" }, en: { suffixe: "", libelle: "languages spoken" } },
+  ],
+  fr: {
+    surTitre: "À propos",
+    titreDebut: "Coordonner, structurer,",
+    titreMotCle: "livrer",
+    paragraphes: [
+      "Je suis chargée de projet et de coordination à la Delivery Unit du Made In Senegal Center, à Dakar. Au quotidien, je planifie les activités, je suis les livrables, je rédige les comptes rendus et je fais le lien entre les services.",
+      "Formée à Sonatel Academy comme Référente Digital et étudiante en marketing digital et en informatique, j'apporte en plus une vraie culture du digital : design, communication et web. Je comprends les équipes avec qui je travaille, et je parle leur langage.",
+    ],
+    atoutsTitre: "Ce que j'apporte",
+    atouts: [
+      { titre: "Méthode", texte: "Agilité (Scrum, Scrumban), planification et suivi rigoureux des livrables." },
+      { titre: "Coordination", texte: "Lien entre les équipes, comptes rendus clairs, amélioration des processus." },
+      { titre: "Culture digitale", texte: "Design, communication et web : je comprends chaque métier du projet." },
+    ],
+    languesTitre: "Langues",
+    langues: ["Wolof", "Français", "Anglais (intermédiaire)"],
+    interetsTitre: "En dehors du travail",
+    interets: [
+      { icone: "lecture", texte: "Lecture" },
+      { icone: "voyage", texte: "Voyage" },
+      { icone: "sport", texte: "Sport" },
+    ],
+  },
+  en: {
+    surTitre: "About",
+    titreDebut: "Coordinate, structure,",
+    titreMotCle: "deliver",
+    paragraphes: [
+      "I am a project and coordination officer at the Delivery Unit of the Made In Senegal Center in Dakar. Every day, I plan activities, track deliverables, write meeting reports and connect departments.",
+      "Trained at Sonatel Academy as a Digital Lead and studying digital marketing and computer science, I also bring a strong digital culture: design, communication and web. I understand the teams I work with, and I speak their language.",
+    ],
+    atoutsTitre: "What I bring",
+    atouts: [
+      { titre: "Method", texte: "Agile (Scrum, Scrumban), careful planning and tracking of deliverables." },
+      { titre: "Coordination", texte: "Linking teams, clear reports, process improvement." },
+      { titre: "Digital culture", texte: "Design, communication and web: I understand every role in the project." },
+    ],
+    languesTitre: "Languages",
+    langues: ["Wolof", "French", "English (intermediate)"],
+    interetsTitre: "Outside work",
+    interets: [
+      { icone: "lecture", texte: "Reading" },
+      { icone: "voyage", texte: "Travel" },
+      { icone: "sport", texte: "Sport" },
+    ],
+  },
+} as const;
+
 export const reseauxTemporaires = [
   { reseau: "LinkedIn", url: "https://www.linkedin.com/in/mame-bousso-thioune-519413352" },
   { reseau: "Instagram", url: "https://www.instagram.com/maame_boousso" },

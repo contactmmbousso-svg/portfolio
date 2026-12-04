@@ -2,6 +2,7 @@
 // du cahier des charges (Hero, À propos, Compétences, Projets, Parcours, Contact).
 // Le bloc « Démonstration » ci-dessous (composants de l'étape 5) sera retiré au fur et à mesure.
 import { ArrowRight } from "lucide-react";
+import { APropos } from "@/components/public/APropos";
 import { Button } from "@/components/ui/button";
 import { CarteProjet, type DonneesCarteProjet } from "@/components/public/CarteProjet";
 import { Hero } from "@/components/public/Hero";
@@ -41,6 +42,7 @@ export default async function Accueil() {
   return (
     <>
       <Hero />
+      <APropos />
 
       {/* --- Démonstration provisoire des composants (étape 5) --- */}
       <Section surTitre="Démonstration · étape 5" titre={<>Boutons <span className="text-lien">&</span> cartes</>}>

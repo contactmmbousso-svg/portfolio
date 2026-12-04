@@ -109,6 +109,21 @@
 - **Vérification :** testé en ordinateur (1280 px), en mobile (375 px, pas de défilement horizontal) et en mode sombre (fond noir, orange et blanc).
 - **Commit :** voir l'historique (`feat: palette orange et blanc + section Hero…`)
 
+### Étape 6 (section 2) — À propos
+- **Date :** 2026-12-04
+- **Prompt initial :**
+  > Oui, À propos.
+- **Résultat obtenu :** section « À propos » : titre « Coordonner, structurer, *livrer*. » (mot clé surligné en orange), présentation en 2 paragraphes tirés du CV, « Ce que j'apporte » en 3 étapes numérotées (Méthode, Coordination, Culture digitale), langues et centres d'intérêt en pastilles, 4 chiffres clés animés (5 expériences, 2e prix, 1 certification, 3 langues), dont une tuile orange pleine. FR et EN.
+- **Problèmes rencontrés :**
+  1. Le surlignage orange placé « derrière » le mot disparaissait sous le fond blanc de la section → classe `isolate` pour qu'il reste derrière le mot mais devant le fond.
+  2. Sur mobile, les 4 tuiles de chiffres empilées prenaient trop de hauteur → 2 tuiles par ligne.
+  3. Sur ordinateur, la colonne de droite laissait un grand vide → tuiles « collantes » (elles restent visibles pendant le défilement).
+- **Prompt amélioré :**
+  > Crée la section À propos : fond blanc, titre avec un mot clé surligné en orange, présentation tirée du CV (gestion de projet d'abord, digital en filigrane), « Ce que j'apporte » en étapes numérotées (style blackbuur), langues et centres d'intérêt, chiffres clés animés (style Bachir) en 600 ms maximum, sans animation si « réduire les animations » est activé. FR et EN, contenus provisoires.
+- **Résultat final :** `lint` et `build` sans erreur.
+- **Vérification :** ordinateur (1280 px), mobile (375 px, pas de défilement horizontal), mode sombre, version anglaise ; compteurs qui partent de 0 et s'arrêtent à la bonne valeur.
+- **Commit :** voir l'historique (`feat: section À propos…`)
+
 ---
 
 ## Sélection finale
