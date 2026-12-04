@@ -222,6 +222,20 @@
   }
 }
 
+/* Cartes du Hero qui flottent légèrement (section 7 : animation continue autorisée) */
+@keyframes flotter {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@utility animer-flottement {
+  animation: flotter 6s ease-in-out infinite;
+}
+
 /* Préférence « réduire les animations » : tout est désactivé (section 7) */
 @media (prefers-reduced-motion: reduce) {
   *,

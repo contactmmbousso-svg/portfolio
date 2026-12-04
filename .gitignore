@@ -24,3 +24,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+
+# photos provisoires (étapes 6-8), jamais sur GitHub : les vraies images iront dans Supabase Storage
+/public/temporaire/

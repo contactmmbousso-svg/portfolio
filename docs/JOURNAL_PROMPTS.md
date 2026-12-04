@@ -97,6 +97,18 @@
 - **Vérification :** testé dans le navigateur en mobile (375 px) et ordinateur (1280 px) : ouverture/fermeture du menu (bouton et touche Échap), passage FR → EN (`/en`, `lang="en"`, libellés traduits), mode sombre (fond #0B0B0C, pied #161616) conservé après rechargement, texte blanc sur le bouton noir, pied de page complet (réseaux, e-mail, WhatsApp provisoire, © 2026).
 - **Commit :** voir l'historique (`feat: structure et composants de base…`)
 
+### Étape 6 (section 1) — Palette orange et blanc + Hero
+- **Date :** 2026-12-04
+- **Prompt initial :**
+  > Le orange et le orange foncé sous « Me contacter », c'est bien. Je ne veux pas plusieurs couleurs : le bleu de nuit seulement pour le footer, pas de rose clair en fond. Comme blackbuur (jaune et noir), mais orange et blanc seulement. Pour le header, prends le modèle que je t'avais envoyé : les écritures d'un côté et la photo détourée de l'autre.
+- **Résultat obtenu :** règle d'usage des couleurs ajoutée dans REGLES_DESIGN.md (orange + blanc dominants, encre seulement dans le pied de page, pas de fond crème) ; bouton secondaire en contour orange ; composant `Section` avec fond blanc ou bande orange ; section Hero : textes à gauche (nom avec surlignage orange, titre, accroche, 2 boutons), photo à droite devant un grand cercle orange et un halo lumineux, 3 cartes d'information qui flottent.
+- **Problème rencontré :** la photo n'est pas encore détourée (aucun outil de détourage disponible sur l'ordinateur) → photo provisoire affichée en arche ; un réglage `detouree` permettra de passer au rendu libre dès que le PNG transparent sera fourni. Un petit point blanc sur fond orange a été retiré (règle de contraste).
+- **Prompt amélioré :**
+  > Applique la règle « orange + blanc dominants, encre seulement dans le footer » à REGLES_DESIGN.md et aux composants existants. Puis crée la section Hero sur le modèle Hawra : textes à gauche, photo détourée à droite devant un cercle orange, cartes flottantes (inspiration Bachir). Sur mobile, textes au-dessus de la photo. Contenus provisoires tirés de CADRAGE.md, en FR et EN.
+- **Résultat final :** `lint` et `build` sans erreur.
+- **Vérification :** testé en ordinateur (1280 px), en mobile (375 px, pas de défilement horizontal) et en mode sombre (fond noir, orange et blanc).
+- **Commit :** voir l'historique (`feat: palette orange et blanc + section Hero…`)
+
 ---
 
 ## Sélection finale

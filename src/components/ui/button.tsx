@@ -15,9 +15,10 @@ const buttonVariants = cva(
         // Principal : fond orange, texte encre (jamais de blanc sur l'orange)
         default:
           "bg-primary text-primary-foreground hover:bg-[color-mix(in_srgb,var(--primary),var(--encre)_12%)]",
-        // Secondaire : contour 1 px couleur du texte, fond transparent
+        // Secondaire : contour 2 px orange, texte orange foncé, rempli d'orange au survol
         outline:
-          "border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background",
+          "border-2 border-primary bg-transparent text-lien hover:bg-primary hover:text-primary-foreground",
+        // Plein encre : réservé à l'espace Admin (interdit en aplat sur le site public)
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_srgb,var(--secondary),var(--primary)_15%)]",
         // Bouton icône discret (navigation : langue, thème, menu)

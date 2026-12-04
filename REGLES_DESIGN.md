@@ -22,6 +22,12 @@
 - Fond clair / Fond sombre : #FFFFFF (surface douce #FFF7ED) / #0B0B0C (surface #161616)
 - Texte principal / Texte secondaire : clair → #0F172A / #475569 ; sombre → #F5F5F4 / #A8A29E
 - Couleurs d'état (succès, erreur, avertissement) : #16A34A / #DC2626 / #D97706
+- **Règle d'usage des couleurs (ajout du 2026-12-04, demandé par Mame Bousso)** — esprit de blackbuur.pro, transposé en **orange + blanc** :
+  - **Seules l'orange et le blanc dominent.** Les fonds de section sont **blancs** ; l'orange sert d'accent fort : boutons principaux, mots clés des titres, grands cercles et formes derrière la photo, numéros, soulignements, et parfois **une bande pleine orange** (texte encre dessus).
+  - **L'encre (bleu nuit) en aplat est réservée au pied de page.** Ailleurs, elle sert uniquement de couleur de texte (lisibilité) ; pas de boutons ni de blocs bleu nuit sur le site public.
+  - **La surface douce #FFF7ED n'est plus un fond de section.** Elle reste possible, très ponctuellement, pour un petit détail (survol, emplacement d'image vide).
+  - Bouton secondaire : contour orange, texte orange foncé (#C2410C), rempli d'orange au survol.
+  - Mode sombre : noir + orange + blanc (exactement l'esprit blackbuur.pro).
 - Règle de contraste : le texte doit rester lisible sur chaque fond. **Jamais de texte blanc sur l'orange #F97316** (contraste insuffisant) ; jamais de petit texte en #F97316 sur fond blanc.
 
 ## 3. Typographie
@@ -41,7 +47,7 @@
 ## 5. Composants
 - Boutons :
   - principal : pilule (arrondi complet), hauteur 48 px, fond orange, texte encre, flèche →
-  - secondaire : pilule, contour 1 px encre, fond transparent
+  - secondaire : pilule, contour 2 px orange, texte orange foncé, fond transparent (rempli d'orange au survol)
   - texte : souligné orange foncé, flèche →
   - états : survol = légère montée (−2 px) + orange plus foncé ; clic = rétrécit à 98 % ; désactivé = opacité 50 %, curseur interdit ; focus clavier = anneau orange 2 px
 - Cartes de projet : image 16:10 en haut, étiquette catégorie, titre, description courte, technologies en pastilles, liens ; arrondi 24 px ; bordure 1 px #E5E7EB ; ombre douce uniquement au survol
@@ -51,6 +57,7 @@
 
 ## 6. Images et icônes
 - Style des images : vraies photos uniquement (pas d'illustrations génériques) ; portrait du Hero **détouré** sur une forme orange avec halo lumineux derrière ; cartes d'information superposées sur la photo
+- **Mise en page du Hero (validée le 2026-12-04)** : comme le modèle Hawra Graphics — **textes d'un côté (gauche), photo détourée de l'autre (droite)** ; sur mobile, les textes passent au-dessus de la photo
 - Rapport largeur/hauteur des images de projet : 16:10
 - Bibliothèque d'icônes unique : Lucide (celle de shadcn/ui). Lucide ne fournit pas les logos des marques : les réseaux sociaux s'affichent avec leur **nom en texte + flèche ↗** (ajout du 2026-12-04, étape 5)
 - Textes alternatifs obligatoires sur toutes les images (FR et EN)
@@ -79,6 +86,7 @@ L'IA n'a PAS le droit de :
 - utiliser une autre bibliothèque d'icônes que Lucide ;
 - créer un composant sans respecter les règles ci-dessus (arrondis, tailles, états) ;
 - mettre un fond sombre par défaut (le sombre n'existe qu'en mode sombre) ;
+- utiliser le bleu nuit (encre) ou la surface crème comme fond de section ou de bouton sur le site public (encre en aplat = pied de page uniquement) ;
 - écrire une couleur en dur dans un composant : toujours passer par les variables du thème (pour que l'Admin puisse les changer) ;
 - ajouter une animation de plus de 600 ms ou qui ignore « réduire les animations » ;
 - afficher une image sans texte alternatif.
