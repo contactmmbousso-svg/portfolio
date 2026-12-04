@@ -1,0 +1,34 @@
+import { obtenirDictionnaire, langueCourante } from "@/i18n/dictionnaires";
+import { profilTemporaire } from "@/lib/donnees-temporaires";
+import { BarreNavigation } from "./BarreNavigation";
+
+// Partie serveur : prépare les textes dans la bonne langue, puis délègue
+// l'affichage interactif (menu mobile, thème, langue) à BarreNavigation.
+export async function Navigation() {
+  const [d, langue] = await Promise.all([obtenirDictionnaire(), langueCourante()]);
+  const n = d.navigation;
+
+  return (
+    <BarreNavigation
+      langue={langue}
+      nomLogo={profilTemporaire.nomLogo}
+      liens={[
+        { ancre: "a-propos", libelle: n.aPropos },
+        { ancre: "competences", libelle: n.competences },
+        { ancre: "projets", libelle: n.projets },
+        { ancre: "parcours", libelle: n.parcours },
+        { ancre: "contact", libelle: n.contact },
+      ]}
+      libelles={{
+        meContacter: n.meContacter,
+        ouvrirMenu: n.ouvrirMenu,
+        fermerMenu: n.fermerMenu,
+        menuPrincipal: n.menuPrincipal,
+        changerLangue: n.changerLangue,
+        modeSombre: n.modeSombre,
+        modeClair: n.modeClair,
+        allerAuContenu: n.allerAuContenu,
+      }}
+    />
+  );
+}

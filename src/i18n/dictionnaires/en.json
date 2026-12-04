@@ -1,0 +1,30 @@
+{
+  "navigation": {
+    "accueil": "Home",
+    "aPropos": "About",
+    "competences": "Skills",
+    "projets": "Projects",
+    "parcours": "Background",
+    "contact": "Contact",
+    "meContacter": "Contact me",
+    "ouvrirMenu": "Open menu",
+    "fermerMenu": "Close menu",
+    "menuPrincipal": "Main menu",
+    "changerLangue": "Lire le site en français",
+    "modeSombre": "Switch to dark mode",
+    "modeClair": "Switch to light mode",
+    "allerAuContenu": "Skip to content"
+  },
+  "piedDePage": {
+    "navigation": "Navigation",
+    "reseaux": "Social",
+    "contact": "Contact",
+    "droits": "All rights reserved.",
+    "nouvelOnglet": "(opens in a new tab)"
+  },
+  "projets": {
+    "demo": "View demo",
+    "code": "View code",
+    "details": "View project"
+  }
+}

@@ -47,6 +47,11 @@
   --ring: var(--orange);
   --lien: var(--orange-fonce);
 
+  /* Pied de page : fond encre, texte clair (section 5) */
+  --pied: var(--encre);
+  --pied-texte: #f5f5f4;
+  --pied-texte-secondaire: #a8a29e;
+
   /* Espace Admin (menu latéral) : mêmes règles que le site */
   --sidebar: var(--surface-douce);
   --sidebar-foreground: var(--encre);
@@ -82,6 +87,7 @@
   --input: rgb(245 245 244 / 0.16);
   --ring: var(--orange);
   --lien: var(--orange);        /* #F97316 sur #0B0B0C : contraste ≈ 7:1 */
+  --pied: #161616;
 
   --sidebar: #161616;
   --sidebar-foreground: #f5f5f4;
@@ -114,6 +120,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-lien: var(--lien);
+  --color-pied: var(--pied);
+  --color-pied-texte: var(--pied-texte);
+  --color-pied-texte-secondaire: var(--pied-texte-secondaire);
   --color-succes: var(--succes);
   --color-erreur: var(--erreur);
   --color-avertissement: var(--avertissement);

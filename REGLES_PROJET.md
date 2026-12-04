@@ -25,8 +25,8 @@
 |-------|----------|
 | `@supabase/ssr` | Méthode officielle pour utiliser Supabase Auth avec Next.js (sessions dans les cookies, côté serveur) |
 | `zod` + `react-hook-form` | Validation des formulaires **côté client et côté serveur** avec les mêmes règles (exigé par la section 7) ; c'est ce que shadcn/ui utilise pour ses formulaires |
-| `next-intl` | Version bilingue FR/EN (bonus retenu) avec des adresses `/fr/...` et `/en/...` |
-| `next-themes` | Mode clair / mode sombre (bonus retenu) sans clignotement au chargement |
+| *(aucune bibliothèque)* — bilingue | Méthode **intégrée à Next.js 16** (guide officiel « internationalization ») : adresses `/fr/...` et `/en/...`, dossier `src/app/[lang]`, `src/proxy.ts`, dictionnaires JSON dans `src/i18n/`. `next-intl` abandonné : dépendance en moins, compatible avec le cache de Next.js 16. |
+| *(aucune bibliothèque)* — mode sombre | Méthode **officielle Next.js 16** (guide « preventing-flash-before-hydration ») : script dans `<head>` + `src/lib/theme.ts`. `next-themes` abandonné : il provoquait une erreur React 19 (« script tag while rendering »). |
 | `motion` (ex-Framer Motion) | Animations discrètes inspirées de bachirjeeng.netlify.app, faites pour React, gèrent « réduire les animations » |
 | `@dnd-kit` | Réordonner compétences, projets et liens par glisser-déposer dans l'Admin |
 | `browser-image-compression` | Convertir et alléger les images en WebP < 300 Ko avant l'envoi |
@@ -52,13 +52,11 @@ Aucune autre dépendance ne peut être ajoutée sans être justifiée ici.
 ├── ref/                      # contenus sources personnels — JAMAIS envoyé sur GitHub
 ├── supabase/
 │   └── migrations/           # scripts SQL (tables, RLS, buckets), numérotés
-├── messages/
-│   ├── fr.json               # textes fixes de l'interface (FR)
-│   └── en.json               # textes fixes de l'interface (EN)
-├── public/                   # fichiers statiques (favicon)
+├── public/                   # fichiers statiques
 └── src/
     ├── app/
-    │   ├── [locale]/             # partie publique bilingue
+    │   ├── globals.css           # thème (couleurs, polices, tailles)
+    │   ├── [lang]/               # partie publique bilingue (/fr, /en)
     │   │   ├── layout.tsx
     │   │   ├── page.tsx          # accueil : toutes les sections
     │   │   ├── projets/[slug]/page.tsx
@@ -79,9 +77,8 @@ Aucune autre dépendance ne peut être ajoutée sans être justifiée ici.
     │   ├── validations/          # schémas zod (un fichier par module)
     │   ├── data/                 # fonctions de lecture du contenu
     │   └── utils.ts
-    ├── i18n/                     # configuration next-intl
-    └── middleware.ts (ou proxy.ts selon la version de Next.js)
-                                  # langue + protection de /admin
+    ├── i18n/                     # langues + dictionnaires fr.json / en.json (textes fixes de l'interface)
+    └── proxy.ts                  # (ex-« middleware ») langue dans l'adresse + protection de /admin
 ```
 
 ---
@@ -95,6 +92,8 @@ Aucune autre dépendance ne peut être ajoutée sans être justifiée ici.
 - **Après chaque écriture** dans l'Admin : appeler `revalidatePath()` sur les pages publiques concernées, pour que le site se mette à jour **immédiatement** (indispensable pour la démonstration en direct).
 - **Couleurs** : jamais de code couleur dans un composant ; uniquement les classes du thème défini dans `src/app/globals.css` (`bg-primary`, `text-lien`, `bg-muted`, `text-erreur`…). Le module Apparence remplacera les variables (`--orange`, `--encre`…) par les valeurs de la table `apparence`.
 - **Typographie** : classes `text-h1`, `text-h2`, `text-h3`, `text-corps`, `text-petit`, `font-heading` ; conteneur de page = classe `conteneur` (1200 px max) ; paragraphes longs = `texte-lisible` (70 caractères).
+- **Classes** : toujours importer `cn` depuis `@/lib/utils` (version configurée avec nos tailles de texte), jamais depuis `"cn"` directement.
+- **Encodage** : tous les fichiers sont en UTF-8. Ne jamais réécrire un fichier avec un script PowerShell 5.1 sans forcer l'UTF-8 (sinon les accents deviennent « Ã© »).
 - **Espacements** : unité de base 8 px. Avec Tailwind (1 unité = 4 px), on n'utilise que des valeurs **paires** pour les marges et espacements (`p-2`, `gap-4`, `py-16`, `mt-24`…).
 - **Textes** : jamais de texte de contenu écrit en dur ; il vient de la base (FR et EN).
 - **TypeScript** : pas de `any` ; types générés depuis Supabase.
@@ -108,7 +107,7 @@ Aucune autre dépendance ne peut être ajoutée sans être justifiée ici.
 2. Seules les clés **publiques** de Supabase (`NEXT_PUBLIC_SUPABASE_URL`, clé `anon`/publishable) peuvent aller dans le navigateur. La clé `service_role` n'est **jamais** utilisée côté navigateur ; idéalement, elle n'est pas utilisée du tout.
 3. **Un seul compte administrateur**. Les **inscriptions publiques sont désactivées** dans Supabase Auth.
 4. **RLS activée sur toutes les tables**. L'écriture est autorisée seulement si l'utilisateur connecté est l'administratrice (fonction SQL `est_admin()` qui vérifie son identifiant), pas simplement « connecté ».
-5. **Toutes les routes `/admin`** (sauf `/admin/login`) sont protégées par le middleware **et** revérifiées côté serveur dans le layout et dans chaque Server Action.
+5. **Toutes les routes `/admin`** (sauf `/admin/login`) sont protégées par `src/proxy.ts` **et** revérifiées côté serveur dans le layout et dans chaque Server Action.
 6. **Validation des saisies** avec zod côté formulaire **et** côté serveur.
 7. **Fichiers** : images limitées à JPG, PNG et WebP, et à 2 Mo avant compression ; CV limité au PDF, 5 Mo. Le type est vérifié côté serveur, et les buckets Storage ont leurs propres règles (lecture publique, écriture admin).
 8. **Formulaire de contact** : champ piège invisible (*honeypot*), délai minimal avant envoi et limite du nombre d'envois. Le public peut **insérer** un message, jamais le **lire**.

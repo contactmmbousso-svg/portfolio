@@ -75,6 +75,28 @@
 - **Vérification :** mesurée dans le navigateur : titres en Bricolage Grotesque 800 (41 px sur mobile, 72 px sur ordinateur), texte en DM Sans 16 px, fond #FFFFFF, texte #0F172A, liens #C2410C ; mode sombre testé (fond #0B0B0C).
 - **Commit :** voir l'historique (`feat: initialisation Next.js…`)
 
+### Étape 5 — Structure et composants de base (méthode CREATE)
+- **Date :** 2026-12-04
+- **Méthode CREATE** (non définie dans le cahier des charges ; interprétation retenue : le cadre de prompt de Dave Birss) :
+  - **C**haracter (rôle) : « Tu es développeur front-end Next.js 16, rigoureux sur l'accessibilité. »
+  - **R**equest (demande) : « Crée la mise en page globale : navigation, pied de page, conteneur, boutons et cartes. »
+  - **E**xamples (exemples) : barre fixe floutée et cartes superposées de bachirjeeng.netlify.app ; boutons pilule et propreté de blackbuur.pro.
+  - **A**djustments (ajustements) : respecter REGLES_DESIGN.md (pilule 48 px, cartes arrondies à 24 px, encre/orange, texte encre sur orange), bilingue FR/EN et mode clair/sombre visibles en permanence, menu plein écran sur mobile.
+  - **T**ype of output (format) : composants React dans `src/components/public/`, page temporaire de démonstration.
+  - **E**xtras : « Lis d'abord les deux fichiers de règles et AGENTS.md ; ne touche à aucun autre module ; explique-moi comment tester. »
+- **Résultat obtenu :** Navigation (barre fixe, menu mobile plein écran, FR/EN, clair/sombre, lien d'évitement « Aller au contenu »), PiedDePage (fond encre), Section (conteneur + espacements), Button personnalisé, CarteProjet, Pastille, Logo texte provisoire.
+- **Problèmes rencontrés (échecs analysés) :**
+  1. **`new Date()` interdit** dans une page pré-construite par Next.js 16 (année du copyright) → fonction mise en cache avec `"use cache"` + `cacheLife("days")`.
+  2. **Texte invisible sur le bouton noir** : l'utilitaire `cn` prenait `text-corps` (taille) pour une couleur et supprimait la couleur du texte → `cn` configuré avec nos tailles dans `src/lib/utils.ts`.
+  3. **Accents cassés** (« Ã© ») après un remplacement automatique avec PowerShell 5.1 (mauvais encodage) → fichiers réparés, règle d'encodage UTF-8 ajoutée dans REGLES_PROJET.md.
+  4. **Erreur React 19 « script tag »** causée par `next-themes` → remplacé par la méthode officielle Next.js 16 (script dans `<head>`), sans bibliothèque.
+  5. **Ancienne page gardée en mémoire** lors du changement de langue (contenu en double, caché) → le bouton FR/EN recharge entièrement la page.
+  6. Lucide n'a plus de logos de marques → réseaux affichés en texte + flèche (règle de design complétée).
+- **Décision :** bilingue fait avec la méthode intégrée à Next.js 16 au lieu de `next-intl` (dépendance en moins).
+- **Résultat final :** `lint` et `build` sans erreur ; console du navigateur sans erreur ni avertissement.
+- **Vérification :** testé dans le navigateur en mobile (375 px) et ordinateur (1280 px) : ouverture/fermeture du menu (bouton et touche Échap), passage FR → EN (`/en`, `lang="en"`, libellés traduits), mode sombre (fond #0B0B0C, pied #161616) conservé après rechargement, texte blanc sur le bouton noir, pied de page complet (réseaux, e-mail, WhatsApp provisoire, © 2026).
+- **Commit :** voir l'historique (`feat: structure et composants de base…`)
+
 ---
 
 ## Sélection finale
