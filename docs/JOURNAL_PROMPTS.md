@@ -212,6 +212,20 @@
 - **Vérification :** billet sur ordinateur et mobile (375 px, pas de défilement horizontal) ; voix off testée (voix « Microsoft Hortense », passage au chapitre suivant ~1,5 s après la fin de la phrase) ; plus de chevauchement sur mobile.
 - **Commit :** `feat: billet de cinéma sur l'accueil et voix off dans la salle`
 
+### Parcours : photos dans ref/Parcours + bac en 2023
+- **Date :** 2026-12-04
+- **Prompt initial :**
+  > Attention, les photos du parcours sont dans le dossier ref, dans Parcours. Le bac, c'est 2023 : l'année scolaire était 2022-2023, je l'ai eu en 2023.
+- **Résultat obtenu :**
+  1. Les dossiers vides créés à la racine (`parcours/`) sont supprimés ; on utilise `ref/Parcours/<année>` (déjà jamais envoyé sur GitHub).
+  2. Nouvelle règle d'affichage `anneeAffichee` : pour un chapitre terminé, on montre l'année d'obtention (fin), sinon l'année de début. Le bac affiche donc 2023 (pellicule, écran, billet de l'accueil) ; les autres années ne changent pas.
+  3. Première photo du bac (`ref/Parcours/2023`) recadrée pour ne garder que Mame Bousso (une personne floue passait au fond, règle n°7), convertie en WebP (34 Ko).
+- **Problème rencontré :** le premier recadrage coupait le visage → marge gauche élargie, sans faire réapparaître la personne du fond.
+- **Prompt amélioré :**
+  > Lis les règles. Les photos du parcours sont dans ref/Parcours/<année>. Pour un diplôme, affiche l'année d'obtention (fin de l'année scolaire), pas l'année de début. Intègre la photo de 2023 au chapitre Bac, recadrée pour qu'une seule personne soit visible.
+- **Résultat final :** `lint` et `build` sans erreur ; pellicule « 2023, 2024, 2025… », billet « Début 2023 ».
+- **Commit :** `fix: bac affiché en 2023 et photos du parcours lues dans ref/Parcours`
+
 ---
 
 ## Sélection finale

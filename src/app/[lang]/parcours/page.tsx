@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SalleCinema, type ChapitreCinema } from "@/components/public/cinema/SalleCinema";
 import { langueCourante } from "@/i18n/dictionnaires";
-import { formaterPeriode } from "@/lib/dates";
+import { anneeAffichee, formaterPeriode } from "@/lib/dates";
 import { parcoursTemporaire } from "@/lib/donnees-temporaires";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,7 +20,7 @@ export default async function PageParcours() {
       const t = e[langue];
       const altImages = t.altImages as readonly string[];
       return {
-        annee: e.debut.slice(0, 4),
+        annee: anneeAffichee(e.debut, e.fin),
         periode: formaterPeriode(e.debut, e.fin, langue, textes.aujourdhui),
         intitule: t.intitule,
         organisation: e.organisation,

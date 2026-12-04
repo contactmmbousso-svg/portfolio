@@ -27,5 +27,3 @@ yarn-error.log*
 
 # photos provisoires (étapes 6-8), jamais sur GitHub : les vraies images iront dans Supabase Storage
 /public/temporaire/
-# photos du parcours fournies par Mame Bousso (un dossier par chapitre), jamais sur GitHub
-/parcours/
