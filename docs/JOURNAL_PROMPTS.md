@@ -174,6 +174,26 @@
 - **Vérification :** ordinateur (1280 px, repères bien centrés sur la ligne), mobile (375 px, pas de défilement horizontal), mode sombre, version anglaise.
 - **Commit :** voir l'historique (`feat: section Parcours…`)
 
+### Retour arrière Hero + Parcours « salle de cinéma »
+- **Date :** 2026-12-04
+- **Prompt initial :**
+  > Remets le header comme il était : les écritures à gauche, la photo à droite, avec la taille qu'elle avait. Pour le parcours, je veux quelque chose d'immersif, comme un cinéma : sur l'accueil juste une petite chose avec un call to action qui mène vers une page. Cette page est une salle de cinéma, avec les trucs rétro qui tournent (bobines), les petits carrés de pellicule, l'image projetée sur l'écran. Une histoire : bac scientifique, licence marketing, certification Référent Digital (ce que j'ai vécu à Sonatel Academy), UVS, cheffe de projet digital, design graphique… avec des images.
+- **Résultat obtenu :**
+  1. Hero restauré tel qu'au commit `a3159ec` avec `git checkout` (commande Git qui reprend un fichier d'une ancienne version) — commit séparé.
+  2. Accueil : la frise est remplacée par une bande orange (pellicule décorative avec les années + bouton blanc « Entrer dans la salle »).
+  3. Nouvelle page `/[langue]/parcours` : marquise lumineuse, écran entre deux rideaux orange, faisceau au-dessus des fauteuils, projecteur à bobines qui tournent pendant la lecture (avec les commandes), pellicule cliquable, compte à rebours 3-2-1, carton « À suivre… » avec boutons Contact / Accueil. 10 chapitres triés par date, chacun avec une phrase de récit à la première personne. Flèches du clavier pour changer de chapitre, annonce pour les lecteurs d'écran.
+- **Problèmes rencontrés :**
+  1. **Erreur d'hydratation** (le HTML préparé par le serveur ne correspondait pas exactement à celui du navigateur) : les positions des trous des bobines, calculées avec des sinus, différaient à la 17e décimale → arrondi à 2 décimales.
+  2. Pendant le compte à rebours, changer de chapitre au clavier affichait un mauvais titre → toute navigation arrête l'introduction.
+  3. Sur mobile, le carton de fin débordait de l'écran → textes et boutons plus compacts sur petit écran.
+  4. Une salle de cinéma est sombre, alors que les règles interdisent le fond sombre par défaut → **exception écrite dans REGLES_DESIGN.md** pour cette page seulement.
+  5. Photos : seules celles où une seule personne est visible sont utilisées (règle n°7) ; plusieurs chapitres n'ont pas encore d'image → carton façon cinéma muet en attendant.
+- **Prompt amélioré :**
+  > Lis les règles. Sur l'accueil, remplace la frise du Parcours par une bande orange avec un bouton vers /[langue]/parcours. Crée cette page comme une salle de cinéma (écran, rideaux, faisceau, projecteur à bobines avec commandes, pellicule cliquable), qui raconte le parcours chapitre par chapitre du plus ancien au plus récent, avec lecture automatique pouvant être mise en pause, navigation au clavier, et aucune animation si « réduire les animations » est activé. Ajoute l'exception « page sombre » dans REGLES_DESIGN.md.
+- **Résultat final :** `lint` et `build` sans erreur ; pages `/fr/parcours` et `/en/parcours` générées ; images de 24 à 68 Ko.
+- **Vérification :** ordinateur (1280 px) et mobile (375 px, pas de défilement horizontal) ; clic sur un cadre de la pellicule, défilement automatique des images d'un chapitre, flèches du clavier, carton de fin, version anglaise, aucune erreur dans la console.
+- **Commits :** `0ca89e3` — revert: Hero remis comme avant ; puis `feat: parcours en salle de cinéma…`
+
 ---
 
 ## Sélection finale

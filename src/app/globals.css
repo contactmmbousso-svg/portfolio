@@ -247,6 +247,29 @@
   animation: defiler 40s linear infinite;
 }
 
+/* Salle de cinéma (page Parcours) : léger scintillement de la lumière du projecteur */
+@keyframes scintiller {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  40% {
+    opacity: 0.6;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.75;
+  }
+}
+@utility animer-scintillement {
+  animation: scintiller 0.4s steps(1) infinite;
+}
+
 /* Préférence « réduire les animations » : tout est désactivé (section 7) */
 @media (prefers-reduced-motion: reduce) {
   *,

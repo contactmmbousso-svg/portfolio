@@ -62,6 +62,11 @@
 - Bibliothèque d'icônes unique : Lucide (celle de shadcn/ui). Lucide ne fournit pas les logos des marques : les réseaux sociaux s'affichent avec leur **nom en texte + flèche ↗** (ajout du 2026-12-04, étape 5)
 - Textes alternatifs obligatoires sur toutes les images (FR et EN)
 
+- **Page Parcours « salle de cinéma » (ajout du 2026-12-04, demandé par Mame Bousso)** : sur l'accueil, le Parcours est une **bande orange** avec une petite pellicule décorative et un bouton « Entrer dans la salle ». Il mène à la page `/[langue]/parcours`, où le parcours est raconté comme un film, du bac jusqu'à aujourd'hui : marquise lumineuse (titre du chapitre), écran entre deux rideaux orange, faisceau du projecteur au-dessus des fauteuils, projecteur à bobines (avec les commandes lecture / pause / précédent / suivant), pellicule cliquable (un cadre par chapitre), compte à rebours 3-2-1 à l'ouverture. Un chapitre sans photo s'affiche comme un carton de cinéma muet (année + titre).
+  - **Exception validée** : cette page est **toujours sombre** (noir + orange + blanc, les couleurs du mode sombre), même en mode clair, car c'est une salle de cinéma.
+  - Animations continues autorisées sur cette page uniquement : bobines qui tournent et scintillement du projecteur pendant la lecture. La lecture automatique peut être mise en pause ; avec « réduire les animations », rien ne bouge et le film ne démarre pas tout seul.
+  - Photos : une seule personne visible par photo (règle n°7), images projetées dans leur format d'origine.
+
 ## 7. Animations et interactions
 - Animations autorisées : apparition douce vers le haut au défilement, cartes du Hero qui flottent légèrement, compteurs chiffrés, bandeau de logos qui défile, défilement fluide
 - Durée maximale : 600 ms par animation (hors bandeau continu)

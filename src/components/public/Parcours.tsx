@@ -1,90 +1,67 @@
-import { Briefcase, GraduationCap } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Clapperboard } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Section } from "@/components/public/Section";
 import { langueCourante } from "@/i18n/dictionnaires";
-import type { Langue } from "@/i18n/config";
 import { parcoursTemporaire } from "@/lib/donnees-temporaires";
-import { cn } from "@/lib/utils";
 
-type Element = (typeof parcoursTemporaire.elements)[number];
+// Perforations orange de la petite pellicule décorative
+const stylePerforations = {
+  backgroundImage:
+    "linear-gradient(90deg, var(--primary) 0 10px, transparent 10px), linear-gradient(90deg, var(--primary) 0 10px, transparent 10px)",
+  backgroundSize: "20px 6px, 20px 6px",
+  backgroundPosition: "0 6px, 0 calc(100% - 6px)",
+  backgroundRepeat: "repeat-x",
+};
 
-// Affiche une date « AAAA-MM » en « déc. 2025 » (FR) ou « Dec 2025 » (EN) ; « AAAA » reste l'année seule.
-function formaterDate(date: string, langue: Langue) {
-  const [annee, mois] = date.split("-").map(Number);
-  if (!mois) return String(annee);
-  return new Intl.DateTimeFormat(langue, { month: "short", year: "numeric", timeZone: "UTC" }).format(
-    new Date(Date.UTC(annee, mois - 1, 1))
-  );
-}
-
-// Section 5 — Expériences et formations (REGLES_DESIGN.md) : fond blanc, deux frises chronologiques
-// (expériences à gauche, formations à droite ; l'une sous l'autre sur mobile).
-// Repères orange sur la ligne ; ce qui est en cours a un repère plein et une pastille « En cours ».
+// Section 5 de l'accueil — Parcours, en bande orange : une accroche et un bouton qui mène
+// à la page « salle de cinéma » (/[langue]/parcours), où le parcours est raconté comme un film.
 export async function Parcours() {
   const langue = await langueCourante();
   const t = parcoursTemporaire[langue];
-  const colonnes = [
-    { titre: t.experiencesTitre, Icone: Briefcase, elements: parcoursTemporaire.elements.filter((e) => e.type === "experience") },
-    { titre: t.formationsTitre, Icone: GraduationCap, elements: parcoursTemporaire.elements.filter((e) => e.type === "formation") },
-  ];
+  // Années des chapitres, du plus ancien au plus récent, pour la pellicule décorative
+  const annees = [...new Set(parcoursTemporaire.elements.map((e) => e.debut.slice(0, 4)))].sort();
 
   return (
     <Section
       id="parcours"
+      fond="orange"
       surTitre={t.surTitre}
       introduction={t.introduction}
       titre={
         <>
           {t.titreDebut}{" "}
           <span className="relative isolate inline-block">
-            <span aria-hidden className="absolute inset-x-[-0.15em] inset-y-[0.08em] -z-10 -rotate-1 rounded-xl bg-primary" />
-            <span className="text-primary-foreground">{t.titreMotCle}</span>
+            <span aria-hidden className="absolute inset-x-[-0.15em] inset-y-[0.08em] -z-10 -rotate-1 rounded-xl bg-background" />
+            <span className="text-foreground">{t.titreMotCle}</span>
           </span>
           .
         </>
       }
     >
-      <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
-        {colonnes.map(({ titre, Icone, elements }) => (
-          <div key={titre} className="flex flex-col gap-8">
-            <h3 className="flex items-center gap-4">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <Icone className="size-6" aria-hidden />
-              </span>
-              {titre}
-            </h3>
-            <ol className="ml-6 flex flex-col gap-8 border-l-2 pl-8">
-              {elements.map((e: Element) => {
-                const enCours = e.fin === null;
-                const texte = e[langue];
-                return (
-                  <li key={e.debut + e.organisation} className="relative flex flex-col gap-2">
-                    {/* Repère sur la ligne : plein si en cours, contour sinon */}
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "absolute top-1 -left-[calc(2rem+9px)] size-4 rounded-full border-4 border-primary ring-4 ring-background",
-                        enCours ? "bg-primary" : "bg-background"
-                      )}
-                    />
-                    <p className="flex flex-wrap items-center gap-2 text-petit font-medium uppercase tracking-widest text-lien">
-                      {formaterDate(e.debut, langue)} — {e.fin ? formaterDate(e.fin, langue) : t.aujourdhui}
-                      {enCours && (
-                        <span className="rounded-full bg-primary px-2 py-0.5 text-[0.75rem] tracking-wider text-primary-foreground">
-                          {t.enCours}
-                        </span>
-                      )}
-                    </p>
-                    <h4 className="font-bold">{texte.intitule}</h4>
-                    <p className="text-petit text-muted-foreground">
-                      {e.organisation} · {e.lieu}
-                    </p>
-                    {texte.description && <p className="texte-lisible text-muted-foreground">{texte.description}</p>}
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        ))}
+      {/* Petite pellicule décorative : les années du parcours */}
+      <div aria-hidden className="-rotate-1 overflow-hidden rounded-xl bg-background px-4 py-6" style={stylePerforations}>
+        <div className="flex gap-3">
+          {annees.map((a) => (
+            <span
+              key={a}
+              className="flex h-20 min-w-32 flex-1 items-center justify-center rounded-md border-2 border-primary font-heading text-h3 font-extrabold text-foreground"
+            >
+              {a}
+            </span>
+          ))}
+          <span className="flex h-20 min-w-32 flex-1 items-center justify-center rounded-md bg-primary text-primary-foreground">
+            <Clapperboard className="size-8" />
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <Button asChild size="lg" className="bg-background text-foreground hover:bg-background">
+          <Link href={`/${langue}/parcours`} className="no-underline">
+            <Clapperboard aria-hidden /> {t.boutonEntrer} <ArrowRight aria-hidden />
+          </Link>
+        </Button>
       </div>
     </Section>
   );
