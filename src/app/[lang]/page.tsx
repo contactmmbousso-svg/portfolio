@@ -3,6 +3,7 @@
 import { APropos } from "@/components/public/APropos";
 import { Competences } from "@/components/public/Competences";
 import { Hero } from "@/components/public/Hero";
+import { Parcours } from "@/components/public/Parcours";
 import { Projets } from "@/components/public/Projets";
 
 export default function Accueil() {
@@ -12,6 +13,7 @@ export default function Accueil() {
       <APropos />
       <Competences />
       <Projets />
+      <Parcours />
     </>
   );
 }

@@ -266,6 +266,145 @@ export const projetsTemporaires = {
   ],
 } as const;
 
+// Parcours (section 5) — expériences et formations du CV. Future table `experiences`
+// (intitulé, organisation, lieu, date_debut, date_fin vide = en cours, description, type, ordre).
+// Dates au format « AAAA-MM » (ou « AAAA » si le mois n'est pas connu).
+export const parcoursTemporaire = {
+  fr: {
+    surTitre: "Parcours",
+    titreDebut: "Mon",
+    titreMotCle: "parcours",
+    introduction: "Des expériences de coordination et de digital, et une formation qui continue.",
+    experiencesTitre: "Expériences",
+    formationsTitre: "Formations",
+    enCours: "En cours",
+    aujourdhui: "aujourd'hui",
+  },
+  en: {
+    surTitre: "Background",
+    titreDebut: "My",
+    titreMotCle: "background",
+    introduction: "Coordination and digital experience, and learning that never stops.",
+    experiencesTitre: "Experience",
+    formationsTitre: "Education",
+    enCours: "Ongoing",
+    aujourdhui: "present",
+  },
+  elements: [
+    {
+      type: "experience",
+      organisation: "Delivery Unit – Made In Senegal Center (Ministère de l'Industrie et du Commerce)",
+      lieu: "Dakar",
+      debut: "2025-12",
+      fin: null,
+      fr: {
+        intitule: "Chargée de projet & coordination",
+        description: "Coordination et suivi opérationnel des projets, planification des activités, gestion des livrables, comptes rendus de réunion, coordination interservices et amélioration des processus.",
+      },
+      en: {
+        intitule: "Project & Coordination Officer",
+        description: "Operational coordination and follow-up of projects, activity planning, deliverable management, meeting reports, cross-department coordination and process improvement.",
+      },
+    },
+    {
+      type: "experience",
+      organisation: "Sonatel Academy",
+      lieu: "Dakar",
+      debut: "2025-09",
+      fin: "2025-12",
+      fr: {
+        intitule: "UI/UX Designer · Sites web CMS · SEO & SEA",
+        description: "Interfaces sur Figma, sites et portfolios sur WordPress et Webflow, hébergement, référencement naturel et payant, analyse de trafic avec Google Analytics.",
+      },
+      en: {
+        intitule: "UI/UX Designer · CMS websites · SEO & SEA",
+        description: "Interfaces in Figma, websites and portfolios on WordPress and Webflow, hosting, organic and paid search, traffic analysis with Google Analytics.",
+      },
+    },
+    {
+      type: "experience",
+      organisation: "Sonatel Academy (Orange Digital Center)",
+      lieu: "Dakar",
+      debut: "2025-07",
+      fin: "2025-08",
+      fr: {
+        intitule: "Community Manager / Social Media Manager",
+        description: "Stratégie de communication digitale, ligne et calendrier éditoriaux, création de contenu, campagnes Facebook, LinkedIn et Twitter Ads, modération et reporting.",
+      },
+      en: {
+        intitule: "Community Manager / Social Media Manager",
+        description: "Digital communication strategy, editorial line and calendar, content creation, Facebook, LinkedIn and Twitter Ads campaigns, moderation and reporting.",
+      },
+    },
+    {
+      type: "experience",
+      organisation: "Projet ALMEMO, Sonatel Academy",
+      lieu: "Dakar",
+      debut: "2025-04",
+      fin: "2025-07",
+      fr: {
+        intitule: "Designer graphique et monteuse vidéo",
+        description: "Logo, charte graphique et identité visuelle ; supports de communication (cartes de visite, flyers, affiches, brochures) ; montage et sous-titrage vidéo.",
+      },
+      en: {
+        intitule: "Graphic Designer and Video Editor",
+        description: "Logo, brand guidelines and visual identity; marketing materials (business cards, flyers, posters, brochures); video editing and subtitling.",
+      },
+    },
+    {
+      type: "experience",
+      organisation: "GreenFuture, Sonatel Academy",
+      lieu: "Dakar",
+      debut: "2024-03",
+      fin: "2024-04",
+      fr: {
+        intitule: "Cheffe de projet digital",
+        description: "Projet digital mené dans le cadre de la formation à Sonatel Academy.",
+      },
+      en: {
+        intitule: "Digital Project Manager",
+        description: "Digital project led as part of the Sonatel Academy programme.",
+      },
+    },
+    {
+      type: "formation",
+      organisation: "Université Numérique Cheikh Hamidou Kane (ex-UVS)",
+      lieu: "Dakar",
+      debut: "2025",
+      fin: null,
+      fr: { intitule: "Licence en Informatique – Développement d'applications web et mobiles", description: "" },
+      en: { intitule: "Bachelor's in Computer Science – Web and Mobile App Development", description: "" },
+    },
+    {
+      type: "formation",
+      organisation: "Sonatel Academy (École de code)",
+      lieu: "Dakar",
+      debut: "2025-02",
+      fin: "2025-11",
+      fr: { intitule: "Certification professionnelle Référent Digital", description: "" },
+      en: { intitule: "Professional certification – Digital Lead", description: "" },
+    },
+    {
+      type: "formation",
+      organisation: "École 221",
+      lieu: "Dakar",
+      debut: "2024-01",
+      fin: null,
+      fr: { intitule: "Licence en Marketing Communication Digitale", description: "" },
+      en: { intitule: "Bachelor's in Digital Marketing & Communication", description: "" },
+    },
+    {
+      type: "formation",
+      organisation: "Lycée Seydina Limamoulaye",
+      lieu: "Guédiawaye",
+      debut: "2022-10",
+      fin: "2023-07",
+      fr: { intitule: "Baccalauréat scientifique (série S)", description: "" },
+      en: { intitule: "Scientific Baccalaureate (Series S)", description: "" },
+    },
+  ],
+} as const;
+
 export const reseauxTemporaires = [
   { reseau: "LinkedIn", url: "https://www.linkedin.com/in/mame-bousso-thioune-519413352" },
   { reseau: "Instagram", url: "https://www.instagram.com/maame_boousso" },

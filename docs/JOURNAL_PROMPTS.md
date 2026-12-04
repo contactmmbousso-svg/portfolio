@@ -160,6 +160,20 @@
 - **Vérification :** ordinateur (1280 px, 3 cartes alignées), mobile (375 px, pas de défilement horizontal), mode sombre, version anglaise.
 - **Commit :** voir l'historique (`feat: section Projets…`)
 
+### Étape 6 (section 5) — Expériences et formations (Parcours)
+- **Date :** 2026-12-04
+- **Prompt initial :**
+  > Oui, Parcours.
+- **Résultat obtenu :** section « Parcours » : titre « Mon *parcours*. », deux frises chronologiques côte à côte (Expériences : 5 postes ; Formations : 4 diplômes et certification), l'une sous l'autre sur mobile. Repère orange plein et pastille « En cours » pour ce qui continue. Dates écrites automatiquement selon la langue (« déc. 2025 » / « Dec 2025 »). FR et EN.
+- **Problèmes rencontrés :**
+  1. Le CV ne donne pas le mois de début de la licence à l'UNCHK (« depuis 2025 ») → les dates acceptent l'année seule.
+  2. Pour que l'Admin puisse gérer les dates plus tard, elles sont stockées au format « AAAA-MM » (pas en texte libre), et une fin vide veut dire « en cours » (comme prévu dans la table `experiences`).
+- **Prompt amélioré :**
+  > Crée la section Expériences et formations sous forme de frise chronologique (deux colonnes sur ordinateur), à partir du CV. Mets en avant ce qui est en cours. Dates formatées selon la langue, fin vide = en cours. FR et EN, contenus provisoires.
+- **Résultat final :** `lint` et `build` sans erreur.
+- **Vérification :** ordinateur (1280 px, repères bien centrés sur la ligne), mobile (375 px, pas de défilement horizontal), mode sombre, version anglaise.
+- **Commit :** voir l'historique (`feat: section Parcours…`)
+
 ---
 
 ## Sélection finale
