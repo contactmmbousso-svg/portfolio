@@ -268,8 +268,8 @@ export const projetsTemporaires = {
 
 // Parcours (section 5) — expériences, formations et moments forts du CV, racontés comme un film
 // (page /[langue]/parcours, « salle de cinéma »). Future table `experiences`
-// (intitulé, organisation, lieu, date_debut, date_fin vide = en cours, description, récit, images, type).
-// Dates au format « AAAA-MM » (ou « AAAA » si le mois n'est pas connu). Les chapitres sont triés par date.
+// (intitulé, organisation, lieu, date_debut, date_fin vide = en cours, description, type) et `annees_parcours`.
+// Dates au format « AAAA-MM » (ou « AAAA » si le mois n'est pas connu). Un chapitre du film = une année.
 // Images provisoires (public/temporaire, jamais sur GitHub) : une seule personne visible par photo.
 export const parcoursTemporaire = {
   fr: {
@@ -283,18 +283,20 @@ export const parcoursTemporaire = {
     billetDebut: "Début",
     billetChapitres: "Chapitres",
     billetFin: "Fin",
-    voixOff: "Voix off",
-    activerVoix: "Activer la voix off",
-    couperVoix: "Couper la voix off",
+    son: "Son",
+    activerSon: "Activer le son",
+    couperSon: "Couper le son",
+    detailsAnnee: "Tout ce qui s'est passé en",
+    etapes: "étapes",
     titrePage: "Mon parcours",
-    sousTitrePage: "Un film en plusieurs chapitres",
+    sousTitrePage: "Un film en plusieurs chapitres, une année par chapitre",
     presente: "Mame Bousso présente",
     chapitre: "Chapitre",
     lecture: "Lecture",
     pause: "Pause",
-    precedent: "Chapitre précédent",
-    suivant: "Chapitre suivant",
-    pellicule: "Pellicule : choisir un chapitre",
+    precedent: "Année précédente",
+    suivant: "Année suivante",
+    pellicule: "Pellicule : choisir une année",
     passerIntro: "Passer l'introduction",
     enCours: "En cours",
     aujourdhui: "aujourd'hui",
@@ -314,18 +316,20 @@ export const parcoursTemporaire = {
     billetDebut: "Starts",
     billetChapitres: "Chapters",
     billetFin: "Ending",
-    voixOff: "Voice-over",
-    activerVoix: "Turn on voice-over",
-    couperVoix: "Turn off voice-over",
+    son: "Sound",
+    activerSon: "Turn sound on",
+    couperSon: "Turn sound off",
+    detailsAnnee: "Everything that happened in",
+    etapes: "milestones",
     titrePage: "My journey",
-    sousTitrePage: "A film in several chapters",
+    sousTitrePage: "A film in several chapters, one year per chapter",
     presente: "Mame Bousso presents",
     chapitre: "Chapter",
     lecture: "Play",
     pause: "Pause",
-    precedent: "Previous chapter",
-    suivant: "Next chapter",
-    pellicule: "Film strip: choose a chapter",
+    precedent: "Previous year",
+    suivant: "Next year",
+    pellicule: "Film strip: choose a year",
     passerIntro: "Skip intro",
     enCours: "Ongoing",
     aujourdhui: "present",
@@ -334,6 +338,92 @@ export const parcoursTemporaire = {
     boutonContact: "Contact me",
     boutonRetour: "Back to home",
   },
+  // Une année = un chapitre du film. Les photos viennent de ref/Parcours/<année>, dans l'ordre des numéros
+  // (converties en WebP dans public/temporaire/parcours/<année>-<rang>.webp). Future table `annees_parcours`.
+  annees: [
+    {
+      annee: "2023",
+      images: ["/temporaire/parcours/2023-1.webp"],
+      fr: {
+        titre: "Le point de départ",
+        recit: "Tout commence à Guédiawaye : j'obtiens mon bac scientifique. La rigueur et la logique comme point de départ.",
+        altImages: ["Mame Bousso souriante, un foulard orange sur la tête, dans la cour du lycée"],
+      },
+      en: {
+        titre: "The starting point",
+        recit: "It all starts in Guédiawaye: I earn my science baccalaureate. Rigour and logic as a starting point.",
+        altImages: ["Mame Bousso smiling, an orange scarf over her head, in the high school courtyard"],
+      },
+    },
+    {
+      annee: "2024",
+      images: [],
+      fr: {
+        titre: "Deux licences à la fois",
+        recit: "Je commence deux licences en même temps : le marketing digital à l'École 221 et l'informatique à l'UVS. Comprendre les publics… et les machines.",
+        altImages: [],
+      },
+      en: {
+        titre: "Two degrees at once",
+        recit: "I start two bachelor's degrees at the same time: digital marketing at École 221 and computer science at UVS. Understanding people… and machines.",
+        altImages: [],
+      },
+    },
+    {
+      annee: "2025",
+      images: [
+        "/temporaire/parcours/2025-1.webp",
+        "/temporaire/parcours/2025-2.webp",
+        "/temporaire/parcours/2025-3.webp",
+        "/temporaire/parcours/2025-4.webp",
+        "/temporaire/parcours/2025-5.webp",
+      ],
+      fr: {
+        titre: "L'année où tout s'accélère",
+        recit: "Sonatel Academy, mes premiers rôles de cheffe de projet, de designer et de community manager, un hackathon… et un nouveau poste en fin d'année.",
+        altImages: [
+          "Portrait de Mame Bousso en polo Sonatel Orange Digital Center, bras croisés",
+          "Mame Bousso dessine sur une grande feuille pendant un atelier à Sonatel Academy",
+          "Mame Bousso tient son certificat devant l'Orange Digital Center de Sonatel",
+          "Mame Bousso à côté de l'écran de fin de sa présentation d'IKIGAÏ Market",
+          "Mame Bousso en toge orange à la remise des diplômes de l'Orange Digital Center",
+        ],
+      },
+      en: {
+        titre: "The year everything speeds up",
+        recit: "Sonatel Academy, my first roles as project manager, designer and community manager, a hackathon… and a new job at the end of the year.",
+        altImages: [
+          "Portrait of Mame Bousso in a Sonatel Orange Digital Center polo shirt, arms crossed",
+          "Mame Bousso drawing on a large sheet during a workshop at Sonatel Academy",
+          "Mame Bousso holding her certificate in front of Sonatel's Orange Digital Center",
+          "Mame Bousso next to the closing slide of her IKIGAÏ Market presentation",
+          "Mame Bousso in an orange gown at the Orange Digital Center graduation",
+        ],
+      },
+    },
+    {
+      annee: "2026",
+      images: ["/temporaire/parcours/2026-1.webp", "/temporaire/parcours/2026-2.webp"],
+      fr: {
+        titre: "Une licence en poche, la suite en cours",
+        recit: "Ma licence en marketing est obtenue, l'informatique continue, et je coordonne des projets au Made In Senegal Center.",
+        altImages: [
+          "Portrait de Mame Bousso en chemise blanche et cravate noire, bras croisés",
+          "Mame Bousso en chemise blanche et lunettes de soleil, en extérieur",
+        ],
+      },
+      en: {
+        titre: "One degree done, more to come",
+        recit: "My marketing degree is done, computer science continues, and I coordinate projects at the Made In Senegal Center.",
+        altImages: [
+          "Portrait of Mame Bousso in a white shirt and black tie, arms crossed",
+          "Mame Bousso in a white shirt and sunglasses, outdoors",
+        ],
+      },
+    },
+  ],
+  // Les étapes (formations, expériences, événements), affichées sous l'écran dans le détail de chaque année
+  // où elles ont eu lieu. Future table `experiences` (fin vide = en cours).
   elements: [
     {
       type: "experience",
@@ -341,16 +431,11 @@ export const parcoursTemporaire = {
       lieu: "Dakar",
       debut: "2025-12",
       fin: null,
-      images: ["/temporaire/parcours/aujourdhui.webp"],
       fr: {
-        recit: "Aujourd'hui, je coordonne des projets au Made In Senegal Center. Et l'histoire continue…",
-        altImages: ["Portrait de Mame Bousso Thioune, souriante, bras croisés"],
         intitule: "Chargée de projet & coordination",
         description: "Coordination et suivi opérationnel des projets, planification des activités, gestion des livrables, comptes rendus de réunion, coordination interservices et amélioration des processus.",
       },
       en: {
-        recit: "Today, I coordinate projects at the Made In Senegal Center. And the story goes on…",
-        altImages: ["Portrait of Mame Bousso Thioune, smiling, arms crossed"],
         intitule: "Project & Coordination Officer",
         description: "Operational coordination and follow-up of projects, activity planning, deliverable management, meeting reports, cross-department coordination and process improvement.",
       },
@@ -361,18 +446,13 @@ export const parcoursTemporaire = {
       lieu: "Dakar",
       debut: "2025-09",
       fin: "2025-12",
-      images: [],
       fr: {
-        recit: "Le web de A à Z : je conçois des interfaces, je monte des sites et je les fais trouver sur Google.",
-        altImages: [],
         intitule: "UI/UX Designer · Sites web CMS · SEO & SEA",
-        description: "Interfaces sur Figma, sites et portfolios sur WordPress et Webflow, hébergement, référencement naturel et payant, analyse de trafic avec Google Analytics.",
+        description: "Le web de A à Z : interfaces sur Figma, sites et portfolios sur WordPress et Webflow, hébergement, référencement naturel et payant, analyse de trafic avec Google Analytics.",
       },
       en: {
-        recit: "The web from A to Z: I design interfaces, build websites and help them get found on Google.",
-        altImages: [],
         intitule: "UI/UX Designer · CMS websites · SEO & SEA",
-        description: "Interfaces in Figma, websites and portfolios on WordPress and Webflow, hosting, organic and paid search, traffic analysis with Google Analytics.",
+        description: "The web from A to Z: interfaces in Figma, websites and portfolios on WordPress and Webflow, hosting, organic and paid search, traffic analysis with Google Analytics.",
       },
     },
     {
@@ -381,18 +461,13 @@ export const parcoursTemporaire = {
       lieu: "Dakar",
       debut: "2025-09",
       fin: "2025-09",
-      images: ["/temporaire/parcours/hackathon-adepme.webp"],
       fr: {
-        recit: "Hackathon ADEPME avec Belladone, une équipe de 6 femmes : 2e prix et 1 000 000 F CFA.",
-        altImages: ["Écran présentant la charte graphique proposée pour l'ADEPME : logo, couleurs et police"],
         intitule: "Hackathon Challenge ADEPME · 2e prix",
-        description: "",
+        description: "Avec Belladone, une équipe de 6 femmes, nous proposons une nouvelle identité visuelle pour l'ADEPME : 2e prix et 1 000 000 F CFA.",
       },
       en: {
-        recit: "ADEPME Hackathon with Belladone, a team of 6 women: 2nd prize and 1,000,000 F CFA.",
-        altImages: ["Screen showing the visual identity proposed for ADEPME: logo, colours and font"],
         intitule: "ADEPME Hackathon Challenge · 2nd prize",
-        description: "",
+        description: "With Belladone, a team of 6 women, we propose a new visual identity for ADEPME: 2nd prize and 1,000,000 F CFA.",
       },
     },
     {
@@ -401,16 +476,11 @@ export const parcoursTemporaire = {
       lieu: "Dakar",
       debut: "2025-07",
       fin: "2025-08",
-      images: [],
       fr: {
-        recit: "Community manager : stratégie, contenus, campagnes publicitaires… je fais parler les marques.",
-        altImages: [],
         intitule: "Community Manager / Social Media Manager",
         description: "Stratégie de communication digitale, ligne et calendrier éditoriaux, création de contenu, campagnes Facebook, LinkedIn et Twitter Ads, modération et reporting.",
       },
       en: {
-        recit: "Community manager: strategy, content, ad campaigns… I give brands a voice.",
-        altImages: [],
         intitule: "Community Manager / Social Media Manager",
         description: "Digital communication strategy, editorial line and calendar, content creation, Facebook, LinkedIn and Twitter Ads campaigns, moderation and reporting.",
       },
@@ -421,16 +491,11 @@ export const parcoursTemporaire = {
       lieu: "Dakar",
       debut: "2025-04",
       fin: "2025-07",
-      images: [],
       fr: {
-        recit: "Je donne une image à un projet : logo, charte graphique, supports imprimés et vidéos.",
-        altImages: [],
         intitule: "Designer graphique et monteuse vidéo",
         description: "Logo, charte graphique et identité visuelle ; supports de communication (cartes de visite, flyers, affiches, brochures) ; montage et sous-titrage vidéo.",
       },
       en: {
-        recit: "I give a project its image: logo, brand guidelines, printed materials and videos.",
-        altImages: [],
         intitule: "Graphic Designer and Video Editor",
         description: "Logo, brand guidelines and visual identity; marketing materials (business cards, flyers, posters, brochures); video editing and subtitling.",
       },
@@ -441,96 +506,58 @@ export const parcoursTemporaire = {
       lieu: "Dakar",
       debut: "2025-03", // corrigé par Mame Bousso : en 2025 (le CV indiquait 2024)
       fin: "2025-04",
-      images: [],
       fr: {
-        recit: "Mon premier rôle de cheffe de projet digital : je découvre le plaisir de coordonner une équipe.",
-        altImages: [],
         intitule: "Cheffe de projet digital",
-        description: "Projet digital mené dans le cadre de la formation à Sonatel Academy.",
+        description: "Mon premier rôle de cheffe de projet digital, dans le cadre de la formation à Sonatel Academy : je découvre le plaisir de coordonner une équipe.",
       },
       en: {
-        recit: "My first role as a digital project manager: I discover how much I enjoy coordinating a team.",
-        altImages: [],
         intitule: "Digital Project Manager",
-        description: "Digital project led as part of the Sonatel Academy programme.",
+        description: "My first role as a digital project manager, as part of the Sonatel Academy programme: I discover how much I enjoy coordinating a team.",
+      },
+    },
+    {
+      type: "formation",
+      organisation: "Sonatel Academy (Orange Digital Center)",
+      lieu: "Dakar",
+      debut: "2025-02",
+      fin: "2025-11",
+      fr: {
+        intitule: "Certification professionnelle Référent Digital",
+        description: "Des mois intenses à l'Orange Digital Center. Je pilote IKIGAÏ Market en Scrumban, du besoin jusqu'au site, et je termine par la remise des diplômes de la promo 2025.",
+      },
+      en: {
+        intitule: "Professional certification – Digital Lead",
+        description: "Intense months at the Orange Digital Center. I run IKIGAÏ Market with Scrumban, from needs to website, and finish with the 2025 class graduation.",
       },
     },
     {
       type: "formation",
       organisation: "Université Numérique Cheikh Hamidou Kane (ex-UVS)",
       lieu: "Dakar",
-      debut: "2025",
+      debut: "2024", // en parallèle de la licence en marketing (précision de Mame Bousso)
       fin: null,
-      images: [],
       fr: {
-        recit: "Je reprends aussi le chemin de l'université, en informatique, pour aller plus loin côté technique.",
-        altImages: [],
         intitule: "Licence en Informatique – Développement d'applications web et mobiles",
-        description: "",
+        description: "Menée en même temps que la licence en marketing, pour aller plus loin côté technique. Toujours en cours.",
       },
       en: {
-        recit: "I also go back to university, in computer science, to go further on the technical side.",
-        altImages: [],
         intitule: "Bachelor's in Computer Science – Web and Mobile App Development",
-        description: "",
-      },
-    },
-    {
-      type: "formation",
-      organisation: "Sonatel Academy (École de code)",
-      lieu: "Dakar",
-      debut: "2025-02",
-      fin: "2025-11",
-      images: [
-        "/temporaire/parcours/ikigai-gestion-de-projet.webp",
-        "/temporaire/parcours/ikigai-identite.webp",
-        "/temporaire/parcours/sonatel-devant-academie.webp",
-        "/temporaire/parcours/sonatel-certificat.webp",
-        "/temporaire/parcours/sonatel-remise-diplome.webp",
-      ],
-      fr: {
-        recit: "Sonatel Academy : des mois intenses pour devenir Référente Digital. Je pilote IKIGAÏ Market en Scrumban, du besoin jusqu'au site… et le diplôme est au bout.",
-        altImages: [
-          "Mame Bousso présente la gestion de projet d'IKIGAÏ Market devant un écran",
-          "Présentation de l'identité visuelle d'IKIGAÏ Market : deux sweats au logo",
-          "Mame Bousso, souriante, devant l'Orange Digital Center de Sonatel",
-          "Mame Bousso tient son certificat devant Sonatel Academy",
-          "Cérémonie de remise des diplômes, toque orange sur la tête",
-        ],
-        intitule: "Certification professionnelle Référent Digital",
-        description: "",
-      },
-      en: {
-        recit: "Sonatel Academy: intense months to become a Digital Lead. I run IKIGAÏ Market with Scrumban, from needs to website… and the diploma at the end.",
-        altImages: [
-          "Mame Bousso presents IKIGAÏ Market's project management in front of a screen",
-          "IKIGAÏ Market's visual identity: two hoodies with the logo",
-          "Mame Bousso, smiling, in front of Sonatel's Orange Digital Center",
-          "Mame Bousso holds her certificate in front of Sonatel Academy",
-          "Graduation ceremony, wearing an orange cap",
-        ],
-        intitule: "Professional certification – Digital Lead",
-        description: "",
+        description: "Taken alongside the marketing degree, to go further on the technical side. Still ongoing.",
       },
     },
     {
       type: "formation",
       organisation: "École 221",
       lieu: "Dakar",
-      debut: "2024-01",
-      fin: null,
-      images: [],
+      debut: "2024",
+      fin: "2026", // terminée en 2026 (précision de Mame Bousso)
       fr: {
-        recit: "Je choisis le marketing et la communication digitale : comprendre les publics, les marques et les messages.",
-        altImages: [],
         intitule: "Licence en Marketing Communication Digitale",
-        description: "",
+        description: "Comprendre les publics, les marques et les messages : marketing digital, communication et stratégie de contenu. Licence obtenue.",
       },
       en: {
-        recit: "I choose digital marketing and communication: understanding audiences, brands and messages.",
-        altImages: [],
         intitule: "Bachelor's in Digital Marketing & Communication",
-        description: "",
+        description: "Understanding audiences, brands and messages: digital marketing, communication and content strategy. Degree completed.",
       },
     },
     {
@@ -539,18 +566,13 @@ export const parcoursTemporaire = {
       lieu: "Guédiawaye",
       debut: "2022-10",
       fin: "2023-07",
-      images: ["/temporaire/parcours/bac-2023.webp"],
       fr: {
-        recit: "Tout commence à Guédiawaye, avec un bac scientifique : la rigueur et la logique comme point de départ.",
-        altImages: ["Mame Bousso souriante, un foulard orange sur la tête, dans la cour du lycée en 2023"],
         intitule: "Baccalauréat scientifique (série S)",
-        description: "",
+        description: "Année scolaire 2022-2023, bac obtenu en 2023 : mathématiques, sciences physiques et sciences de la vie.",
       },
       en: {
-        recit: "It all starts in Guédiawaye, with a science baccalaureate: rigour and logic as a starting point.",
-        altImages: ["Mame Bousso smiling, an orange scarf over her head, in the high school courtyard in 2023"],
         intitule: "Scientific Baccalaureate (Series S)",
-        description: "",
+        description: "2022-2023 school year, baccalaureate earned in 2023: mathematics, physics and life sciences.",
       },
     },
   ],

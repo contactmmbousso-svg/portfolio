@@ -66,6 +66,8 @@
   - **Exception validée** : cette page est **toujours sombre** (noir + orange + blanc, les couleurs du mode sombre), même en mode clair, car c'est une salle de cinéma.
   - Animations continues autorisées sur cette page uniquement : bobines qui tournent et scintillement du projecteur pendant la lecture. La lecture automatique peut être mise en pause ; avec « réduire les animations », rien ne bouge et le film ne démarre pas tout seul.
   - Photos : une seule personne visible par photo (règle n°7), images projetées dans leur format d'origine.
+  - Un chapitre = une année (photos de `ref/Parcours/<année>` par numéro croissant) ; sous la pellicule, le détail de toutes les étapes de l'année choisie.
+  - Son (validé par Mame Bousso, sur cette page uniquement) : ambiance vintage douce (valse façon boîte à musique, crépitement de pellicule, cliquetis du projecteur pendant la lecture), fabriquée par le navigateur, sans fichier extérieur. Bouton « Couper le son » visible dès le haut de la page et sur le projecteur. Pas de voix off.
 
 ## 7. Animations et interactions
 - Animations autorisées : apparition douce vers le haut au défilement, cartes du Hero qui flottent légèrement, compteurs chiffrés, bandeau de logos qui défile, défilement fluide

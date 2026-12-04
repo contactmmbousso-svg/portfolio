@@ -9,12 +9,6 @@ export function formaterDate(date: string, langue: Langue) {
   );
 }
 
-// Année mise en avant pour un chapitre : l'année d'obtention (fin) s'il est terminé, sinon l'année de début.
-// Exemple : bac de l'année scolaire 2022-2023 → 2023.
-export function anneeAffichee(debut: string, fin: string | null) {
-  return (fin ?? debut).slice(0, 4);
-}
-
 // Période « début — fin » ; une fin vide veut dire « en cours ».
 export function formaterPeriode(debut: string, fin: string | null, langue: Langue, motAujourdhui: string) {
   if (fin === debut) return formaterDate(debut, langue);

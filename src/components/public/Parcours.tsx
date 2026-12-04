@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Clapperboard, Play } from "lucide-react";
 import { Section } from "@/components/public/Section";
 import { langueCourante } from "@/i18n/dictionnaires";
-import { anneeAffichee } from "@/lib/dates";
 import { parcoursTemporaire } from "@/lib/donnees-temporaires";
 
 // Grande bobine décorative (contour seulement), dans le fond de la bande orange
@@ -28,8 +27,9 @@ function BobineDecor({ className }: { className: string }) {
 export async function Parcours() {
   const langue = await langueCourante();
   const t = parcoursTemporaire[langue];
-  const premiereAnnee = [...parcoursTemporaire.elements].map((e) => anneeAffichee(e.debut, e.fin)).sort()[0];
-  const nombreChapitres = parcoursTemporaire.elements.length;
+  // Un chapitre du film = une année
+  const premiereAnnee = parcoursTemporaire.annees.map((a) => a.annee).sort()[0];
+  const nombreChapitres = parcoursTemporaire.annees.length;
 
   const infos = [
     { libelle: t.billetDebut, valeur: premiereAnnee },

@@ -226,6 +226,26 @@
 - **Résultat final :** `lint` et `build` sans erreur ; pellicule « 2023, 2024, 2025… », billet « Début 2023 ».
 - **Commit :** `fix: bac affiché en 2023 et photos du parcours lues dans ref/Parcours`
 
+### Parcours : une année par chapitre, détails de l'année, son vintage
+- **Date :** 2026-12-04
+- **Prompt initial :**
+  > J'ai commencé les deux licences en 2024, en même temps : marketing terminée en 2026, informatique pas encore terminée. Référent digital commencé en 2025. Supprime la voix off ; dès qu'on entre dans la salle, un son qui fait cinéma, vintage, nostalgique. Quand je clique sur 2023 ou 2025 dans la pellicule, en bas, tous les détails de l'année en blanc (projets, ODC…). Prends les photos de ref/Parcours par numéro, dans l'ordre croissant.
+- **Résultat obtenu :**
+  1. Dates corrigées : licence Marketing (École 221) 2024 → 2026, terminée ; licence Informatique (UVS) depuis 2024, en cours.
+  2. Le film a maintenant **un chapitre par année** (2023, 2024, 2025, 2026), avec un titre et une phrase de récit par année. L'écran projette les photos de `ref/Parcours/<année>` dans l'ordre des numéros (8 photos en WebP, 18 à 65 Ko).
+  3. Sous la pellicule : « Tout ce qui s'est passé en 2025 » avec une carte par étape (période, intitulé, organisation, description), texte blanc sur fond noir. Une étape sur plusieurs années (ex. les licences) apparaît dans chacune de ces années.
+  4. Voix off supprimée. **Ambiance sonore vintage** fabriquée par le navigateur (Web Audio API, aucun fichier téléchargé) : petite valse façon boîte à musique au son étouffé et ondulant, crépitement de pellicule, cliquetis du projecteur pendant la lecture. Elle démarre dès l'entrée quand on arrive par le billet ; bouton « Couper le son » en haut de la page et sur le projecteur.
+  5. Billet de l'accueil : « Début 2023 », « 4 chapitres ».
+- **Problèmes rencontrés :**
+  1. Deux photos montraient d'autres personnes (atelier de groupe, remise des diplômes) → recadrées pour ne garder que Mame Bousso (règle n°7).
+  2. En remplaçant les données par script, le mot-clé `elements` existait aussi dans la section Compétences : le mauvais bloc a été remplacé → fichier restauré avec Git, puis remplacement ciblé dans la section Parcours. Leçon : toujours vérifier le résultat avec `git diff`.
+  3. Les navigateurs bloquent le son tant que le visiteur n'a pas cliqué → le clic sur le billet suffit ; si on arrive directement par l'adresse, le son démarre au premier clic ou à la première touche.
+- **Prompt amélioré :**
+  > Lis les règles. Page Parcours : un chapitre par année, photos prises dans ref/Parcours/<année> par numéro croissant (une seule personne visible), et sous la pellicule le détail de toutes les étapes de l'année choisie. Corrige les dates des licences (2024-2026 marketing terminée, 2024-en cours informatique). Remplace la voix off par une ambiance sonore vintage générée par le navigateur, avec un bouton pour couper le son bien visible.
+- **Résultat final :** `lint` et `build` sans erreur ; aucune erreur dans la console.
+- **Vérification :** clic sur le billet → arrivée dans la salle avec le son autorisé ; clic sur chaque année (2023 : 1 étape, 2024 : 2, 2025 : 9, 2026 : 3) ; mobile (pas de défilement horizontal) et ordinateur (détails sur 2 colonnes).
+- **Commit :** `feat: parcours par année avec détails et ambiance sonore vintage`
+
 ---
 
 ## Sélection finale
