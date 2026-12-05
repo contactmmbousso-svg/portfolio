@@ -1,7 +1,7 @@
 # Rapport qualité — Étape 14
 
 - **Date :** 2026-12-05
-- **Version testée :** version de production (`npm run build` puis `npm run start`), en local. À refaire sur l'adresse Vercel à l'étape 16.
+- **Version testée :** version de production (`npm run build` puis `npm run start`), en local. Refait sur l'adresse Vercel à l'étape 16 (section 5).
 - **Outils :** Lighthouse 13.7.0 (Google), axe-core (le moteur d'accessibilité de Lighthouse, utilisé aussi sur les pages que Lighthouse ne couvre pas), tests automatiques de mise en page dans le navigateur.
 - **Objectif du brief :** au moins 90 en accessibilité et en bonnes pratiques.
 
@@ -48,8 +48,26 @@ Après corrections : contrastes conformes en mode sombre sur toutes les pages te
 - **Lien « Aller au contenu »** signalé par axe (règle `region`, simple bonne pratique) : c'est le lien d'évitement pour le clavier, il est volontairement placé avant le contenu et sa cible existe. Lighthouse ne le compte pas.
 - **Performance de la page Parcours (≈ 84)** : la salle de cinéma demande plus de calculs au chargement que les autres pages. À remesurer sur Vercel ; à optimiser seulement si le score y reste sous 90.
 
-## 5. À faire par Mame Bousso
+## 5. Scores sur le site en ligne (étape 16)
+
+Adresse : **https://mamebousso.vercel.app** — 2026-12-05, Lighthouse 13.7.0.
+
+| Page | Appareil | Accessibilité | Bonnes pratiques | SEO | Performance |
+|------|----------|:---:|:---:|:---:|:---:|
+| Accueil `/fr` | mobile / ordinateur | 100 / 100 | 100 / 100 | 100 / 100 | 96 / 100 |
+| Accueil anglais `/en` | mobile / ordinateur | 100 / 100 | 100 / 100 | 100 / 100 | 98 / 100 |
+| Détail d'un projet | mobile / ordinateur | 100 / 100 | 100 / 100 | 100 / 100 | 99 / 100 |
+| Parcours (salle de cinéma) | mobile / ordinateur | 100 / 100 | 100 / 100 | 100 / 100 | **83** / 99 |
+| Connexion Admin | mobile / ordinateur | 100 / 100 | 100 / 100 | 50 / 50* | 98 / 100 |
+
+\* Voulu : page de connexion interdite aux moteurs de recherche (`noindex`).
+
+- Objectif du brief atteint partout (≥ 90 en accessibilité et bonnes pratiques).
+- **Parcours sur mobile (83)** : l'affichage est rapide (premier contenu en 1,1 s, aucun décalage), mais le téléphone simulé reste occupé 640 ms à préparer les animations de la salle de cinéma (« Total Blocking Time ») avant de répondre aux gestes. Optimisation possible plus tard (tâche à part).
+- Rapports complets de l'accueil gardés pour la soutenance : `docs/lighthouse/accueil-fr-mobile.html` et `docs/lighthouse/accueil-fr-ordinateur.html` (à ouvrir dans un navigateur).
+
+## 6. À faire par Mame Bousso
 
 - [ ] **Relecture par un camarade** (demandée par le brief) : lui faire parcourir le site sur son téléphone et l'Admin, noter ses remarques ici, puis les corriger.
 - [ ] Vérifier le site sur son propre téléphone (vrai appareil, pas seulement la simulation).
-- [ ] Étape 16 : relancer Lighthouse sur l'adresse Vercel et garder le rapport HTML pour la soutenance.
+- [x] Étape 16 : relancer Lighthouse sur l'adresse Vercel et garder le rapport HTML pour la soutenance.

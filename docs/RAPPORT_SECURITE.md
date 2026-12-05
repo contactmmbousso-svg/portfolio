@@ -1,7 +1,7 @@
 # Rapport de sécurité — Étape 13
 
 - **Date :** 2026-12-05
-- **Périmètre :** uniquement ce projet (site en local `http://localhost:3000` et sa base Supabase). Aucun autre site testé (REGLES_PROJET.md, règle n°11).
+- **Périmètre :** uniquement ce projet (site en local `http://localhost:3000`, puis en ligne `https://mamebousso.vercel.app` à l'étape 16, et sa base Supabase). Aucun autre site testé (REGLES_PROJET.md, règle n°11).
 - **Méthode :** tests réels « comme un visiteur » (sans connexion, avec la seule clé publique que tout le monde peut voir dans le navigateur), puis relecture du code.
 - **Résultat :** 22 tests réussis, 1 faiblesse corrigée (en-têtes de sécurité absents), 3 risques restants connus et acceptés pour l'instant.
 
@@ -66,8 +66,17 @@ Fichiers envoyés **directement au serveur** (en contournant les vérifications 
 2. **Limites d'essais gardées en mémoire** (connexion, mot de passe, contact) : elles se vident au redémarrage du serveur et, sur Vercel, chaque serveur a sa propre mémoire. Supabase Auth applique en plus ses propres limites sur les connexions.
 3. **Pas de règle stricte sur les scripts** (`script-src` de la Content-Security-Policy) : elle demanderait un « nonce » (code unique par visite), incompatible avec les pages mises en cache. Le risque principal (code injecté dans le contenu) est déjà couvert par React, qui affiche tout comme du texte (tests 14 à 17).
 
-## 8. À refaire après la mise en ligne (étape 15)
+## 8. Tests refaits sur le site en ligne (étape 16)
 
-- Rejouer les tests 1, 6 et 23 sur l'adresse Vercel.
-- Vérifier sur GitHub que le dépôt ne contient ni `.env.local` ni `ref/`.
-- Dans Supabase (Authentication → URL Configuration), n'autoriser que l'adresse du site.
+Adresse testée : **https://mamebousso.vercel.app** — 2026-12-05.
+
+| Test | Résultat |
+|------|----------|
+| 1 — Adresses de l'Admin sans connexion (`/admin`, `/admin/profil`, `/admin/messages`, `/admin/securite`, `/admin/textes`, `/admin/projets`) | Toutes renvoient vers `/admin/login` (307) |
+| 3 — Faux cookie de connexion | Refusé : retour à `/admin/login` |
+| 6 — Ajouter une ligne dans les 19 tables avec la clé publique | 19 refus sur 19 (`42501`, règle RLS) ; lecture des messages refusée ; 0 projet masqué visible |
+| 23 — En-têtes de sécurité (accueil, connexion, page 404) | 6 en-têtes sur 6 partout, `X-Powered-By` absent |
+| Dépôt GitHub (public) | `.env.local`, `.env`, `ref/`, `Ref/` et `public/temporaire/` absents ; seul le modèle vide `.env.example` est présent |
+| Variables Vercel | Seulement `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` ; intégration Supabase de Vercel refusée (elle aurait ajouté la clé `service_role`) |
+| Supabase Auth (URL Configuration) | « Site URL » = adresse du site en ligne ; aucune autre adresse autorisée |
+| Bilan de sécurité de l'Admin en ligne | 3 vérifications « Conforme » (inscriptions fermées, messages invisibles, clé secrète absente) |

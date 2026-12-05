@@ -621,6 +621,22 @@
 - **Vérification :** en ligne, pages FR, EN, Parcours, 404 et redirection de l'Admin correctes ; 6 en-têtes de sécurité présents ; aucune erreur dans la console ; connexion à l'Admin réussie par Mame Bousso ; bilan de sécurité de l'Admin entièrement « Conforme » en production.
 - **Commit :** `docs: journal étape 15 (mise en ligne Vercel)`
 
+### Étape 16 — Tester en production
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Oui, étape 16
+- **Résultat obtenu :** sur https://mamebousso.vercel.app :
+  1. **Modifier un contenu depuis l'Admin** : texte du pied de page changé dans Admin › Textes → visible aussitôt sur le site public, puis texte d'origine remis.
+  2. **Formulaire de contact** : message de test envoyé depuis le site en ligne → reçu dans Admin › Messages (marqué « Nouveau »).
+  3. **Partage du lien** : titre et description présents, mais **aucune image de partage** (champ vide dans Admin › SEO). Le portrait seul, recadré en rectangle, coupait le visage → image 1200 × 630 créée avec l'accord de Mame Bousso (fond bleu nuit, nom avec « Thioune. » sur l'orange comme dans le Hero, métier, adresse du site, portrait entier) et enregistrée depuis l'Admin. Toutes les pages l'annoncent maintenant (grande carte).
+  4. **Sécurité refaite en ligne** : Admin inaccessible sans connexion (même avec un faux cookie), 19 tables sur 19 protégées par RLS, 6 en-têtes de sécurité, dépôt GitHub sans `.env.local` ni `ref/` (`docs/RAPPORT_SECURITE.md`, section 8).
+  5. **Lighthouse en ligne** : 100 en accessibilité et bonnes pratiques partout, SEO 100 sur le site public, performance 96-100 sauf Parcours sur mobile (83) ; rapports de l'accueil gardés dans `docs/lighthouse/` (`docs/RAPPORT_QUALITE.md`, section 5).
+- **Problèmes rencontrés :** image de partage manquante (contenu non rempli, pas un bug) ; recadrage du portrait vertical qui coupait le visage → image horizontale dédiée, montrée avant l'envoi ; page Parcours sous 90 sur mobile à cause des animations de la salle de cinéma.
+- **Prompt amélioré :**
+  > Lis les règles. Étape 16 sur l'adresse Vercel : modifie un texte depuis l'Admin et vérifie le site public (puis remets-le), envoie un message de test et lis-le dans l'Admin, vérifie les balises de partage (titre, description, image) et l'aperçu réel de l'image. Refais les tests de sécurité principaux et Lighthouse en ligne, mets à jour les rapports. Demande-moi avant tout choix de contenu.
+- **Vérification :** chaque test refait par une lecture réelle du site en ligne ; image de partage vérifiée (1200 × 630, 104 Ko, visage entier) ; texte du pied de page revenu à l'original.
+- **Commit :** `test: tests en production (contenu, contact, partage, sécurité, Lighthouse)`
+
 ---
 
 ## Sélection finale
