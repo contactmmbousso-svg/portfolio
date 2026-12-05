@@ -2,7 +2,7 @@ import { ArrowUpRight, Mail, MapPin, MessageCircle } from "lucide-react";
 import { FormulaireContact } from "@/components/public/FormulaireContact";
 import { Section } from "@/components/public/Section";
 import { langueCourante, obtenirDictionnaire } from "@/i18n/dictionnaires";
-import { contactTemporaire, heroTemporaire, profilTemporaire, reseauxTemporaires } from "@/lib/donnees-temporaires";
+import { lireContact, lireHero, lireProfil } from "@/lib/data/contenu";
 
 // Section 6 — Contact (REGLES_DESIGN.md) : à gauche, une carte orange avec les coordonnées et les réseaux ;
 // à droite, le formulaire (vérifié dans le navigateur et sur le serveur, avec protections anti-spam).
@@ -10,16 +10,16 @@ import { contactTemporaire, heroTemporaire, profilTemporaire, reseauxTemporaires
 export async function Contact() {
   const langue = await langueCourante();
   const d = await obtenirDictionnaire();
-  const t = contactTemporaire[langue];
+  const [{ t, erreurs, reseaux }, { t: hero }, profil] = await Promise.all([lireContact(langue), lireHero(langue), lireProfil(langue)]);
 
   const coordonnees = [
     {
       icone: Mail,
       libelle: t.libelleEmail,
-      valeur: profilTemporaire.email,
-      lien: `mailto:${profilTemporaire.email}`,
+      valeur: profil.email,
+      lien: `mailto:${profil.email}`,
     },
-    { icone: MessageCircle, libelle: t.libelleWhatsapp, valeur: profilTemporaire.whatsapp },
+    { icone: MessageCircle, libelle: t.libelleWhatsapp, valeur: profil.whatsapp },
     { icone: MapPin, libelle: t.libelleLieu, valeur: t.lieu },
   ];
 
@@ -46,7 +46,7 @@ export async function Contact() {
 
           <p className="inline-flex items-center gap-2 self-start rounded-full bg-background px-4 py-2 text-petit font-bold text-foreground">
             <span aria-hidden className="size-2 rounded-full bg-succes" />
-            {heroTemporaire[langue].disponibilite}
+            {hero.disponibilite}
           </p>
 
           <div className="flex flex-col gap-5">
@@ -75,7 +75,7 @@ export async function Contact() {
           <div className="flex flex-col gap-3">
             <p className="text-petit font-bold uppercase tracking-widest">{t.titreReseaux}</p>
             <ul className="flex flex-wrap gap-2">
-              {reseauxTemporaires.map((r) => (
+              {reseaux.map((r) => (
                 <li key={r.reseau}>
                   <a
                     href={r.url}
@@ -94,7 +94,7 @@ export async function Contact() {
         </div>
 
         {/* --- Formulaire --- */}
-        <FormulaireContact textes={t} />
+        <FormulaireContact textes={t} erreurs={erreurs} />
       </div>
     </Section>
   );

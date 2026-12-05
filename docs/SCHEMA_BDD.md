@@ -27,7 +27,7 @@ Toutes les colonnes de texte visible existent en `_fr` et `_en`. Les colonnes `o
 | `competences` | plusieurs | catégorie, nom, niveau (1 à 5, facultatif) | pastilles ; **sans catégorie = outil** du bandeau qui défile |
 | `projets` | plusieurs | slug (adresse), titre, catégorie, description courte, contexte, étapes, résultat, rôle, année, technologies, image de couverture, liens démo/code, **publié oui/non**, mis en avant, ordre | cartes Projets + page de détail |
 | `images_projets` | plusieurs | projet, image, texte alternatif | galerie d'un projet |
-| `experiences` | plusieurs | type (expérience / formation), intitulé, organisation, lieu, dates (AAAA-MM), description | détails des années du Parcours |
+| `experiences` | plusieurs | type (expérience / formation / événement), intitulé, organisation, lieu, dates (AAAA-MM), description | détails des années du Parcours |
 | `annees_parcours` | plusieurs | année, titre du chapitre | chapitres de la salle de cinéma |
 | `scenes_parcours` | plusieurs | année, dates, titre, récit | scènes d'une année |
 | `images_scenes` | plusieurs | scène, image, texte alternatif | photos projetées |

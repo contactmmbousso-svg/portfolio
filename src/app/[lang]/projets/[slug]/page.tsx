@@ -5,14 +5,16 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Trophy } from "lucide-react";
 import { Pastille } from "@/components/public/Pastille";
 import { Button } from "@/components/ui/button";
+import type { Langue } from "@/i18n/config";
 import { langueCourante, obtenirDictionnaire } from "@/i18n/dictionnaires";
-import { projetsTemporaires } from "@/lib/donnees-temporaires";
+import { lireProfil, lireProjets } from "@/lib/data/contenu";
 
 // Page de détail d'un projet : /fr/projets/ikigai-market, /en/projets/hackathon-adepme…
-// Les données viennent pour l'instant de donnees-temporaires.ts (future table `projets`, étape 9).
+// Les données viennent de la table `projets` de Supabase (seuls les projets publiés sont visibles).
 
-function trouverProjet(slug: string) {
-  return projetsTemporaires.liste.find((p) => p.slug === slug);
+async function trouverProjet(slug: string, langue: Langue) {
+  const { liste } = await lireProjets(langue);
+  return { projet: liste.find((p) => p.slug === slug), liste };
 }
 
 // La page attend de connaître le projet (le « slug » de l'adresse) avant de s'afficher : les 3 projets connus
@@ -20,45 +22,42 @@ function trouverProjet(slug: string) {
 export const instant = false;
 
 // Une version de la page est préparée à l'avance pour chaque projet (et chaque langue, via le layout)
-export function generateStaticParams() {
-  return projetsTemporaires.liste.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const { liste } = await lireProjets("fr");
+  return liste.map((p) => ({ slug: p.slug }));
 }
 
 // Titre et description de l'onglet (et du partage sur les réseaux) propres à chaque projet
 export async function generateMetadata({ params }: PageProps<"/[lang]/projets/[slug]">): Promise<Metadata> {
-  const projet = trouverProjet((await params).slug);
+  const langue = await langueCourante();
+  const [{ projet }, profil] = await Promise.all([trouverProjet((await params).slug, langue), lireProfil(langue)]);
   if (!projet) return {};
-  const texte = projet[await langueCourante()];
-  return { title: `${texte.titre} — Mame Bousso THIOUNE`, description: texte.descriptionCourte };
+  return { title: `${projet.titre} — ${profil.nomComplet}`, description: projet.descriptionCourte };
 }
 
 export default async function PageProjet({ params }: PageProps<"/[lang]/projets/[slug]">) {
   const { slug } = await params;
-  const projet = trouverProjet(slug);
+  const langue = await langueCourante();
+  const { projet, liste } = await trouverProjet(slug, langue);
   // Adresse inconnue (ex. /fr/projets/inconnu) → page 404 personnalisée
   if (!projet) notFound();
 
-  const langue = await langueCourante();
   const d = await obtenirDictionnaire();
   const l = d.projets;
-  const texte = projet[langue];
+  const texte = projet;
   const accueil = `/${langue}`;
 
   // Photos : l'image de la carte (si elle existe) en couverture, puis la galerie
-  const altGalerie = texte.altGalerie as readonly string[];
-  const photos = [
-    ...(projet.image ? [{ src: projet.image, alt: texte.altImage }] : []),
-    ...projet.galerie.map((src, i) => ({ src, alt: altGalerie[i] ?? "" })),
-  ];
+  const photos = [...(projet.image ? [{ src: projet.image, alt: texte.altImage }] : []), ...projet.galerie];
   const [couverture, ...galerie] = photos;
 
   // Projet suivant (le dernier renvoie au premier)
-  const index = projetsTemporaires.liste.indexOf(projet);
-  const suivant = projetsTemporaires.liste[(index + 1) % projetsTemporaires.liste.length];
+  const index = liste.indexOf(projet);
+  const suivant = liste[(index + 1) % liste.length];
 
   const liens = [
-    { url: projet.lienDemo as string | null, libelle: l.demo },
-    { url: projet.lienCode as string | null, libelle: l.code },
+    { url: projet.lienDemo, libelle: l.demo },
+    { url: projet.lienCode, libelle: l.code },
   ].filter((lien): lien is { url: string; libelle: string } => Boolean(lien.url));
 
   return (
@@ -94,14 +93,18 @@ export default async function PageProjet({ params }: PageProps<"/[lang]/projets/
 
           {/* Fiche rapide : année et rôle */}
           <dl className="flex flex-wrap gap-3">
-            <div className="flex flex-col rounded-2xl border bg-card px-5 py-3">
-              <dt className="text-petit text-muted-foreground">{l.annee}</dt>
-              <dd className="font-bold">{projet.annee}</dd>
-            </div>
-            <div className="flex flex-col rounded-2xl border bg-card px-5 py-3">
-              <dt className="text-petit text-muted-foreground">{l.role}</dt>
-              <dd className="font-bold">{texte.role}</dd>
-            </div>
+            {projet.annee && (
+              <div className="flex flex-col rounded-2xl border bg-card px-5 py-3">
+                <dt className="text-petit text-muted-foreground">{l.annee}</dt>
+                <dd className="font-bold">{projet.annee}</dd>
+              </div>
+            )}
+            {texte.role && (
+              <div className="flex flex-col rounded-2xl border bg-card px-5 py-3">
+                <dt className="text-petit text-muted-foreground">{l.role}</dt>
+                <dd className="font-bold">{texte.role}</dd>
+              </div>
+            )}
           </dl>
         </header>
 
@@ -210,7 +213,7 @@ export default async function PageProjet({ params }: PageProps<"/[lang]/projets/
           >
             <span className="flex flex-col">
               <span className="text-petit text-muted-foreground">{l.projetSuivant}</span>
-              <span className="font-heading font-bold">{suivant[langue].titre}</span>
+              <span className="font-heading font-bold">{suivant.titre}</span>
             </span>
             <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden />
           </Link>

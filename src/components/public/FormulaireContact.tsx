@@ -7,16 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import type { contactTemporaire } from "@/lib/donnees-temporaires";
+import type { Textes } from "@/lib/data/contenu";
 import { lireChamps, validerContact, type ChampContact, type ErreursContact } from "@/lib/schema-contact";
-
-type TextesContact = (typeof contactTemporaire)["fr"] | (typeof contactTemporaire)["en"];
 
 const ETAT_INITIAL: EtatContact = { statut: "repos" };
 
 // Formulaire de contact (REGLES_DESIGN.md : étiquette au-dessus, champs de 48 px, anneau orange au focus,
 // erreur rouge sous le champ avec une icône). Vérifié dans le navigateur avant l'envoi, puis sur le serveur.
-export function FormulaireContact({ textes }: { textes: TextesContact }) {
+export function FormulaireContact({ textes, erreurs: messagesErreur }: { textes: Textes; erreurs: Textes }) {
   const [etat, envoyer, enCours] = useActionState(envoyerMessage, ETAT_INITIAL);
   const [erreursNavigateur, setErreursNavigateur] = useState<ErreursContact | null>(null);
   const heureAffichage = useRef(0);
@@ -33,7 +31,7 @@ export function FormulaireContact({ textes }: { textes: TextesContact }) {
 
   const erreurs = erreursNavigateur ?? etat.erreurs ?? {};
   const messageGeneral =
-    etat.statut === "erreur" && etat.code && !erreursNavigateur ? textes.erreurs[etat.code] : erreursNavigateur ? textes.erreurs.invalide : null;
+    etat.statut === "erreur" && etat.code && !erreursNavigateur ? messagesErreur[etat.code] : erreursNavigateur ? messagesErreur.invalide : null;
 
   // Vérification dans le navigateur : si un champ est faux, on n'envoie rien et on l'indique tout de suite
   const verifier = (e: React.FormEvent<HTMLFormElement>) => {
@@ -64,7 +62,7 @@ export function FormulaireContact({ textes }: { textes: TextesContact }) {
     erreurs[nom] ? (
       <p id={`contact-${nom}-erreur`} className="flex items-center gap-1.5 text-petit text-erreur">
         <CircleAlert className="size-4 shrink-0" aria-hidden />
-        {textes.erreurs[erreurs[nom]]}
+        {messagesErreur[erreurs[nom]]}
       </p>
     ) : null;
 

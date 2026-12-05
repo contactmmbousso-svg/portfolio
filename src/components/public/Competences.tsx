@@ -2,7 +2,7 @@ import { Megaphone, Palette, SquareKanban, Workflow } from "lucide-react";
 import { Pastille } from "@/components/public/Pastille";
 import { Section } from "@/components/public/Section";
 import { langueCourante } from "@/i18n/dictionnaires";
-import { competencesTemporaires } from "@/lib/donnees-temporaires";
+import { lireCompetences } from "@/lib/data/contenu";
 import { cn } from "@/lib/utils";
 
 const icones = { projet: SquareKanban, coordination: Workflow, communication: Megaphone, design: Palette };
@@ -12,8 +12,7 @@ const icones = { projet: SquareKanban, coordination: Workflow, communication: Me
 // La catégorie « Outils » est un bandeau orange qui défile (inspiration bachirjeeng.netlify.app).
 export async function Competences() {
   const langue = await langueCourante();
-  const t = competencesTemporaires[langue];
-  const { outils } = competencesTemporaires;
+  const { t, outils } = await lireCompetences(langue);
 
   return (
     <Section

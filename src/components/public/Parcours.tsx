@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Clapperboard, Play } from "lucide-react";
 import { Section } from "@/components/public/Section";
 import { langueCourante } from "@/i18n/dictionnaires";
-import { parcoursTemporaire } from "@/lib/donnees-temporaires";
+import { lireParcours } from "@/lib/data/contenu";
 
 // Grande bobine décorative (contour seulement), dans le fond de la bande orange
 function BobineDecor({ className }: { className: string }) {
@@ -26,10 +26,10 @@ function BobineDecor({ className }: { className: string }) {
 // billet de cinéma. Tout le billet est cliquable et mène à la « salle de cinéma » (/[langue]/parcours).
 export async function Parcours() {
   const langue = await langueCourante();
-  const t = parcoursTemporaire[langue];
+  const { t, annees } = await lireParcours(langue);
   // Un chapitre du film = une année
-  const premiereAnnee = parcoursTemporaire.annees.map((a) => a.annee).sort()[0];
-  const nombreChapitres = parcoursTemporaire.annees.length;
+  const premiereAnnee = annees.map((a) => a.annee).sort()[0] ?? "";
+  const nombreChapitres = annees.length;
 
   const infos = [
     { libelle: t.billetDebut, valeur: premiereAnnee },

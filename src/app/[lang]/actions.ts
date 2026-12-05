@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { clientPublic } from "@/lib/supabase/public";
 import { lireChamps, validerContact, type ChampContact, type ErreursContact } from "@/lib/schema-contact";
 
 // Réponse renvoyée au formulaire de contact (lue avec useActionState)
@@ -15,8 +16,7 @@ export type EtatContact = {
 const DELAI_MINIMUM = 3000; // un humain met plus de 3 secondes à remplir le formulaire
 const FENETRE = 10 * 60 * 1000; // 10 minutes
 const ENVOIS_MAXIMUM = 3; // au plus 3 messages par adresse IP toutes les 10 minutes
-// Mémoire des derniers envois. Provisoire : elle se vide quand le serveur redémarre ;
-// à l'étape 9, la limite sera aussi vérifiée dans la base de données.
+// Mémoire des derniers envois (elle se vide quand le serveur redémarre).
 const derniersEnvois = new Map<string, number[]>();
 
 // Server Action : s'exécute sur le serveur quand le visiteur envoie le formulaire
@@ -42,9 +42,11 @@ export async function envoyerMessage(_etat: EtatContact, formulaire: FormData): 
     if (recents.length >= ENVOIS_MAXIMUM) return { statut: "erreur", code: "tropDEnvois", valeurs };
     derniersEnvois.set(ip, [...recents, maintenant]);
 
-    // 5. Étape 9 : enregistrer `donnees` dans la table `messages` de Supabase
-    //    (RLS : le public peut insérer un message, jamais le lire ; lecture réservée à l'Admin).
-    void donnees;
+    // 5. Enregistrement dans la table `messages` de Supabase.
+    //    RLS : le public peut AJOUTER un message, jamais le LIRE (lecture réservée à l'Admin) ;
+    //    on ne demande donc pas à la base de renvoyer la ligne créée.
+    const { error } = await clientPublic().from("messages").insert({ nom: donnees.nom, email: donnees.email, message: donnees.message });
+    if (error) return { statut: "erreur", code: "inconnue", valeurs };
     return { statut: "succes" };
   } catch {
     // Message générique pour le visiteur, aucun détail technique (règle de sécurité n°9)

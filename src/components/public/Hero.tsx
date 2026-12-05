@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowRight, BadgeCheck, Briefcase, MapPin, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { langueCourante } from "@/i18n/dictionnaires";
-import { heroTemporaire } from "@/lib/donnees-temporaires";
+import { lireHero } from "@/lib/data/contenu";
 import { cn } from "@/lib/utils";
 
 const icones = { briefcase: Briefcase, trophy: Trophy, badge: BadgeCheck };
@@ -19,8 +19,7 @@ const positionsCartes = [
 // cartes d'information superposées. Couleurs : orange + blanc dominants.
 export async function Hero() {
   const langue = await langueCourante();
-  const t = heroTemporaire[langue];
-  const { photo } = heroTemporaire;
+  const { t, photo } = await lireHero(langue);
   const accueil = `/${langue}`;
 
   return (
@@ -90,14 +89,16 @@ export async function Hero() {
               !photo.detouree && "rounded-t-full border-4 border-background shadow-[0_24px_60px_-24px_color-mix(in_srgb,var(--encre),transparent_50%)]"
             )}
           >
-            <Image
-              src={photo.src}
-              alt={t.altPhoto}
-              fill
-              priority
-              sizes="(min-width: 1024px) 360px, 70vw"
-              className={cn("object-cover", photo.detouree ? "object-bottom" : "object-top")}
-            />
+            {photo.src && (
+              <Image
+                src={photo.src}
+                alt={t.altPhoto}
+                fill
+                priority
+                sizes="(min-width: 1024px) 360px, 70vw"
+                className={cn("object-cover", photo.detouree ? "object-bottom" : "object-top")}
+              />
+            )}
           </div>
 
           {/* Cartes d'information superposées, qui flottent légèrement */}

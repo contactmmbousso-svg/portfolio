@@ -4,6 +4,7 @@ import { Navigation } from "@/components/public/Navigation";
 import { PiedDePage } from "@/components/public/PiedDePage";
 import { langueCourante } from "@/i18n/dictionnaires";
 import { langues } from "@/i18n/config";
+import { lireSeo } from "@/lib/data/contenu";
 import { scriptTheme } from "@/lib/theme";
 import "../globals.css";
 
@@ -22,11 +23,15 @@ const policeTexte = DM_Sans({
   display: "swap",
 });
 
-// Provisoire : le titre et la description viendront de la table `seo` (étape 9)
-export const metadata: Metadata = {
-  title: "Mame Bousso THIOUNE — Portfolio",
-  description: "Chargée de projet & coordination · Référente Digital",
-};
+// Titre, description et image de partage du site : table `seo` (modifiable depuis l'Admin)
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await lireSeo(await langueCourante());
+  return {
+    title: seo.titre,
+    description: seo.description,
+    openGraph: { title: seo.titre, description: seo.description, images: seo.image ? [seo.image] : undefined },
+  };
+}
 
 // Une version de chaque page est préparée pour chaque langue
 export async function generateStaticParams() {

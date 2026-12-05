@@ -3,7 +3,7 @@ import { Compteur } from "@/components/public/Compteur";
 import { Pastille } from "@/components/public/Pastille";
 import { Section } from "@/components/public/Section";
 import { langueCourante } from "@/i18n/dictionnaires";
-import { aproposTemporaire } from "@/lib/donnees-temporaires";
+import { lireAPropos } from "@/lib/data/contenu";
 import { cn } from "@/lib/utils";
 
 const icones = { lecture: BookOpen, voyage: Plane, sport: Dumbbell };
@@ -13,7 +13,7 @@ const icones = { lecture: BookOpen, voyage: Plane, sport: Dumbbell };
 // langues et centres d'intérêt. À droite : chiffres clés animés (inspiration bachirjeeng.netlify.app).
 export async function APropos() {
   const langue = await langueCourante();
-  const t = aproposTemporaire[langue];
+  const { t, chiffres } = await lireAPropos(langue);
 
   return (
     <Section
@@ -94,12 +94,11 @@ export async function APropos() {
 
         {/* --- Chiffres clés : une tuile orange pleine, les autres blanches --- */}
         <ul className="grid grid-cols-2 content-start gap-4 self-start lg:sticky lg:top-28">
-          {aproposTemporaire.chiffres.map((c, i) => {
+          {chiffres.map((c, i) => {
             const accent = i === 1;
-            const texte = c[langue];
             return (
               <li
-                key={texte.libelle}
+                key={c.libelle}
                 className={cn(
                   "flex flex-col gap-2 rounded-3xl border p-4 sm:p-6 lg:p-8",
                   accent ? "border-transparent bg-primary text-primary-foreground" : "bg-card"
@@ -107,9 +106,9 @@ export async function APropos() {
               >
                 {!accent && <span aria-hidden className="h-1 w-8 rounded-full bg-primary" />}
                 <span className="font-heading text-h1 font-extrabold">
-                  <Compteur valeur={c.valeur} suffixe={texte.suffixe} />
+                  <Compteur valeur={c.valeur} suffixe={c.suffixe} />
                 </span>
-                <span className={cn("text-petit font-medium", !accent && "text-muted-foreground")}>{texte.libelle}</span>
+                <span className={cn("text-petit font-medium", !accent && "text-muted-foreground")}>{c.libelle}</span>
               </li>
             );
           })}

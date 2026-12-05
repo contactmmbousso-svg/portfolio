@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { obtenirDictionnaire, langueCourante } from "@/i18n/dictionnaires";
-import { profilTemporaire, reseauxTemporaires } from "@/lib/donnees-temporaires";
+import { lireProfil, lireReseaux } from "@/lib/data/contenu";
 import { Logo } from "./Logo";
 
 // Pied de page (REGLES_DESIGN.md, section 5) : fond encre, texte clair, logo,
@@ -17,6 +17,7 @@ async function anneeEnCours() {
 
 export async function PiedDePage() {
   const [d, langue] = await Promise.all([obtenirDictionnaire(), langueCourante()]);
+  const [profil, reseaux] = await Promise.all([lireProfil(langue), lireReseaux()]);
   const accueil = `/${langue}`;
   const liens = [
     { ancre: "a-propos", libelle: d.navigation.aPropos },
@@ -31,10 +32,10 @@ export async function PiedDePage() {
     <footer className="mt-auto bg-pied text-pied-texte">
       <div className="conteneur grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4">
-          <Logo nom={profilTemporaire.nomLogo} href={accueil} className="text-2xl" />
-          <a href={`mailto:${profilTemporaire.email}`} className={`inline-flex items-center gap-2 text-petit ${lienClair}`}>
+          <Logo nom={profil.nomLogo} href={accueil} className="text-2xl" />
+          <a href={`mailto:${profil.email}`} className={`inline-flex items-center gap-2 text-petit ${lienClair}`}>
             <Mail className="size-4" aria-hidden />
-            {profilTemporaire.email}
+            {profil.email}
           </a>
         </div>
 
@@ -54,7 +55,7 @@ export async function PiedDePage() {
         <div className="flex flex-col gap-4">
           <p className="text-petit font-medium uppercase tracking-widest text-pied-texte-secondaire">{d.piedDePage.reseaux}</p>
           <ul className="flex flex-col gap-2">
-            {reseauxTemporaires.map((r) => (
+            {reseaux.map((r) => (
               <li key={r.reseau}>
                 <a href={r.url} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 ${lienClair}`}>
                   {r.reseau}
@@ -68,13 +69,13 @@ export async function PiedDePage() {
 
         <div className="flex flex-col gap-4">
           <p className="text-petit font-medium uppercase tracking-widest text-pied-texte-secondaire">{d.piedDePage.contact}</p>
-          <p className="text-petit text-pied-texte-secondaire">WhatsApp : {profilTemporaire.whatsapp}</p>
+          <p className="text-petit text-pied-texte-secondaire">WhatsApp : {profil.whatsapp}</p>
         </div>
       </div>
 
       <div className="border-t border-pied-texte/10">
         <p className="conteneur py-6 text-petit text-pied-texte-secondaire">
-          © {await anneeEnCours()} {profilTemporaire.nomComplet}. {d.piedDePage.droits}
+          © {await anneeEnCours()} {profil.nomComplet}. {d.piedDePage.droits}
         </p>
       </div>
     </footer>

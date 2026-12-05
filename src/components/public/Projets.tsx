@@ -1,14 +1,14 @@
 import { CarteProjet } from "@/components/public/CarteProjet";
 import { Section } from "@/components/public/Section";
 import { langueCourante, obtenirDictionnaire } from "@/i18n/dictionnaires";
-import { projetsTemporaires } from "@/lib/donnees-temporaires";
+import { lireProjets } from "@/lib/data/contenu";
 
 // Section 4 — Projets (REGLES_DESIGN.md) : fond blanc, 3 cartes de projet (composant CarteProjet).
 // Chaque carte mène à sa page de détail /[langue]/projets/[slug] (créée à l'étape 7).
 export async function Projets() {
   const langue = await langueCourante();
   const d = await obtenirDictionnaire();
-  const t = projetsTemporaires[langue];
+  const { t, liste } = await lireProjets(langue);
   const libelles = { ...d.projets, nouvelOnglet: d.piedDePage.nouvelOnglet };
 
   return (
@@ -28,19 +28,20 @@ export async function Projets() {
       }
     >
       <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projetsTemporaires.liste.map((p) => {
-          const texte = p[langue];
+        {liste.map((p) => {
           return (
             <li key={p.slug} className="flex">
               <CarteProjet
                 libelles={libelles}
                 projet={{
-                  titre: texte.titre,
-                  categorie: texte.categorie,
-                  descriptionCourte: texte.descriptionCourte,
-                  technologies: [...texte.technologies],
+                  titre: p.titre,
+                  categorie: p.categorie,
+                  descriptionCourte: p.descriptionCourte,
+                  technologies: [...p.technologies],
                   lienDetail: `/${langue}/projets/${p.slug}`,
-                  image: p.image ? { src: p.image, alt: texte.altImage } : undefined,
+                  image: p.image ? { src: p.image, alt: p.altImage } : undefined,
+                  lienDemo: p.lienDemo ?? undefined,
+                  lienCode: p.lienCode ?? undefined,
                 }}
               />
             </li>

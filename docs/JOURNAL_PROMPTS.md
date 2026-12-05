@@ -343,6 +343,21 @@
 - **Vérification :** requêtes en lecture seule : 19 tables, 0 sans RLS, 72 règles d'accès (15 tables × 4 + projets 4 + images 4 + messages 4), table administratrice sans règle (fermée) ; buckets images (2 Mo, JPG/PNG/WebP) et documents (5 Mo, PDF), publics, 4 règles d'écriture réservées à l'administratrice.
 - **Commit :** `feat: schéma de la base de données et règles RLS`
 
+### Étape 9 — Brancher le site public sur Supabase
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Oui, étape 9
+- **Résultat obtenu :**
+  1. Clés dans `.env.local` (jamais envoyé sur GitHub) et modèle vide `.env.example` ; seule la clé publique (« publishable ») est utilisée.
+  2. Couche de données `src/lib/data/contenu.ts` : une seule lecture groupée de toutes les tables, mise en cache quelques minutes (`"use cache"`, étiquette `contenu` pour l'Admin), puis mise en forme par section et par langue. Tous les composants et pages (Hero, À propos, Compétences, Projets, détail projet, Parcours, Contact, navigation, pied de page, 404, SEO) lisent la base ; plus aucun contenu fictif importé.
+  3. Le formulaire de contact enregistre les messages dans la table `messages` (protections conservées : champ piège, délai, limite d'envois).
+  4. Contenus actuels transférés : script `supabase/generer-donnees-initiales.cjs` → `supabase/donnees-initiales.sql`, exécuté une fois ; 17 photos envoyées dans le bucket `images`.
+- **Problèmes rencontrés :** (1) le schéma n'acceptait pas le type « événement » (Hackathon) → migration `20261205000400_type_evenement.sql` ; (2) le collage est bloqué dans le navigateur intégré → SQL écrit dans l'éditeur en 4 morceaux vérifiés par longueur et somme de contrôle ; (3) dépôt de fichiers impossible depuis ce navigateur et compte admin pas encore créé (étape 10) → avec l'accord de Mame Bousso, règle d'envoi temporaire limitée aux 17 noms de fichiers, supprimée juste après (vérifié : 0 règle temporaire, 4 règles de stockage) ; (4) le serveur de développement rechargeait la page en boucle → redémarré.
+- **Prompt amélioré :**
+  > Lis les règles. Remplace les contenus temporaires par une lecture Supabase (clé publique en variable d'environnement, cache avec étiquette pour l'Admin), transfère les contenus actuels par un script SQL généré, envoie les photos dans le bucket images, enregistre les messages du formulaire dans la table messages. Vérifie qu'une modification dans la base change le site.
+- **Vérification :** une modification du texte « Voir mes projets » dans la base apparaît sur le site sans toucher au code (puis remise à l'identique) ; un message de test arrive bien dans `messages` (non lu) ; pages FR/EN, parcours, détail projet et 404 correctes ; `tsc`, lint et build réussis.
+- **Commit :** `feat: site public branché sur Supabase`
+
 ---
 
 ## Sélection finale

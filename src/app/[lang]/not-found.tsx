@@ -1,13 +1,15 @@
 import { ArrowRight, Clapperboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { langueCourante, obtenirDictionnaire } from "@/i18n/dictionnaires";
+import { lireProfil } from "@/lib/data/contenu";
 
 // Page 404 personnalisée et bilingue : affichée quand une adresse n'existe pas
 // (ex. /fr/nimporte-quoi ou /en/projets/inconnu). Clin d'œil à la salle de cinéma : « pas à l'affiche ».
 export default async function PageIntrouvable() {
   const langue = await langueCourante();
   const t = (await obtenirDictionnaire()).introuvable;
-  const titreOnglet = `${t.titrePage} — Mame Bousso THIOUNE`;
+  const profil = await lireProfil(langue);
+  const titreOnglet = `${t.titrePage} — ${profil.nomComplet}`;
 
   return (
     <section className="py-16 lg:py-24">

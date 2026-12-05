@@ -2,7 +2,7 @@ import { z } from "zod";
 
 // Règles du formulaire de contact, partagées par le navigateur (avant l'envoi) et par le serveur
 // (dans la Server Action) : REGLES_PROJET.md, règle de sécurité n°6 — mêmes règles des deux côtés.
-// Les messages d'erreur sont des codes, traduits ensuite en FR ou EN (contactTemporaire.erreurs).
+// Les messages d'erreur sont des codes, traduits ensuite en FR ou EN (textes « contact.erreurs.* » de la table textes_sections).
 export const schemaContact = z.object({
   nom: z.string().trim().min(2, "nomCourt").max(80, "nomLong"),
   email: z.string().trim().max(254, "emailInvalide").pipe(z.email("emailInvalide")),
