@@ -125,7 +125,7 @@ export async function Hero() {
                   <Icone className="size-5" aria-hidden />
                 </span>
                 <span className="flex flex-col leading-tight">
-                  <span className="text-[0.75rem] font-bold uppercase tracking-wider text-lien">{c.surTitre}</span>
+                  <span className="text-etiquette font-bold uppercase tracking-wider text-lien">{c.surTitre}</span>
                   <span className="text-petit font-medium">{c.texte}</span>
                 </span>
               </div>

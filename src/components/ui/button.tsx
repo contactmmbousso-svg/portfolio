@@ -25,7 +25,7 @@ const buttonVariants = cva(
         ghost:
           "text-foreground hover:translate-y-0 hover:bg-muted aria-expanded:bg-muted",
         destructive:
-          "bg-destructive text-secondary-foreground hover:bg-[color-mix(in_srgb,var(--destructive),var(--encre)_15%)] dark:text-foreground",
+          "bg-destructive text-secondary-foreground hover:bg-[color-mix(in_srgb,var(--destructive),var(--encre)_15%)] dark:text-fond-clair",
         // Texte : souligné orange foncé, avec flèche
         link: "rounded-none px-0 text-lien underline decoration-2 underline-offset-4 hover:translate-y-0 hover:decoration-primary",
       },

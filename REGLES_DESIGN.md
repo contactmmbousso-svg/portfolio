@@ -22,6 +22,7 @@
 - Fond clair / Fond sombre : #FFFFFF (surface douce #FFF7ED) / #0B0B0C (surface #161616)
 - Texte principal / Texte secondaire : clair → #0F172A / #475569 ; sombre → #F5F5F4 / #A8A29E
 - Couleurs d'état (succès, erreur, avertissement) : #16A34A / #DC2626 / #D97706
+  - **Mode sombre (ajout du 2026-12-05, étape 14, validé par Mame Bousso)** : les textes d'erreur passent en rouge clair **#F87171** (le #DC2626 n'atteint pas le contraste 4,5 sur fond noir) ; les boutons rouges gardent #DC2626 avec un texte blanc #FFFFFF.
 - **Règle d'usage des couleurs (ajout du 2026-12-04, demandé par Mame Bousso)** — esprit de blackbuur.pro, transposé en **orange + blanc** :
   - **Seules l'orange et le blanc dominent.** Les fonds de section sont **blancs** ; l'orange sert d'accent fort : boutons principaux, mots clés des titres, grands cercles et formes derrière la photo, numéros, soulignements, et parfois **une bande pleine orange** (texte encre dessus).
   - **L'encre (bleu nuit) en aplat est réservée au pied de page.** Ailleurs, elle sert uniquement de couleur de texte (lisibilité) ; pas de boutons ni de blocs bleu nuit sur le site public.
@@ -33,7 +34,7 @@
 ## 3. Typographie
 - Police des titres : **Bricolage Grotesque** (Google Fonts) ; police alternative autorisée dans l'Admin : Sora
 - Police du texte : **DM Sans** (Google Fonts) ; police alternative autorisée dans l'Admin : Inter
-- Tailles (mobile → ordinateur) : H1 40 → 72 px ; H2 32 → 48 px ; H3 22 → 28 px ; texte 16 → 18 px ; petit texte 14 px
+- Tailles (mobile → ordinateur) : H1 40 → 72 px ; H2 32 → 48 px ; H3 22 → 28 px ; texte 16 → 18 px ; petit texte 14 px ; **étiquette 12 px** (ajout du 2026-12-05, étape 14, validé par Mame Bousso : uniquement pour les pastilles courtes en gras — « Nouveau », « Conforme », compteurs, dates de la salle de cinéma, initiales des mois — jamais pour une phrase)
 - Graisses autorisées : titres 600 et 800 ; texte 400, 500 et 700
 - Hauteur de ligne et longueur maximale d'une ligne de texte : titres 1,1 ; texte 1,6 ; 70 caractères maximum par ligne
 

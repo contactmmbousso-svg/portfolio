@@ -91,6 +91,7 @@ export function FormulaireApparence({
   // Aperçu : les variables du thème sont remplacées dans ce cadre seulement
   const variablesApercu = valides
     ? ({
+        "--background": "var(--fond-clair)", // l'aperçu montre le site en mode clair, même si l'Admin est en sombre
         "--primary": couleurs.couleur_principale,
         "--primary-foreground": couleurs.couleur_secondaire,
         "--lien": couleurs.couleur_accent,

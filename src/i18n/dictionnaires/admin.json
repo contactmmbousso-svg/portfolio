@@ -848,6 +848,13 @@
       ]
     }
   },
+  "introuvable": {
+    "titreOnglet": "Page introuvable — Administration",
+    "surTitre": "Erreur 404",
+    "titre": "Cette page n'existe pas",
+    "texte": "L'élément a peut-être été supprimé, ou l'adresse est incorrecte. Retrouvez tous les modules depuis le tableau de bord ou le menu.",
+    "retour": "Retour au tableau de bord"
+  },
   "enConstruction": {
     "surTitre": "Module à venir",
     "texte": "Ce module sera construit à l'étape 12 du projet. En attendant, son contenu reste modifiable directement dans Supabase.",

@@ -90,7 +90,7 @@ export function ListeProjets({ projets }: { projets: DonneesProjetsAdmin["projet
                   <h3 className="text-corps font-bold">{p.titre}</h3>
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-full px-3 py-1 text-[0.75rem] font-bold",
+                      "inline-flex items-center gap-1 rounded-full px-3 py-1 text-etiquette font-bold",
                       p.publie ? "bg-primary text-primary-foreground" : "border bg-muted text-muted-foreground",
                     )}
                   >

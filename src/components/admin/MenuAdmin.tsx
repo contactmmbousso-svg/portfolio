@@ -49,7 +49,7 @@ export function MenuAdmin({ nomLogo, email, nonLus }: Props) {
         {nomLogo}
         <span className="text-primary">.</span>
       </span>
-      <span className="text-[0.75rem] font-bold uppercase tracking-widest text-lien">{t.sousTitre}</span>
+      <span className="text-etiquette font-bold uppercase tracking-widest text-lien">{t.sousTitre}</span>
     </Link>
   );
 
@@ -66,7 +66,7 @@ export function MenuAdmin({ nomLogo, email, nonLus }: Props) {
     <nav aria-label={t.etiquette} className="flex flex-col gap-6">
       {GROUPES.map((groupe) => (
         <div key={groupe} className="flex flex-col gap-1">
-          <p className="px-4 pb-1 text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">{t.groupes[groupe]}</p>
+          <p className="px-4 pb-1 text-etiquette font-bold uppercase tracking-widest text-muted-foreground">{t.groupes[groupe]}</p>
           <ul className="flex flex-col gap-1">
             {MODULES.filter((m) => m.groupe === groupe).map((m) => {
               const Icone = m.icone;
@@ -87,7 +87,7 @@ export function MenuAdmin({ nomLogo, email, nonLus }: Props) {
                     {m.cle === "messages" && nonLus > 0 && (
                       <span
                         className={cn(
-                          "flex h-6 min-w-6 items-center justify-center rounded-full px-2 text-[0.75rem] font-bold",
+                          "flex h-6 min-w-6 items-center justify-center rounded-full px-2 text-etiquette font-bold",
                           estActif ? "bg-sidebar-primary-foreground text-sidebar-primary" : "bg-primary text-primary-foreground"
                         )}
                       >

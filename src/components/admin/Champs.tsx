@@ -67,7 +67,7 @@ export function ChampTexte({ nom, libelle, valeur, max, erreur, aide, multiligne
         <Label htmlFor={id} className="text-petit font-bold">
           {libelle}
         </Label>
-        <span aria-hidden className={cn("text-[0.75rem] tabular-nums text-muted-foreground", longueur > max * 0.9 && "font-bold text-lien")}>
+        <span aria-hidden className={cn("text-etiquette tabular-nums text-muted-foreground", longueur > max * 0.9 && "font-bold text-lien")}>
           {longueur}/{max}
         </span>
       </div>

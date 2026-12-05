@@ -591,6 +591,20 @@
 - **Vérification :** en-têtes présents sur toutes les pages (y compris les redirections et la 404), affichage dans un cadre bloqué, enregistrement Admin et site public toujours fonctionnels ; messages et texte de test supprimés ou remis ; `tsc`, lint et build réussis. 3 risques restants notés dans le rapport (messages envoyés directement à Supabase, limites d'essais en mémoire, pas de `script-src`).
 - **Commit :** `feat: tests de sécurité et en-têtes de protection`
 
+### Étape 14 — Tester la qualité
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Oui, commit + étape 14
+- **Résultat obtenu :** rapport dans `docs/RAPPORT_QUALITE.md`.
+  1. **Lighthouse** (version de production, mobile et ordinateur) : 100 en accessibilité et en bonnes pratiques sur toutes les pages (objectif du brief : 90), 100 en SEO sur le site public ; performance 98-100, sauf la page Parcours (≈ 84).
+  2. **Téléphone, tablette, ordinateur** (375, 768, 1280 px) sur 19 pages : aucun débordement, zones cliquables conformes ; **axe** (WCAG 2.2 AA) : 14 pages Admin sur 14 sans erreur.
+  3. **5 anomalies corrigées** : page 404 de l'Admin (page anglaise brute de Next.js → page en français avec le menu) ; rouge d'erreur illisible en mode sombre (#F87171, décision validée) ; texte des boutons rouges en sombre (blanc pur) ; aperçu Apparence noir en mode sombre ; textes sous 14 px (nouvelle taille « étiquette » 12 px, décision validée, ajoutée dans REGLES_DESIGN.md).
+- **Problèmes rencontrés :** Lighthouse refuse de noter une page qui renvoie le code 404 → page 404 vérifiée avec axe. Le score de performance variait de 98 à 71 pour la même page quand l'ordinateur était occupé → il sera remesuré sur Vercel. Lighthouse ne teste que le mode clair → contrastes du mode sombre vérifiés à part avec axe, ce qui a révélé 3 problèmes.
+- **Prompt amélioré :**
+  > Lis les règles. Étape 14 : lance Lighthouse sur la version de production (accueil FR/EN, détail projet, parcours, connexion) en mobile et ordinateur ; teste toutes les pages publiques et Admin en 375, 768 et 1280 px (débordement, taille des zones cliquables) ; vérifie l'accessibilité de l'Admin et les contrastes du mode sombre avec axe. Corrige ce qui est sous 90 ou non conforme, demande-moi avant tout choix de design, et écris un rapport.
+- **Vérification :** après corrections, contrastes du mode sombre conformes, Lighthouse toujours à 100 (accessibilité, bonnes pratiques, SEO public), page 404 Admin vérifiée sur trois adresses ; outils de test retirés (fichier axe temporaire, variables du navigateur) ; `tsc`, lint et build réussis. Relecture par un camarade : à faire par Mame Bousso.
+- **Commit :** `fix: corrections qualité (404 Admin, contrastes mode sombre, taille étiquette)`
+
 ---
 
 ## Sélection finale

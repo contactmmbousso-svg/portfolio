@@ -7,7 +7,7 @@ import { createCn } from "cn/config"
 export const cn = createCn({
   extend: {
     classGroups: {
-      "font-size": [{ text: ["h1", "h2", "h3", "corps", "petit"] }],
+      "font-size": [{ text: ["h1", "h2", "h3", "corps", "petit", "etiquette"] }],
     },
   },
 })

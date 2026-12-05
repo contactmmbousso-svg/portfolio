@@ -65,7 +65,7 @@ export default async function PageSecurite() {
                 <div className="flex flex-col gap-1">
                   <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-bold">
                     {textes.titre}
-                    <span className="rounded-full border px-2 py-0.5 text-[0.75rem] font-bold">{t.bilan.statuts[statut]}</span>
+                    <span className="rounded-full border px-2 py-0.5 text-etiquette font-bold">{t.bilan.statuts[statut]}</span>
                   </p>
                   <p className="texte-lisible text-petit text-muted-foreground">{textes[statut] ?? textes.inconnu}</p>
                 </div>

@@ -74,7 +74,7 @@ export async function Parcours() {
             <dl className="grid grid-cols-3 gap-4 border-t-2 border-dashed pt-4">
               {infos.map((i) => (
                 <div key={i.libelle} className="flex flex-col gap-1">
-                  <dt className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">{i.libelle}</dt>
+                  <dt className="text-etiquette font-bold uppercase tracking-widest text-muted-foreground">{i.libelle}</dt>
                   <dd className="font-heading text-corps font-extrabold">{i.valeur}</dd>
                 </div>
               ))}

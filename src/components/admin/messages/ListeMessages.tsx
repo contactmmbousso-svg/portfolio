@@ -82,7 +82,7 @@ export function ListeMessages({ messages, nonLus, messageVide }: { messages: Ape
                   <h2 id={`message-${m.id}`} className="flex flex-wrap items-center gap-2 text-corps font-bold">
                     {m.nom}
                     {!m.lu && (
-                      <span className="rounded-full bg-primary px-2 py-0.5 text-[0.75rem] font-bold text-primary-foreground">
+                      <span className="rounded-full bg-primary px-2 py-0.5 text-etiquette font-bold text-primary-foreground">
                         {t.nouveau}
                       </span>
                     )}

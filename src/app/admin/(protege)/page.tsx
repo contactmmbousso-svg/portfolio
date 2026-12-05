@@ -100,7 +100,7 @@ export default async function TableauDeBord() {
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="font-bold">{m.nom}</span>
                     {!m.lu && (
-                      <span className="rounded-full bg-primary px-2 py-0.5 text-[0.75rem] font-bold text-primary-foreground">{t.messages.nouveau}</span>
+                      <span className="rounded-full bg-primary px-2 py-0.5 text-etiquette font-bold text-primary-foreground">{t.messages.nouveau}</span>
                     )}
                     <time dateTime={m.creeLe} className="ml-auto text-petit text-muted-foreground">
                       {formatDate.format(new Date(m.creeLe))}
@@ -158,7 +158,7 @@ export default async function TableauDeBord() {
                     <span className="flex items-center gap-2 font-heading font-bold">
                       {textes.titre}
                       {!m.pret && (
-                        <span className="rounded-full border px-2 py-0.5 font-sans text-[0.75rem] font-medium text-muted-foreground">
+                        <span className="rounded-full border px-2 py-0.5 font-sans text-etiquette font-medium text-muted-foreground">
                           {t.raccourcis.bientot}
                         </span>
                       )}

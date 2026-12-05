@@ -129,7 +129,7 @@ export function FormulaireSeo({ donnees }: { donnees: DonneesSeoAdmin }) {
             <div key={l} className="flex flex-col gap-4">
               <p className="text-petit font-bold">{l === "fr" ? t.apercu.francais : t.apercu.anglais}</p>
               <div className="flex flex-col gap-1 rounded-2xl border bg-background p-4">
-                <p className="text-[0.75rem] font-medium text-muted-foreground">{t.apercu.google}</p>
+                <p className="text-etiquette font-medium text-muted-foreground">{t.apercu.google}</p>
                 <p className="truncate text-corps font-medium text-lien">{valeurs[`titre_site_${l}`]}</p>
                 <p className="line-clamp-2 text-petit text-muted-foreground">{valeurs[`description_${l}`]}</p>
               </div>
@@ -145,7 +145,7 @@ export function FormulaireSeo({ donnees }: { donnees: DonneesSeoAdmin }) {
                   )}
                 </div>
                 <div className="flex flex-col gap-1 p-4">
-                  <p className="text-[0.75rem] font-medium text-muted-foreground">{t.apercu.partage}</p>
+                  <p className="text-etiquette font-medium text-muted-foreground">{t.apercu.partage}</p>
                   <p className="truncate font-bold">{valeurs[`titre_site_${l}`]}</p>
                   <p className="line-clamp-2 text-petit text-muted-foreground">{valeurs[`description_${l}`]}</p>
                 </div>

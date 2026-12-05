@@ -336,7 +336,7 @@ export function SalleCinema({
                             allume ? "bg-primary shadow-[0_0_10px_var(--primary)]" : vecu ? "bg-primary/30" : "bg-foreground/10"
                           )}
                         />
-                        <span className={cn("text-[0.7rem] font-bold", allume ? "text-lien" : "text-muted-foreground")}>{initiale}</span>
+                        <span className={cn("text-etiquette font-bold", allume ? "text-lien" : "text-muted-foreground")}>{initiale}</span>
                       </li>
                     );
                   })}
@@ -430,7 +430,7 @@ export function SalleCinema({
 
             {/* Étiquette du mois, en haut à gauche, quand une photo est projetée */}
             {surEcran && image && scene.periode && (
-              <span className="absolute top-3 left-3 rounded-full bg-background/80 px-3 py-1 text-[0.75rem] font-bold uppercase tracking-wider text-lien backdrop-blur sm:top-4 sm:left-4">
+              <span className="absolute top-3 left-3 rounded-full bg-background/80 px-3 py-1 text-etiquette font-bold uppercase tracking-wider text-lien backdrop-blur sm:top-4 sm:left-4">
                 {scene.periode}
               </span>
             )}
@@ -542,7 +542,7 @@ export function SalleCinema({
                         actif ? "border-primary bg-primary/15" : "border-foreground/10 bg-card hover:border-primary/50"
                       )}
                     >
-                      <span className={cn("text-[0.75rem] font-bold uppercase tracking-wider", actif ? "text-lien" : "text-muted-foreground")}>
+                      <span className={cn("text-etiquette font-bold uppercase tracking-wider", actif ? "text-lien" : "text-muted-foreground")}>
                         {String(i + 1).padStart(2, "0")}
                         {s.periode && ` · ${s.periode}`}
                       </span>
@@ -616,7 +616,7 @@ export function SalleCinema({
                   <p className="flex flex-wrap items-center gap-2 text-petit font-bold uppercase tracking-wider text-lien">
                     {d.periode}
                     {d.enCours && (
-                      <span className="rounded-full bg-primary px-2 py-0.5 text-[0.75rem] tracking-wider text-primary-foreground">
+                      <span className="rounded-full bg-primary px-2 py-0.5 text-etiquette tracking-wider text-primary-foreground">
                         {textes.enCours}
                       </span>
                     )}
