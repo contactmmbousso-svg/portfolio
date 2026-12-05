@@ -319,6 +319,15 @@
 - **Vérification :** les 3 projets en FR et EN (code 200), `/fr/projets/inconnu` et `/en/nimporte/quoi` → 404 personnalisée (code 404, bon titre d'onglet), ordinateur, mobile (375 px, pas de défilement horizontal), mode sombre.
 - **Commit :** `feat: page détail projet et page 404 bilingue`
 
+### Étape 7 (suite) — Nouvelle photo du Hero
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Donne-moi le lien Vercel et l'image du héro, remplace-la par celle-ci.
+- **Résultat obtenu :** portrait studio (chemise blanche, cravate noire, bras croisés) converti en WebP (900 px, 37 Ko) dans `public/temporaire/portrait-studio.webp` ; texte alternatif FR/EN mis à jour. Pas encore de lien Vercel : la mise en ligne est prévue à l'étape 15.
+- **Problème rencontré :** en gardant le même nom de fichier, Next.js affichait encore l'ancienne photo (gardée en cache) → nouveau nom de fichier.
+- **Vérification :** accueil sur ordinateur et mobile.
+- **Commit :** `feat: nouvelle photo du Hero`
+
 ---
 
 ## Sélection finale
