@@ -338,8 +338,9 @@
 - **Problèmes rencontrés :** le modèle prévu à l'étape 3 ne couvrait pas tout ce qui est déjà affiché (cartes du Hero, atouts, parcours en scènes) → tables ajoutées pour respecter le critère « tout ce qui est visible est modifiable ».
 - **Prompt amélioré :**
   > Lis les règles et le brief. Propose le schéma Supabase couvrant tout le contenu visible du site (FR/EN), avec contraintes de validation, RLS sur toutes les tables (lecture publique du publié, écriture par une fonction est_admin()), messages en insertion seule pour le public, buckets images et CV limités en type et en poids. Documente-le pour relecture avant application.
-- **Résultat final :** schéma documenté, en attente de relecture puis d'exécution dans Supabase (SQL Editor).
-- **Vérification :** à faire après exécution : 19 tables « RLS enabled », 2 buckets ; test de lecture et d'écriture sans connexion.
+- **Résultat final :** schéma validé par Mame Bousso (« Oui, on applique »), puis appliqué : organisation gratuite « Mame Bousso » et projet « portfolio » créés (mot de passe de la base choisi et gardé par elle seule), les 3 scripts exécutés dans le SQL Editor.
+- **Problèmes rencontrés pendant l'application :** (1) le navigateur intégré ne permet pas de coller, et la saisie au clavier dans l'éditeur ajoute parenthèses et espaces → fichier copié dans le presse-papiers, collé par Mame Bousso ; (2) le fichier 2 lancé deux fois → erreur « already exists » sans conséquence (la première exécution avait réussi, vérifié par requête).
+- **Vérification :** requêtes en lecture seule : 19 tables, 0 sans RLS, 72 règles d'accès (15 tables × 4 + projets 4 + images 4 + messages 4), table administratrice sans règle (fermée) ; buckets images (2 Mo, JPG/PNG/WebP) et documents (5 Mo, PDF), publics, 4 règles d'écriture réservées à l'administratrice.
 - **Commit :** `feat: schéma de la base de données et règles RLS`
 
 ---

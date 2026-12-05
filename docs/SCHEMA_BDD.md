@@ -2,7 +2,7 @@
 
 > Proposition à **relire et corriger avant de l'appliquer** (règle du brief, étape 8).
 > Scripts SQL : `supabase/migrations/` (à exécuter dans l'ordre 1 → 2 → 3).
-> Statut : proposition — 2026-12-05.
+> Statut : validé et appliqué dans le projet Supabase « portfolio » (organisation « Mame Bousso », offre gratuite, région Europe de l'Ouest) — 2026-12-05.
 
 ## Vocabulaire
 - **Table** : un tableau, comme une feuille Excel. Chaque **ligne** est un élément (un projet, une compétence…), chaque **colonne** une information (titre, image…).
