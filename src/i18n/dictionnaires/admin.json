@@ -20,12 +20,72 @@
       "inconnue": "Une erreur est survenue. Réessayez plus tard."
     }
   },
-  "accueil": {
-    "surTitre": "Espace administration",
-    "titre": "Bienvenue",
-    "connecteeEn": "Connectée en tant que",
-    "texte": "Vous êtes bien connectée. Le tableau de bord et les modules de modification arrivent aux étapes suivantes.",
+  "menu": {
+    "etiquette": "Menu de l'administration",
+    "ouvrir": "Ouvrir le menu",
+    "fermer": "Fermer le menu",
+    "allerAuContenu": "Aller au contenu",
+    "sousTitre": "Administration",
+    "groupes": {
+      "principal": "Général",
+      "contenu": "Contenu du site",
+      "reglages": "Réglages"
+    },
     "voirSite": "Voir le site",
-    "deconnexion": "Se déconnecter"
+    "nouvelOnglet": "(s'ouvre dans un nouvel onglet)",
+    "modeSombre": "Activer le mode sombre",
+    "modeClair": "Activer le mode clair",
+    "deconnexion": "Se déconnecter",
+    "nonLus": "non lus"
+  },
+  "modules": {
+    "accueil": { "titre": "Tableau de bord", "description": "Vue d'ensemble du portfolio." },
+    "messages": { "titre": "Messages", "description": "Lire les messages reçus par le formulaire de contact." },
+    "profil": { "titre": "Profil et Hero", "description": "Nom, titre, accroche, photo, disponibilité et cartes du Hero." },
+    "a-propos": { "titre": "À propos", "description": "Présentation, chiffres clés, atouts, langues et centres d'intérêt." },
+    "competences": { "titre": "Compétences", "description": "Catégories de compétences et outils du quotidien." },
+    "projets": { "titre": "Projets", "description": "Ajouter, modifier, masquer ou réordonner les projets et leurs photos." },
+    "experiences": { "titre": "Expériences et parcours", "description": "Expériences, formations et chapitres de la salle de cinéma." },
+    "contact": { "titre": "Contact et réseaux", "description": "E-mail, WhatsApp, localisation et liens vers les réseaux." },
+    "cv": { "titre": "CV", "description": "Envoyer le CV au format PDF." },
+    "textes": { "titre": "Textes des sections", "description": "Titres, boutons et petits textes du site, en français et en anglais." },
+    "apparence": { "titre": "Apparence", "description": "Couleurs, polices et logo." },
+    "seo": { "titre": "SEO", "description": "Titre, description et image de partage du site." },
+    "securite": { "titre": "Sécurité", "description": "Mot de passe et sécurité du compte." }
+  },
+  "accueil": {
+    "surTitre": "Tableau de bord",
+    "bonjour": "Bonjour",
+    "introduction": "Voici l'état de votre portfolio. Tout ce que vous modifiez ici apparaît aussitôt sur le site.",
+    "connecteeEn": "Connectée en tant que",
+    "chiffres": {
+      "titre": "En un coup d'œil",
+      "messagesNonLus": "messages non lus",
+      "projetsPublies": "projets publiés",
+      "surTotal": "sur",
+      "competences": "compétences et outils",
+      "experiences": "expériences et formations"
+    },
+    "messages": {
+      "titre": "Derniers messages",
+      "aucun": "Aucun message pour le moment.",
+      "nouveau": "Nouveau",
+      "voirTout": "Voir tous les messages"
+    },
+    "raccourcis": {
+      "titre": "Modifier le contenu",
+      "bientot": "Bientôt"
+    },
+    "site": {
+      "titre": "Votre site en ligne",
+      "texte": "Vérifiez le rendu de vos changements dans les deux langues.",
+      "francais": "Version française",
+      "anglais": "Version anglaise"
+    }
+  },
+  "enConstruction": {
+    "surTitre": "Module à venir",
+    "texte": "Ce module sera construit à l'étape 12 du projet. En attendant, son contenu reste modifiable directement dans Supabase.",
+    "retour": "Retour au tableau de bord"
   }
 }

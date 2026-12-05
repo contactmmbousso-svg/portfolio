@@ -374,6 +374,22 @@
 - **Vérification :** connexion puis déconnexion testées par Mame Bousso avec son compte (« Ça marche ») ; sans connexion, `/admin`, `/admin/messages` et toute adresse `/admin/...` renvoient vers `/admin/login` ; mauvais identifiants → « Adresse e-mail ou mot de passe incorrect. » ; tentative d'inscription publique refusée par Supabase (« Signups not allowed ») ; site public inchangé ; `tsc`, lint et build réussis.
 - **Commit :** `feat: authentification de l'administratrice`
 
+### Étape 11 — Construire le tableau de bord Admin
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > 11
+- **Résultat obtenu :**
+  1. Menu latéral (`src/components/admin/MenuAdmin.tsx`) : colonne fixe sur ordinateur (fond surface douce, lien actif en pilule orange), barre en haut + panneau plein écran sur mobile ; modules regroupés (Général, Contenu du site, Réglages), pastille du nombre de messages non lus, e-mail connecté, « Voir le site », bouton clair/sombre, déconnexion.
+  2. Liste unique des modules (`src/components/admin/modules.ts`) : sert au menu, aux raccourcis et aux pages « à venir ».
+  3. Tableau de bord `/admin` : « Bonjour Mame Bousso. », 4 chiffres clés cliquables (messages non lus mis en avant en orange, projets publiés, compétences, expériences), 3 derniers messages, liens vers le site FR/EN, raccourcis vers chaque module. Données lues avec la session de l'administratrice (RLS), sans cache.
+  4. Une seule page provisoire `admin/(protege)/[module]` pour les modules de l'étape 12 ; une adresse inconnue renvoie une 404.
+  5. Règles de design appliquées à l'Admin : mêmes polices, couleurs du thème, cartes arrondies 24 px, boutons pilules, icônes Lucide, mode sombre.
+- **Problèmes rencontrés :** (1) erreur Next.js 16 « Date.now() pendant le pré-rendu » (Supabase vérifie l'expiration du jeton) → `await io()` dans `clientServeur()` ; (2) `module` est un nom réservé par Next.js → renommé `fiche` ; (3) sur mobile, les 4 cartes de chiffres prenaient trop de hauteur → 2 par ligne.
+- **Prompt amélioré :**
+  > Lis les règles. Crée l'Admin : menu latéral (ordinateur) / panneau plein écran (mobile) avec tous les modules de REGLES_PROJET, lien actif visible, pastille des messages non lus, déconnexion, mode sombre ; tableau de bord avec chiffres clés, derniers messages et raccourcis ; page provisoire pour les modules à venir. Applique REGLES_DESIGN.md à l'Admin.
+- **Vérification :** tableau de bord affiché avec les vrais chiffres (1 message non lu, 3/3 projets publiés, 37 compétences, 10 expériences) ; navigation par le menu (lien actif), pages « à venir » (200) et adresses inconnues (404) ; testé sur ordinateur, sur mobile (menu plein écran) et en mode sombre ; `tsc`, lint et build réussis.
+- **Commit :** `feat: tableau de bord et menu de l'Admin`
+
 ---
 
 ## Sélection finale

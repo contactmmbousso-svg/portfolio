@@ -1,4 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 
 // Client Supabase côté serveur pour l'espace Admin : il lit la session de l'administratrice
@@ -8,6 +9,9 @@ export async function clientServeur() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const cle = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !cle) throw new Error("Variables Supabase manquantes (voir .env.example)");
+  // Supabase lit l'heure actuelle (le jeton a-t-il expiré ?) : on indique à Next.js 16 que
+  // ce qui suit se fait au moment de la visite, jamais à l'avance (fonction io()).
+  await io();
   const magasin = await cookies();
 
   return createServerClient(url, cle, {
