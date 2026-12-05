@@ -531,6 +531,20 @@
 - **Vérification :** réenregistrement sans changement → site identique ; code couleur mal écrit et couleurs illisibles (#1E293B, #FDBA74) refusés avec message clair et rapports affichés ; palette ambre + Sora + Inter + mode sombre désactivé → appliqués sur le site (couleurs et polices relevées dans la page, bouton clair/sombre absent, site clair même avec « sombre » mémorisé) ; logo de test envoyé → visible en haut et dans le pied de page ; tout remis à l'état d'origine → site identique ; `tsc`, lint et build réussis. Image de test laissée dans Storage : `images/logo/1796500812014-6b4f28cd.webp`.
 - **Commit :** `feat: module Admin Apparence`
 
+### Étape 12 — Module Admin « SEO »
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Yes, SEO
+- **Résultat obtenu :**
+  1. Page `/admin/seo` : titre du site et description en FR/EN (avec compteur, conseil de longueur non bloquant au-delà de ce que Google affiche : 60 et 155 caractères), image de partage (convertie en JPG, lue par tous les réseaux, format conseillé 1200 × 630), et **aperçu en direct** du résultat Google et du lien partagé, en français et en anglais.
+  2. Sur le site : avec une image de partage, les réseaux reçoivent une grande carte (`twitter:card = summary_large_image`) en plus des balises Open Graph.
+  3. Champ image partagé (`ChampImage`) : options facultatives `format` (JPEG), `aide` et `onChemin` (nouveau chemin transmis pour l'aperçu) ; les autres modules ne changent pas.
+- **Problèmes rencontrés :** l'aperçu ne montrait pas la nouvelle image : il relisait le champ caché au « prochain affichage » (`requestAnimationFrame`), que le navigateur met en pause dans un onglet caché → le champ image transmet directement le nouveau chemin.
+- **Prompt amélioré :**
+  > Lis les règles. Crée le module Admin « SEO » : titre et description FR/EN avec conseils de longueur Google, image de partage 1200 × 630 en JPG, aperçu en direct Google + lien partagé. Validation navigateur + serveur, balises du site à jour aussitôt. Un seul module.
+- **Vérification :** réenregistrement sans changement → balises `title`, `description`, `og:*`, `twitter:*` identiques (FR et EN) ; titre de 3 caractères et description vide refusés, conseil affiché au-delà de 155 caractères, aperçu mis à jour en direct ; titre modifié + image de partage → balises du site mises à jour (titre en français seulement, `og:image` en .jpg, grande carte) ; tout remis → balises identiques à l'état de départ ; `tsc`, lint et build réussis. Images de test laissées dans Storage : `images/partage/1796501269130-fbd0a29f.jpg`, `images/partage/1796501362211-237c8bdb.jpg`.
+- **Commit :** `feat: module Admin SEO`
+
 ---
 
 ## Sélection finale

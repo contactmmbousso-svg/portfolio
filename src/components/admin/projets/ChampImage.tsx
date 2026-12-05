@@ -28,6 +28,9 @@ export function ChampImage({
   onModification,
   envoyer = envoyerImageProjet,
   contenir = false,
+  format = "image/webp",
+  aide = t.aide,
+  onChemin,
 }: {
   nom: string;
   libelle: string;
@@ -40,6 +43,12 @@ export function ChampImage({
   envoyer?: (formulaire: FormData) => Promise<{ chemin?: string; code?: string }>;
   /** Vrai : image affichée en entier dans l'aperçu, sans être recadrée (ex. un logo). */
   contenir?: boolean;
+  /** Format de l'image envoyée (WebP par défaut ; JPEG pour l'image de partage, lue par tous les réseaux). */
+  format?: "image/webp" | "image/jpeg";
+  /** Texte d'aide sous le champ (par défaut : règles des images de projets). */
+  aide?: string;
+  /** Appelé avec le nouveau chemin (image envoyée ou retirée), par exemple pour un aperçu. */
+  onChemin?: (chemin: string) => void;
 }) {
   const [chemin, setChemin] = useState(valeur);
   const [etat, setEtat] = useState<Etat>("repos");
@@ -61,18 +70,19 @@ export function ChampImage({
       const allegee = await imageCompression(choisi, {
         maxSizeMB: 0.29,
         maxWidthOrHeight: 1600,
-        fileType: "image/webp",
+        fileType: format,
         useWebWorker: true,
       });
       setEtat("envoi");
       const formulaire = new FormData();
-      formulaire.set("image", new File([allegee], "image.webp", { type: "image/webp" }));
+      formulaire.set("image", new File([allegee], format === "image/jpeg" ? "image.jpg" : "image.webp", { type: format }));
       const reponse = await envoyer(formulaire);
       if (!reponse.chemin) {
         setEtat("repos");
         return setErreurLocale(reponse.code ?? "inconnue");
       }
       setChemin(reponse.chemin);
+      onChemin?.(reponse.chemin);
       setEtat("envoyee");
       onModification?.(nom);
     } catch {
@@ -118,7 +128,7 @@ export function ChampImage({
             className="block w-full cursor-pointer rounded-xl border border-input bg-background text-petit file:mr-4 file:h-12 file:cursor-pointer file:rounded-l-xl file:border-0 file:bg-muted file:px-4 file:font-medium file:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-wait"
           />
           <p id={`${id}-aide`} className="text-petit text-muted-foreground">
-            {t.aide}
+            {aide}
           </p>
           <p role="status" aria-live="polite" className="flex items-center gap-1.5 text-petit font-medium empty:hidden">
             {etat === "preparation" && t.preparation}
@@ -146,6 +156,7 @@ export function ChampImage({
                 disabled={occupe}
                 onClick={() => {
                   setChemin("");
+                  onChemin?.("");
                   setEtat("repos");
                   onModification?.(nom);
                 }}

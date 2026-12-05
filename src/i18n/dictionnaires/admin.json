@@ -695,6 +695,32 @@
       "aide": "Remplace le logo en texte dans la barre du haut et le pied de page. Utilisez une image au fond transparent (PNG ou WebP). Sans image, le logo en texte s'affiche (son texte se modifie dans « Profil et Hero »)."
     }
   },
+  "seo": {
+    "surTitre": "Réglages",
+    "introduction": "Ce que Google et les réseaux sociaux affichent quand quelqu'un trouve ou partage votre site (SEO : référencement).",
+    "textes": {
+      "titre": "Titre et description",
+      "aide": "Le titre s'affiche dans l'onglet du navigateur et comme lien bleu dans Google ; la description, juste en dessous. Les pages Parcours, projets et 404 ont leur propre titre.",
+      "titreSite": "Titre du site",
+      "aideTitre": "Conseil : 60 caractères maximum, sinon Google le coupe. Mettez votre nom et votre métier.",
+      "description": "Description du site",
+      "aideDescription": "Conseil : entre 120 et 155 caractères. Une ou deux phrases qui donnent envie de cliquer.",
+      "conseil": "Plus long que conseillé : Google risque de couper le texte."
+    },
+    "image": {
+      "titre": "Image de partage",
+      "libelle": "Image affichée quand le lien du site est partagé (LinkedIn, WhatsApp, Facebook…)",
+      "aide": "Format conseillé : 1200 × 630 pixels (rectangle horizontal). JPG, PNG ou WebP, 2 Mo maximum ; convertie en JPG et allégée, puis envoyée tout de suite. Elle sera utilisée après « Enregistrer »."
+    },
+    "apercu": {
+      "titre": "Aperçu",
+      "google": "Dans Google",
+      "partage": "Lien partagé",
+      "francais": "Français",
+      "anglais": "Anglais",
+      "sansImage": "Pas d'image de partage"
+    }
+  },
   "enConstruction": {
     "surTitre": "Module à venir",
     "texte": "Ce module sera construit à l'étape 12 du projet. En attendant, son contenu reste modifiable directement dans Supabase.",

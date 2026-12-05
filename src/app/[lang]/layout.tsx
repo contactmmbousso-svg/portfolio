@@ -16,6 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: seo.titre,
     description: seo.description,
     openGraph: { title: seo.titre, description: seo.description, images: seo.image ? [seo.image] : undefined },
+    // Avec une image de partage : grande carte sur X (Twitter) et les réseaux qui lisent ces balises
+    twitter: seo.image ? { card: "summary_large_image", title: seo.titre, description: seo.description, images: [seo.image] } : undefined,
   };
 }
 

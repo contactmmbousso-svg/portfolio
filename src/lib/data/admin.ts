@@ -409,6 +409,25 @@ export async function lireApparenceAdmin() {
 
 export type DonneesApparenceAdmin = Awaited<ReturnType<typeof lireApparenceAdmin>>;
 
+/** Module « SEO » : titre, description (FR/EN) et image de partage. */
+export async function lireSeoAdmin() {
+  await exigerAdministratrice();
+  const client = await clientServeur();
+  const { data, error } = await client
+    .from("seo")
+    .select("titre_site_fr, titre_site_en, description_fr, description_en, image_partage_url")
+    .eq("id", 1)
+    .single();
+  if (error) throw new Error("SEO introuvable");
+  return {
+    titre_site: { fr: data.titre_site_fr as string, en: data.titre_site_en as string },
+    description: { fr: data.description_fr as string, en: data.description_en as string },
+    image: (data.image_partage_url as string | null) ?? "",
+  };
+}
+
+export type DonneesSeoAdmin = Awaited<ReturnType<typeof lireSeoAdmin>>;
+
 /** Module « Textes des sections » : valeur actuelle de chaque texte (celle de la base, sinon celle écrite dans le code). */
 export async function lireTextesAdmin() {
   await exigerAdministratrice();
