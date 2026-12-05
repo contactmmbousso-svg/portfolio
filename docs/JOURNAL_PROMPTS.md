@@ -328,6 +328,20 @@
 - **Vérification :** accueil sur ordinateur et mobile.
 - **Commit :** `feat: nouvelle photo du Hero`
 
+### Étape 8 — Modéliser la base de données (proposition)
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Oui, étape 8
+- **Résultat obtenu :**
+  1. Schéma proposé dans `docs/SCHEMA_BDD.md` : 19 tables (profil, cartes du Hero, chiffres clés, atouts, centres d'intérêt, catégories de compétences, compétences, projets + galerie, expériences, années / scènes / photos du parcours, réseaux, messages, apparence, SEO, textes des sections, administratrice), avec les liens entre tables et les écarts avec REGLES_PROJET.md.
+  2. Trois scripts SQL dans `supabase/migrations/` : (1) tables avec contraintes (formats de dates, couleurs, adresses https, polices autorisées, longueurs des messages) ; (2) RLS activée partout : lecture publique, écriture réservée à l'administratrice via la fonction `est_admin()`, projets masqués invisibles (même leurs photos), messages envoyables mais jamais lisibles par le public ; (3) buckets `images` (JPG/PNG/WebP, 2 Mo) et `documents` (PDF, 5 Mo), gérés par l'administratrice seulement.
+- **Problèmes rencontrés :** le modèle prévu à l'étape 3 ne couvrait pas tout ce qui est déjà affiché (cartes du Hero, atouts, parcours en scènes) → tables ajoutées pour respecter le critère « tout ce qui est visible est modifiable ».
+- **Prompt amélioré :**
+  > Lis les règles et le brief. Propose le schéma Supabase couvrant tout le contenu visible du site (FR/EN), avec contraintes de validation, RLS sur toutes les tables (lecture publique du publié, écriture par une fonction est_admin()), messages en insertion seule pour le public, buckets images et CV limités en type et en poids. Documente-le pour relecture avant application.
+- **Résultat final :** schéma documenté, en attente de relecture puis d'exécution dans Supabase (SQL Editor).
+- **Vérification :** à faire après exécution : 19 tables « RLS enabled », 2 buckets ; test de lecture et d'écriture sans connexion.
+- **Commit :** `feat: schéma de la base de données et règles RLS`
+
 ---
 
 ## Sélection finale

@@ -120,6 +120,7 @@ Aucune autre dépendance ne peut être ajoutée sans être justifiée ici.
 ## 5. Modèle de données et règles de gestion du contenu
 
 Tous les textes visibles existent en deux colonnes : `_fr` et `_en`.
+Schéma détaillé (tables ajoutées, règles RLS, buckets) : `docs/SCHEMA_BDD.md` et `supabase/migrations/` (étape 8).
 
 | Table | Contenu |
 |-------|---------|
