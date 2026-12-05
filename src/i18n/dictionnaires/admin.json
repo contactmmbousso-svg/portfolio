@@ -83,6 +83,75 @@
       "anglais": "Version anglaise"
     }
   },
+  "formulaire": {
+    "enregistrer": "Enregistrer les modifications",
+    "enregistrement": "Enregistrement…",
+    "succes": "Modifications enregistrées. Le site est déjà à jour.",
+    "francais": "Français",
+    "anglais": "Anglais",
+    "caracteres": "caractères max",
+    "erreurs": {
+      "obligatoire": "Ce champ est obligatoire.",
+      "tropCourt": "Trop court : {n} caractères minimum.",
+      "tropLong": "Trop long : {n} caractères maximum.",
+      "invalide": "Vérifiez les champs signalés en rouge.",
+      "inconnue": "Une erreur est survenue. Réessayez plus tard.",
+      "typePhoto": "Format non accepté : choisissez une image JPG, PNG ou WebP.",
+      "poidsPhoto": "Image trop lourde : 2 Mo maximum.",
+      "photoVide": "Choisissez d'abord une photo."
+    }
+  },
+  "profil": {
+    "surTitre": "Contenu du site",
+    "introduction": "Les informations du haut de la page d'accueil : votre nom, votre titre, votre photo et les petites cartes qui flottent autour.",
+    "identite": {
+      "titre": "Identité",
+      "prenom": "Prénom",
+      "nom": "Nom",
+      "nomLogo": "Nom affiché dans le logo",
+      "aideNomLogo": "Affiché en haut à gauche du site, suivi d'un point orange."
+    },
+    "presentation": {
+      "titre": "Titre et accroche",
+      "titreMetier": "Titre (métier)",
+      "accroche": "Phrase d'accroche"
+    },
+    "disponibilite": {
+      "titre": "Disponibilité et localisation",
+      "disponible": "Afficher « disponible » en haut du Hero",
+      "phrase": "Phrase de disponibilité",
+      "localisation": "Localisation"
+    },
+    "photo": {
+      "titre": "Photo du Hero",
+      "actuelle": "Photo actuelle",
+      "aucune": "Aucune photo pour le moment.",
+      "choisir": "Choisir une nouvelle photo",
+      "aide": "JPG, PNG ou WebP, 2 Mo maximum. Elle est convertie en WebP et allégée (moins de 300 Ko) avant l'envoi.",
+      "apercu": "Aperçu de la nouvelle photo",
+      "envoyer": "Remplacer la photo",
+      "envoi": "Envoi…",
+      "compression": "Préparation de l'image…",
+      "succes": "Photo remplacée. Le site est déjà à jour.",
+      "alt": "Description de la photo (pour les personnes malvoyantes)",
+      "aideAlt": "Décrivez ce que montre la photo, en une phrase.",
+      "detouree": "La photo est détourée (fond transparent)",
+      "aideDetouree": "Cochée : la photo est posée librement sur le cercle orange. Décochée : elle est présentée dans une arche."
+    },
+    "cartes": {
+      "titre": "Cartes flottantes autour de la photo",
+      "carte": "Carte",
+      "icone": "Icône",
+      "icones": { "briefcase": "Mallette (travail)", "trophy": "Trophée (prix)", "badge": "Badge (certification)" },
+      "surTitre": "Petit titre",
+      "texte": "Texte"
+    },
+    "boutons": {
+      "titre": "Boutons du Hero",
+      "projets": "Bouton vers les projets",
+      "contact": "Bouton vers le contact"
+    }
+  },
   "enConstruction": {
     "surTitre": "Module à venir",
     "texte": "Ce module sera construit à l'étape 12 du projet. En attendant, son contenu reste modifiable directement dans Supabase.",

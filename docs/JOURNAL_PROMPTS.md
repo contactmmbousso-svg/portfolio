@@ -390,6 +390,22 @@
 - **Vérification :** tableau de bord affiché avec les vrais chiffres (1 message non lu, 3/3 projets publiés, 37 compétences, 10 expériences) ; navigation par le menu (lien actif), pages « à venir » (200) et adresses inconnues (404) ; testé sur ordinateur, sur mobile (menu plein écran) et en mode sombre ; `tsc`, lint et build réussis.
 - **Commit :** `feat: tableau de bord et menu de l'Admin`
 
+### Étape 12 — Module Admin « Profil et Hero »
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > 12
+- **Résultat obtenu :**
+  1. Page `/admin/profil` : formulaire en blocs (Identité, Titre et accroche, Disponibilité, Textes de la photo, Cartes flottantes, Boutons du Hero), chaque texte en français et en anglais côte à côte, compteur de caractères, barre « Enregistrer » toujours visible en bas.
+  2. Vérification en deux temps avec les mêmes règles (`src/lib/validations/schema-profil.ts`) : dans le navigateur (message sous le champ, curseur placé sur la première erreur) puis sur le serveur (accès réservé à l'administratrice).
+  3. Remplacement de la photo : contrôle du type et du poids (2 Mo max), conversion en WebP sous 300 Ko dans le navigateur (`browser-image-compression`), aperçu avant envoi, vérification du vrai format du fichier côté serveur, envoi dans Supabase Storage.
+  4. Après chaque enregistrement, le cache du site public est vidé (`updateTag`) : le site est à jour immédiatement.
+  5. Champs réutilisables pour les prochains modules (`src/components/admin/Champs.tsx`).
+- **Problèmes rencontrés :** (1) avec React 19, un formulaire envoyé « normalement » se vide après l'envoi → envoi manuel pour garder la saisie en cas d'erreur ; (2) le vert de succès était trop clair pour un petit texte (contraste) → texte foncé, icône verte ; (3) le champ photo ne se vidait pas après l'envoi → il est recréé grâce à une « clé » React.
+- **Prompt amélioré :**
+  > Lis les règles. Crée le module Admin « Profil et Hero » : modifier prénom, nom, titre, accroche, disponibilité, description de la photo, cartes flottantes et boutons du Hero en FR et EN, avec vérification navigateur + serveur et messages d'erreur clairs ; remplacer la photo (WebP < 300 Ko, aperçu). Le site public doit se mettre à jour dès l'enregistrement. Un seul module.
+- **Vérification :** prénom vide → « Ce champ est obligatoire. » et curseur sur le champ ; accroche anglaise trop courte → « Trop court : 10 caractères minimum. » ; bouton « Me contacter » changé en « Écrivez-moi » → visible tout de suite sur `/fr`, puis remis à « Me contacter » ; `tsc`, lint et build réussis.
+- **Commit :** `feat: module Admin Profil et Hero`
+
 ---
 
 ## Sélection finale

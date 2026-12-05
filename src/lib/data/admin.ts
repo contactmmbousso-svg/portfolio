@@ -13,6 +13,38 @@ export async function compterMessagesNonLus(): Promise<number> {
   return count ?? 0;
 }
 
+/** Données du module « Profil et Hero » (valeurs brutes FR et EN, telles qu'en base). */
+export async function lireProfilAdmin() {
+  await exigerAdministratrice();
+  const client = await clientServeur();
+  const [profil, cartes, boutons] = await Promise.all([
+    client
+      .from("profil")
+      .select(
+        "prenom, nom, nom_logo, titre_fr, titre_en, accroche_fr, accroche_en, disponible, disponibilite_fr, disponibilite_en, localisation_fr, localisation_en, photo_url, photo_detouree, alt_photo_fr, alt_photo_en"
+      )
+      .eq("id", 1)
+      .single(),
+    client.from("cartes_hero").select("id, icone, sur_titre_fr, sur_titre_en, texte_fr, texte_en").order("ordre"),
+    client.from("textes_sections").select("cle, texte_fr, texte_en").in("cle", ["hero.bouton_projets", "hero.bouton_contact"]),
+  ]);
+  if (profil.error || !profil.data) throw new Error("Profil introuvable");
+
+  const bouton = (cle: string) => boutons.data?.find((b) => b.cle === cle);
+  return {
+    profil: profil.data,
+    cartes: cartes.data ?? [],
+    boutons: {
+      bouton_projets_fr: bouton("hero.bouton_projets")?.texte_fr ?? "",
+      bouton_projets_en: bouton("hero.bouton_projets")?.texte_en ?? "",
+      bouton_contact_fr: bouton("hero.bouton_contact")?.texte_fr ?? "",
+      bouton_contact_en: bouton("hero.bouton_contact")?.texte_en ?? "",
+    },
+  };
+}
+
+export type DonneesProfilAdmin = Awaited<ReturnType<typeof lireProfilAdmin>>;
+
 export type ApercuMessage = { id: string; nom: string; email: string; message: string; lu: boolean; creeLe: string };
 
 /** Chiffres et derniers messages du tableau de bord. */
