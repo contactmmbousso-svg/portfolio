@@ -754,6 +754,100 @@
       "page": "Page {page} sur {pages}"
     }
   },
+  "pageSecurite": {
+    "surTitre": "Réglages du compte",
+    "introduction": "Votre mot de passe, vos connexions et un bilan rapide de la protection du site.",
+    "compte": {
+      "titre": "Votre compte",
+      "email": "Adresse de connexion",
+      "derniereConnexion": "Dernière connexion",
+      "creeLe": "Compte créé le",
+      "inconnu": "Non disponible",
+      "aide": "Si la date de dernière connexion ne correspond pas à une de vos visites, changez votre mot de passe et déconnectez tous les appareils."
+    },
+    "motDePasse": {
+      "titre": "Changer le mot de passe",
+      "actuel": "Mot de passe actuel",
+      "nouveau": "Nouveau mot de passe",
+      "aideNouveau": "Au moins {n} caractères. Le plus simple : une phrase de plusieurs mots, avec un chiffre ou un symbole.",
+      "confirmation": "Confirmez le nouveau mot de passe",
+      "afficher": "Afficher le mot de passe",
+      "masquer": "Masquer le mot de passe",
+      "solidite": "Solidité",
+      "niveaux": [
+        "",
+        "Faible",
+        "Moyenne",
+        "Bonne",
+        "Excellente"
+      ],
+      "deconnecterAutres": "Déconnecter mes autres appareils",
+      "aideDeconnecterAutres": "Recommandé : si quelqu'un connaissait l'ancien mot de passe, sa session est fermée. Cet appareil reste connecté.",
+      "bouton": "Changer le mot de passe",
+      "enCours": "Changement…",
+      "succes": "Mot de passe changé. Pensez à le mettre à jour dans votre gestionnaire de mots de passe.",
+      "erreurs": {
+        "actuelVide": "Indiquez votre mot de passe actuel.",
+        "actuelIncorrect": "Mot de passe actuel incorrect.",
+        "tropCourt": "Trop court : au moins {n} caractères.",
+        "tropLong": "Trop long : {n} caractères maximum.",
+        "identique": "Choisissez un mot de passe différent de l'actuel.",
+        "differents": "Les deux mots de passe ne sont pas identiques.",
+        "invalide": "Corrigez les champs signalés.",
+        "tropDEssais": "Trop de tentatives. Réessayez dans quelques minutes.",
+        "faible": "Ce mot de passe a été refusé car il est trop facile à deviner. Choisissez-en un plus long.",
+        "reconnexion": "Par sécurité, déconnectez-vous puis reconnectez-vous avant de changer le mot de passe.",
+        "inconnue": "Une erreur est survenue. Réessayez plus tard."
+      }
+    },
+    "partout": {
+      "titre": "Déconnecter tous les appareils",
+      "texte": "Ferme votre session sur tous les ordinateurs et téléphones, celui-ci compris. Utile si vous vous êtes connectée sur un appareil qui n'est pas le vôtre.",
+      "bouton": "Déconnecter tous les appareils",
+      "erreur": "La déconnexion n'a pas pu être faite. Réessayez dans un instant.",
+      "confirmation": {
+        "titre": "Déconnecter tous les appareils ?",
+        "texte": "Vous devrez vous reconnecter ici et sur tous vos autres appareils.",
+        "annuler": "Annuler",
+        "confirmer": "Oui, tout déconnecter"
+      }
+    },
+    "bilan": {
+      "titre": "Bilan de sécurité",
+      "introduction": "Vérifié automatiquement à chaque ouverture de cette page, en se mettant à la place d'un visiteur.",
+      "statuts": {
+        "ok": "Conforme",
+        "alerte": "À corriger",
+        "inconnu": "À vérifier"
+      },
+      "verifications": {
+        "inscriptions": {
+          "titre": "Inscriptions publiques fermées",
+          "ok": "Personne ne peut se créer un compte : vous êtes la seule à pouvoir vous connecter.",
+          "alerte": "N'importe qui peut se créer un compte. Dans Supabase : Authentication, Sign In / Providers, désactivez « Allow new users to sign up ».",
+          "inconnu": "Impossible de lire ce réglage. Vérifiez-le dans Supabase : Authentication, Sign In / Providers."
+        },
+        "messages": {
+          "titre": "Messages invisibles pour les visiteurs",
+          "ok": "Un visiteur ne voit aucun des messages reçus : seule l'Admin peut les lire.",
+          "alerte": "Un visiteur peut lire les messages reçus ! Vérifiez les règles RLS de la table « messages ».",
+          "inconnu": "Aucun message reçu pour l'instant : la vérification se fera au premier message."
+        },
+        "cleSecrete": {
+          "titre": "Clé secrète absente du site",
+          "ok": "Le site n'utilise que la clé publique de Supabase : la clé secrète (service_role) n'y est pas.",
+          "alerte": "Une clé secrète Supabase est présente dans les variables du site. Retirez-la de .env.local et des réglages Vercel."
+        }
+      },
+      "rappelsTitre": "À faire vous-même de temps en temps",
+      "rappels": [
+        "Utilisez un mot de passe unique pour ce site, enregistré dans un gestionnaire de mots de passe.",
+        "Activez la validation en deux étapes sur votre boîte e-mail : c'est elle qui permet de réinitialiser ce mot de passe.",
+        "Dans Supabase (Authentication, Users), vérifiez qu'il n'existe qu'un seul compte : le vôtre.",
+        "Ne partagez jamais la clé secrète (service_role) ni le mot de passe de la base de données, même dans une conversation avec une IA."
+      ]
+    }
+  },
   "enConstruction": {
     "surTitre": "Module à venir",
     "texte": "Ce module sera construit à l'étape 12 du projet. En attendant, son contenu reste modifiable directement dans Supabase.",

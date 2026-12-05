@@ -1,6 +1,6 @@
 import { exigerAdministratrice } from "@/lib/auth-admin";
 import { clientServeur } from "@/lib/supabase/serveur";
-import { urlImage } from "@/lib/supabase/public";
+import { clientPublic, urlImage } from "@/lib/supabase/public";
 import { TOUTES_LES_CLES, valeurParDefaut } from "@/lib/validations/schema-textes";
 import type { LigneApparence } from "@/lib/data/contenu";
 
@@ -512,5 +512,44 @@ export async function lireTableauDeBord() {
     derniersMessages: (derniers.data ?? []).map(
       (m): ApercuMessage => ({ id: String(m.id), nom: m.nom, email: m.email, message: m.message, lu: m.lu, creeLe: m.cree_le })
     ),
+  };
+}
+
+export type StatutVerification = "ok" | "alerte" | "inconnu";
+
+/**
+ * Module « Sécurité » : informations du compte et bilan automatique.
+ * Le bilan se fait « comme un visiteur » (clé publique, sans session) pour voir ce que le public peut vraiment faire.
+ */
+export async function lireSecuriteAdmin() {
+  await exigerAdministratrice();
+  const client = await clientServeur();
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+  const cle = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
+
+  const [utilisateur, total, visiteur, reglages] = await Promise.all([
+    client.auth.getUser(),
+    client.from("messages").select("id", { count: "exact", head: true }),
+    clientPublic().from("messages").select("id", { count: "exact", head: true }),
+    // Réglages publics de Supabase Auth (dont « inscriptions désactivées »)
+    fetch(`${url}/auth/v1/settings`, { headers: { apikey: cle }, cache: "no-store" })
+      .then((r) => (r.ok ? (r.json() as Promise<{ disable_signup?: boolean }>) : null))
+      .catch(() => null),
+  ]);
+  const compte = utilisateur.data.user;
+
+  // 1. Inscriptions publiques fermées (règle de sécurité n°3)
+  const inscriptions: StatutVerification = reglages ? (reglages.disable_signup ? "ok" : "alerte") : "inconnu";
+  // 2. Un visiteur ne peut pas lire les messages (règle n°8) : il en voit 0 alors qu'il y en a
+  const nbVisiteur = visiteur.error ? 0 : (visiteur.count ?? 0);
+  const messages: StatutVerification = nbVisiteur > 0 ? "alerte" : (total.count ?? 0) > 0 ? "ok" : "inconnu";
+  // 3. La clé secrète « service_role » n'est pas présente dans l'application (règle n°2)
+  const cleSecrete: StatutVerification = Object.keys(process.env).some((n) => /SERVICE_ROLE|SUPABASE_SECRET/i.test(n)) ? "alerte" : "ok";
+
+  return {
+    email: compte?.email ?? "",
+    derniereConnexion: compte?.last_sign_in_at ?? null,
+    creeLe: compte?.created_at ?? null,
+    verifications: { inscriptions, messages, cleSecrete },
   };
 }

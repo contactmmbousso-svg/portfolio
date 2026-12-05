@@ -560,6 +560,21 @@
 - **Vérification :** 2 messages de test envoyés par le formulaire public → visibles dans l'Admin (dates, retours à la ligne, compteurs, pastille du menu « 3 non lus ») ; marquer lu → compteurs et pastille mis à jour ; filtre « Non lus » ; suppression annulée → rien supprimé ; suppression confirmée → message retiré, focus sur le suivant ; « Tout marquer comme lu » → « vous êtes à jour » ; `?page=99` → dernière page ; aucun débordement sur mobile ; messages de test supprimés et ancien message remis en « non lu » (état de départ) ; `tsc`, lint et build réussis.
 - **Commit :** `feat: module Admin Messages`
 
+### Étape 12 — Module Admin « Sécurité »
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Étape suivante (contenu choisi : changer le mot de passe, déconnecter partout, infos du compte, bilan de sécurité)
+- **Résultat obtenu :**
+  1. Page `/admin/securite`, dernier module de l'Admin : adresse de connexion, date de dernière connexion et de création du compte (heure de Dakar).
+  2. **Changer le mot de passe** : l'ancien est redemandé (vérifié par Supabase, 5 essais ratés maximum par quart d'heure), nouveau mot de passe de 12 à 72 caractères tapé deux fois, différent de l'ancien, indicateur de solidité, case « Déconnecter mes autres appareils » cochée par défaut. Champs compatibles avec les gestionnaires de mots de passe, vidés après un changement réussi.
+  3. **Déconnecter tous les appareils**, toujours avec confirmation (focus sur « Annuler »).
+  4. **Bilan de sécurité** automatique, vu « comme un visiteur » : inscriptions publiques fermées, messages illisibles pour le public, clé secrète absente du site ; plus 4 rappels à vérifier soi-même.
+- **Problèmes rencontrés :** aucun dans le code. La session Admin avait expiré avant les tests : l'administratrice s'est reconnectée elle-même (Claude ne tape jamais son mot de passe).
+- **Prompt amélioré :**
+  > Lis les règles. Crée le module Admin « Sécurité » : infos du compte, changement de mot de passe (ancien redemandé, 12 caractères minimum, confirmation, solidité, option déconnecter les autres appareils), déconnexion de tous les appareils avec confirmation, bilan de sécurité automatique. Chaque action revérifie l'administratrice. Ne tape jamais mon mot de passe. Un seul module.
+- **Vérification :** bilan « Conforme » sur les 3 points ; refus dans le navigateur (champs vides, trop court, différent de l'actuel, confirmation différente, focus sur le premier champ en erreur) ; solidité « Faible » pour `aaaaaaaaaaaa1` et `motdepasse12345`, « Excellente » pour une phrase variée ; un faux mot de passe actuel refusé par le serveur sans rien changer ; confirmation « Déconnecter tous les appareils » annulée → toujours connectée ; aucun débordement sur mobile ; `tsc`, lint et build réussis. Le vrai changement de mot de passe et la vraie déconnexion globale sont à tester par l'administratrice elle-même.
+- **Commit :** `feat: module Admin Sécurité`
+
 ---
 
 ## Sélection finale
