@@ -103,7 +103,10 @@
       "lienHttps": "Indiquez une adresse complète qui commence par https://",
       "annee": "Indiquez une année sur 4 chiffres (ex. 2025).",
       "slug": "Seulement des lettres minuscules sans accent, des chiffres et des tirets (ex. mon-projet).",
-      "slugPris": "Cette adresse est déjà utilisée par un autre projet."
+      "slugPris": "Cette adresse est déjà utilisée par un autre projet.",
+      "date": "Format attendu : AAAA-MM (ex. 2025-03) ou AAAA (ex. 2025).",
+      "finAvantDebut": "La fin ne peut pas être avant le début.",
+      "anneePrise": "Un chapitre existe déjà pour cette année."
     }
   },
   "profil": {
@@ -361,6 +364,80 @@
         "envoi": "Envoi de l'image…",
         "envoyee": "Image envoyée. Pensez à enregistrer."
       }
+    }
+  },
+  "parcours": {
+    "surTitre": "Contenu du site",
+    "introduction": "Vos expériences et formations, et les chapitres de la salle de cinéma (page Parcours) : une année par chapitre, découpée en scènes avec leurs photos.",
+    "titres": {
+      "titre": "Titres de la section Parcours",
+      "aide": "Affichés sur la page d'accueil, au-dessus du billet « Entrer dans la salle ».",
+      "surTitre": "Petit titre au-dessus",
+      "titreDebut": "Début du grand titre",
+      "titreMotCle": "Mot mis en valeur",
+      "introduction": "Phrase d'introduction"
+    },
+    "chapitres": {
+      "titre": "Chapitres de la salle de cinéma",
+      "aide": "Une année = un chapitre du film. Ils sont projetés du plus ancien au plus récent.",
+      "aucun": "Aucun chapitre pour le moment.",
+      "scene": "scène",
+      "scenes": "scènes",
+      "photo": "photo",
+      "photos": "photos",
+      "modifier": "Modifier",
+      "supprimer": "Supprimer",
+      "ajouter": "Ajouter un chapitre",
+      "erreur": "L'action n'a pas pu être faite. Réessayez.",
+      "confirmation": {
+        "titre": "Supprimer ce chapitre ?",
+        "texte": "Le chapitre {annee} sera supprimé définitivement, avec toutes ses scènes et leurs photos. Cette action ne peut pas être annulée.",
+        "annuler": "Annuler",
+        "confirmer": "Oui, supprimer"
+      }
+    },
+    "experiences": {
+      "titre": "Expériences et formations",
+      "aide": "Affichées dans chaque chapitre de la salle de cinéma, pour chaque année où elles ont eu lieu. Le site les range lui-même par date.",
+      "element": "Élément du parcours",
+      "type": "Type",
+      "types": {
+        "experience": "Expérience professionnelle",
+        "formation": "Formation",
+        "evenement": "Événement (hackathon, concours…)"
+      },
+      "intitule": "Intitulé (poste, diplôme ou événement)",
+      "organisation": "Organisation",
+      "lieu": "Lieu (facultatif)",
+      "debut": "Début",
+      "fin": "Fin (facultatif)",
+      "aideDate": "AAAA-MM (ex. 2025-03) ou AAAA.",
+      "aideFin": "AAAA-MM ou AAAA. Vide = en cours.",
+      "description": "Description (facultatif)",
+      "ajouter": "Ajouter une expérience ou une formation"
+    },
+    "chapitre": {
+      "nouveau": "Nouveau chapitre",
+      "retour": "Retour à Expériences et parcours",
+      "cree": "Chapitre créé. Vous pouvez continuer à le compléter.",
+      "introduction": "Une année du film : son titre, puis ses scènes dans l'ordre de projection, chacune avec son récit et ses photos.",
+      "identite": "Le chapitre",
+      "annee": "Année",
+      "titreChapitre": "Titre du chapitre",
+      "scenes": "Scènes",
+      "aideScenes": "Les scènes sont projetées dans cet ordre. Leurs dates placent un repère sur la frise des mois.",
+      "scene": "Scène",
+      "titreScene": "Titre de la scène",
+      "recit": "Récit",
+      "debut": "Début (facultatif)",
+      "fin": "Fin (facultatif)",
+      "aideDate": "AAAA-MM (ex. 2025-03) ou AAAA.",
+      "photos": "Photos de la scène",
+      "photo": "Photo",
+      "imageActuelle": "Image",
+      "alt": "Description de la photo",
+      "ajouterPhoto": "Ajouter une photo",
+      "ajouterScene": "Ajouter une scène"
     }
   },
   "enConstruction": {

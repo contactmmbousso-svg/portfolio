@@ -26,6 +26,7 @@ export function ChampImage({
   erreur,
   retirable = false,
   onModification,
+  envoyer = envoyerImageProjet,
 }: {
   nom: string;
   libelle: string;
@@ -34,6 +35,8 @@ export function ChampImage({
   erreur?: string;
   retirable?: boolean;
   onModification?: (nom: string) => void;
+  /** Server Action qui range l’image dans Storage (par défaut : dossier des projets). */
+  envoyer?: (formulaire: FormData) => Promise<{ chemin?: string; code?: string }>;
 }) {
   const [chemin, setChemin] = useState(valeur);
   const [etat, setEtat] = useState<Etat>("repos");
@@ -61,7 +64,7 @@ export function ChampImage({
       setEtat("envoi");
       const formulaire = new FormData();
       formulaire.set("image", new File([allegee], "image.webp", { type: "image/webp" }));
-      const reponse = await envoyerImageProjet(formulaire);
+      const reponse = await envoyer(formulaire);
       if (!reponse.chemin) {
         setEtat("repos");
         return setErreurLocale(reponse.code ?? "inconnue");

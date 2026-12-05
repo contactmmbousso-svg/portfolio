@@ -451,6 +451,22 @@
 - **Vérification :** projet 3 masqué → absent du site et page 404, puis republié ; projet 3 monté puis redescendu → ordre du site suivi ; nouveau projet : champs vides refusés, lien `http://` refusé, adresse déjà prise refusée, couverture + photo envoyées en WebP, créé masqué (404) puis publié (page complète avec images, étape et lien), puis supprimé (confirmation) → disparu ; les 3 vrais projets réenregistrés sans changement → pages identiques ; `tsc`, lint et build réussis.
 - **Commit :** `feat: module Admin Projets`
 
+### Étape 12 — Module Admin « Expériences et parcours »
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > OUI expérience et parcours
+- **Résultat obtenu :**
+  1. Page `/admin/experiences` : liste des chapitres de la salle de cinéma (année, titre, nombre de scènes et de photos, modifier, supprimer avec confirmation, ajouter) ; expériences, formations et événements (type, intitulé FR/EN, organisation, lieu, dates AAAA-MM ou AAAA, fin vide = en cours, description) ; titres de la section Parcours.
+  2. Fiche `/admin/experiences/chapitres/[id]` (et `/nouveau`) : année (unique), titre FR/EN, scènes dans l'ordre de projection (titre, dates, récit) et, dans chaque scène, ses photos avec description.
+  3. Photos envoyées une par une dans `parcours/` (WebP < 300 Ko, format vérifié côté serveur) ; le champ image du module Projets accepte maintenant une autre action d'envoi.
+  4. `ListeEditable` : option `deplacable={false}` (pas de flèches) pour les expériences, que le site range lui-même par date.
+  5. Règles : dates au bon format, fin jamais avant le début, une fin de scène demande un début.
+- **Problèmes rencontrés :** (1) la règle « fin sans début » écrasait le message « format de date » → elle ne s'applique plus si le début est déjà signalé ; (2) « 1 scènes · 1 photos » → singulier quand il n'y en a qu'une ; (3) apostrophes des textes mal comprises par la ligne de commande → textes écrits dans un fichier puis insérés sans reformater le dictionnaire.
+- **Prompt amélioré :**
+  > Lis les règles. Crée le module Admin « Expériences et parcours » : expériences/formations/événements (dates AAAA-MM, fin vide = en cours), titres de la section, et chapitres de la salle de cinéma (une année, ses scènes ordonnées, les photos de chaque scène avec description). Suppression confirmée, validation navigateur + serveur, site à jour aussitôt. Un seul module.
+- **Vérification :** les 10 expériences et les 4 chapitres réels réenregistrés sans changement → page Parcours identique ; chapitre 2030 créé (année 2023 refusée car déjà prise, mois 13 et fin avant début refusés) avec une scène et une photo → visible sur `/fr/parcours` ; expérience 2030 ajoutée (date « 30-01 » refusée) → visible ; tout supprimé (confirmations) → page Parcours identique à l'état de départ ; module Projets toujours fonctionnel ; `tsc`, lint et build réussis.
+- **Commit :** `feat: module Admin Expériences et parcours`
+
 ---
 
 ## Sélection finale

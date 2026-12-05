@@ -31,6 +31,7 @@ export function ListeEditable<T extends Element>({
   rendu,
   onChangement,
   compacte = false,
+  deplacable = true,
 }: {
   nom: string;
   initiaux: T[];
@@ -45,6 +46,8 @@ export function ListeEditable<T extends Element>({
   onChangement?: (cleRetiree?: string) => void;
   /** Présentation plus serrée, pour une liste rangée dans l’élément d’une autre liste. */
   compacte?: boolean;
+  /** Faux : pas de flèches ↑ ↓ (quand le site range lui-même les éléments, par exemple par date). */
+  deplacable?: boolean;
 }) {
   const [elements, setElements] = useState(initiaux);
   const bloc = useRef<HTMLDivElement>(null);
@@ -102,28 +105,32 @@ export function ListeEditable<T extends Element>({
                 {libelleElement}
               </p>
               <div className="flex items-center gap-1">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-sm"
-                  data-sens={-1}
-                  disabled={i === 0}
-                  onClick={() => deplacer(i, -1)}
-                  aria-label={`${tl.monter} : ${libelleElement} ${tl.position}${i + 1}`}
-                >
-                  <ArrowUp aria-hidden />
-                </Button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-sm"
-                  data-sens={1}
-                  disabled={i === elements.length - 1}
-                  onClick={() => deplacer(i, 1)}
-                  aria-label={`${tl.descendre} : ${libelleElement} ${tl.position}${i + 1}`}
-                >
-                  <ArrowDown aria-hidden />
-                </Button>
+                {deplacable && (
+                  <>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      data-sens={-1}
+                      disabled={i === 0}
+                      onClick={() => deplacer(i, -1)}
+                      aria-label={`${tl.monter} : ${libelleElement} ${tl.position}${i + 1}`}
+                    >
+                      <ArrowUp aria-hidden />
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      data-sens={1}
+                      disabled={i === elements.length - 1}
+                      onClick={() => deplacer(i, 1)}
+                      aria-label={`${tl.descendre} : ${libelleElement} ${tl.position}${i + 1}`}
+                    >
+                      <ArrowDown aria-hidden />
+                    </Button>
+                  </>
+                )}
                 <ConfirmerRetrait
                   desactive={elements.length <= min}
                   libelle={`${tl.retirer} : ${libelleElement} ${tl.position}${i + 1}`}

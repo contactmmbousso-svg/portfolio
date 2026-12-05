@@ -241,6 +241,91 @@ export async function lireProjetAdmin(id: number | null) {
 
 export type DonneesProjetAdmin = NonNullable<Awaited<ReturnType<typeof lireProjetAdmin>>>;
 
+/** Module « Expériences et parcours » : titres de la section, expériences et résumé des chapitres de la salle de cinéma. */
+export async function lireParcoursAdmin() {
+  await exigerAdministratrice();
+  const client = await clientServeur();
+  const [experiences, chapitres, textes] = await Promise.all([
+    client.from("experiences").select("*").order("date_debut", { ascending: false }),
+    client.from("annees_parcours").select("id, annee, titre_fr, scenes_parcours(id, images_scenes(id))").order("annee"),
+    client.from("textes_sections").select("cle, texte_fr, texte_en").like("cle", "parcours.%"),
+  ]);
+  if (experiences.error || chapitres.error) throw new Error("Parcours introuvable");
+
+  const titre = (nom: string) => {
+    const t = textes.data?.find((x) => x.cle === `parcours.${nom}`);
+    return { fr: t?.texte_fr ?? "", en: t?.texte_en ?? "" };
+  };
+  return {
+    titres: {
+      sur_titre: titre("sur_titre"),
+      titre_debut: titre("titre_debut"),
+      titre_mot_cle: titre("titre_mot_cle"),
+      introduction: titre("introduction"),
+    },
+    experiences: experiences.data.map((e) => ({
+      cle: String(e.id),
+      type: e.type as string,
+      intitule: deux(e.intitule_fr, e.intitule_en),
+      organisation: e.organisation as string,
+      lieu: e.lieu as string,
+      date_debut: e.date_debut as string,
+      date_fin: (e.date_fin as string | null) ?? "",
+      description: deux(e.description_fr, e.description_en),
+    })),
+    chapitres: chapitres.data.map((c) => {
+      const scenes = c.scenes_parcours as { id: number; images_scenes: { id: number }[] }[];
+      return {
+        id: c.id as number,
+        annee: c.annee as string,
+        titre: c.titre_fr as string,
+        scenes: scenes.length,
+        photos: scenes.reduce((n, s) => n + s.images_scenes.length, 0),
+      };
+    }),
+  };
+}
+
+export type DonneesParcoursAdmin = Awaited<ReturnType<typeof lireParcoursAdmin>>;
+
+type ImageAdmin = { cle: string; url: string; alt: { fr: string; en: string } };
+type SceneAdmin = { cle: string; date_debut: string; date_fin: string; titre: { fr: string; en: string }; recit: { fr: string; en: string }; images: ImageAdmin[] };
+
+/** Un chapitre (une année) de la salle de cinéma ; null si l'identifiant n'existe pas. Sans identifiant : chapitre vide. */
+export async function lireChapitreAdmin(id: number | null) {
+  await exigerAdministratrice();
+  if (id === null) return { id: null, annee: "", titre: deux("", ""), scenes: [] as SceneAdmin[] };
+
+  const client = await clientServeur();
+  const { data: c, error } = await client.from("annees_parcours").select("*, scenes_parcours(*, images_scenes(*))").eq("id", id).maybeSingle();
+  if (error) throw new Error("Chapitre illisible");
+  if (!c) return null;
+
+  type Ligne = { id: number; ordre: number };
+  const parOrdre = <T extends Ligne>(lignes: T[]) => [...lignes].sort((a, b) => a.ordre - b.ordre || a.id - b.id);
+  return {
+    id: c.id as number,
+    annee: c.annee as string,
+    titre: deux(c.titre_fr, c.titre_en),
+    scenes: parOrdre(c.scenes_parcours as (Ligne & Record<string, unknown>)[]).map(
+      (s): SceneAdmin => ({
+        cle: String(s.id),
+        date_debut: (s.date_debut as string | null) ?? "",
+        date_fin: (s.date_fin as string | null) ?? "",
+        titre: deux(s.titre_fr as string, s.titre_en as string),
+        recit: deux(s.recit_fr as string, s.recit_en as string),
+        images: parOrdre(s.images_scenes as (Ligne & { url: string; alt_fr: string; alt_en: string })[]).map((i) => ({
+          cle: String(i.id),
+          url: i.url,
+          alt: deux(i.alt_fr, i.alt_en),
+        })),
+      })
+    ),
+  };
+}
+
+export type DonneesChapitreAdmin = NonNullable<Awaited<ReturnType<typeof lireChapitreAdmin>>>;
+
 export type ApercuMessage = { id: string; nom: string; email: string; message: string; lu: boolean; creeLe: string };
 
 /** Chiffres et derniers messages du tableau de bord. */
