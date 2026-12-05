@@ -35,7 +35,7 @@ export const MODULES: ModuleAdmin[] = [
   { cle: "messages", href: "/admin/messages", icone: Inbox, groupe: "principal", pret: false },
   { cle: "profil", href: "/admin/profil", icone: UserRound, groupe: "contenu", pret: true },
   { cle: "a-propos", href: "/admin/a-propos", icone: Info, groupe: "contenu", pret: true },
-  { cle: "competences", href: "/admin/competences", icone: Sparkles, groupe: "contenu", pret: false },
+  { cle: "competences", href: "/admin/competences", icone: Sparkles, groupe: "contenu", pret: true },
   { cle: "projets", href: "/admin/projets", icone: FolderKanban, groupe: "contenu", pret: false },
   { cle: "experiences", href: "/admin/experiences", icone: Route, groupe: "contenu", pret: false },
   { cle: "contact", href: "/admin/contact", icone: AtSign, groupe: "contenu", pret: false },

@@ -4,11 +4,18 @@ import { useRef, useState, type ReactNode } from "react";
 import { AlertDialog } from "radix-ui";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import textesAdmin from "@/i18n/dictionnaires/admin.json";
 
 const tl = textesAdmin.liste;
 
 type Element = { cle: string };
+
+// Compteur commun à toutes les listes de la page : deux nouveaux éléments n’ont jamais la même clé,
+// même dans deux listes différentes (utile quand une liste est rangée dans une autre)
+let compteurNouveaux = 0;
+/** Clé d’un nouvel élément (« n1 », « n2 »…), unique dans toute la page. */
+export const nouvelleCle = () => `n${++compteurNouveaux}`;
 
 // Liste de l'Admin dont on peut ajouter, déplacer (flèches) et retirer les éléments.
 // Chaque élément envoie un champ caché « <nom>_cle » : leur ordre dans le formulaire = ordre sur le site.
@@ -23,6 +30,7 @@ export function ListeEditable<T extends Element>({
   nouveau,
   rendu,
   onChangement,
+  compacte = false,
 }: {
   nom: string;
   initiaux: T[];
@@ -35,13 +43,17 @@ export function ListeEditable<T extends Element>({
   rendu: (element: T, index: number) => ReactNode;
   /** Appelé à chaque changement ; reçoit la clé de l’élément retiré, s’il y en a un. */
   onChangement?: (cleRetiree?: string) => void;
+  /** Présentation plus serrée, pour une liste rangée dans l’élément d’une autre liste. */
+  compacte?: boolean;
 }) {
   const [elements, setElements] = useState(initiaux);
-  const compteur = useRef(0);
-  const liste = useRef<HTMLOListElement>(null);
+  const bloc = useRef<HTMLDivElement>(null);
 
-  // Après un déplacement ou un retrait, on remet le focus clavier à un endroit logique
-  const focaliser = (selecteur: string) => requestAnimationFrame(() => liste.current?.querySelector<HTMLElement>(selecteur)?.focus());
+  // Après un déplacement ou un retrait, on remet le focus clavier à un endroit logique.
+  // « :scope > ol > » : on ne cherche que parmi les éléments de CETTE liste (pas ceux d’une liste rangée dedans).
+  const focaliser = (selecteur: string) => requestAnimationFrame(() => bloc.current?.querySelector<HTMLElement>(selecteur)?.focus());
+  const dans = (cle: string, cible: string) => `:scope > ol > [data-cle="${cle}"] ${cible}`;
+  const PREMIER_CHAMP = ":is(input:not([type=hidden]), select, textarea)";
 
   const modifier = (suivants: T[], cleRetiree?: string) => {
     setElements(suivants);
@@ -53,31 +65,34 @@ export function ListeEditable<T extends Element>({
     modifier(suivants);
     // Le focus suit l’élément déplacé ; arrivé en haut (ou en bas), il passe sur l’autre flèche
     const auBord = index + sens === 0 || index + sens === elements.length - 1;
-    focaliser(`[data-cle="${elements[index].cle}"] [data-sens="${auBord ? -sens : sens}"]`);
+    focaliser(dans(elements[index].cle, `[data-sens="${auBord ? -sens : sens}"]`));
   };
   const retirer = (index: number) => {
     modifier(
       elements.filter((_, i) => i !== index),
-      elements[index].cle
+      elements[index].cle,
     );
     const voisin = elements[index + 1] ?? elements[index - 1];
-    focaliser(voisin ? `[data-cle="${voisin.cle}"] :is(input:not([type=hidden]), select, textarea)` : `[data-ajout]`);
+    focaliser(voisin ? dans(voisin.cle, PREMIER_CHAMP) : ":scope > div > [data-ajout]");
   };
   const ajouter = () => {
-    compteur.current += 1;
-    const element = nouveau(`n${compteur.current}`);
+    const element = nouveau(nouvelleCle());
     modifier([...elements, element]);
-    focaliser(`[data-cle="${element.cle}"] :is(input:not([type=hidden]), select, textarea)`);
+    focaliser(dans(element.cle, PREMIER_CHAMP));
   };
 
   const plein = elements.length >= max;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div ref={bloc} className="flex flex-col gap-4">
       {elements.length === 0 && <p className="text-petit text-muted-foreground">{tl.vide}</p>}
-      <ol ref={liste} className="flex flex-col gap-4">
+      <ol className={cn("flex flex-col", compacte ? "gap-2" : "gap-4")}>
         {elements.map((element, i) => (
-          <li key={element.cle} data-cle={element.cle} className="flex flex-col gap-4 rounded-2xl bg-muted p-4 sm:p-6">
+          <li
+            key={element.cle}
+            data-cle={element.cle}
+            className={cn("flex flex-col rounded-2xl", compacte ? "gap-2 border bg-background p-4" : "gap-4 bg-muted p-4 sm:p-6")}
+          >
             <input type="hidden" name={`${nom}_cle`} value={element.cle} />
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="flex items-center gap-2 font-bold">

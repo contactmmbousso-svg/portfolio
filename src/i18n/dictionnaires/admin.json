@@ -216,6 +216,46 @@
       "ajouter": "Ajouter un centre d'intérêt"
     }
   },
+  "competences": {
+    "surTitre": "Contenu du site",
+    "introduction": "Vos compétences rangées par catégorie, et les outils du bandeau orange qui défile.",
+    "titres": {
+      "titre": "Titres de la section",
+      "surTitre": "Petit titre au-dessus",
+      "titreDebut": "Début du grand titre",
+      "titreMotCle": "Mot surligné en orange",
+      "introduction": "Phrase d'introduction"
+    },
+    "categories": {
+      "titre": "Catégories",
+      "aide": "Chaque catégorie est une carte. La première est mise en avant en orange : placez-y votre axe principal.",
+      "element": "Catégorie",
+      "icone": "Icône",
+      "icones": {
+        "projet": "Tableau (gestion de projet)",
+        "coordination": "Flux (coordination)",
+        "communication": "Mégaphone (communication)",
+        "design": "Palette (design)"
+      },
+      "titreCategorie": "Titre",
+      "texte": "Phrase de description",
+      "ajouter": "Ajouter une catégorie"
+    },
+    "competences": {
+      "titre": "Compétences de cette catégorie",
+      "element": "Compétence",
+      "nom": "Nom",
+      "ajouter": "Ajouter une compétence"
+    },
+    "outils": {
+      "titre": "Outils du quotidien",
+      "aide": "Ils défilent dans le bandeau orange, sous les catégories.",
+      "titreBloc": "Titre du bandeau",
+      "element": "Outil",
+      "nom": "Nom de l'outil",
+      "ajouter": "Ajouter un outil"
+    }
+  },
   "enConstruction": {
     "surTitre": "Module à venir",
     "texte": "Ce module sera construit à l'étape 12 du projet. En attendant, son contenu reste modifiable directement dans Supabase.",

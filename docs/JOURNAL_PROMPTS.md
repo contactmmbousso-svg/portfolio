@@ -421,6 +421,21 @@
 - **Vérification :** données actuelles bien chargées ; centre d'intérêt « Cinéma » ajouté, monté en 1re position et enregistré → visible tout de suite sur `/fr`, sans doublon au 2e enregistrement, puis retiré (boîte de confirmation) → disparu du site ; langue ajoutée vide → « Ce champ est obligatoire. » et curseur sur le champ ; retrait au clavier (Tab + Entrée) ; contenu remis exactement comme avant ; `tsc`, lint et build réussis.
 - **Commit :** `feat: module Admin À propos`
 
+### Étape 12 — Module Admin « Compétences »
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > allons y
+- **Résultat obtenu :**
+  1. Page `/admin/competences` : titres et introduction de la section ; catégories (icône, titre, description) avec, **dans** chaque catégorie, sa liste de compétences ; outils du bandeau qui défile. Tout en FR/EN, ajout, réordonnancement et retrait avec confirmation.
+  2. Enregistrement en deux temps : les catégories d'abord (une nouvelle catégorie reçoit son identifiant), puis les compétences et outils (même table `competences`, un outil = compétence sans catégorie). Retirer une catégorie retire aussi ses compétences.
+  3. `ListeEditable` adapté aux listes imbriquées : présentation compacte, clés uniques dans toute la page (`nouvelleCle`), focus limité aux éléments de la liste concernée. Une nouvelle catégorie commence avec une compétence vide (il en faut au moins une).
+  4. Règles de validation partagées navigateur/serveur : `src/lib/validations/schema-competences.ts`.
+- **Problèmes rencontrés :** dans une liste rangée dans une autre, deux éléments pouvaient avoir le même repère (`data-cle`) et deux nouveaux éléments la même clé « n1 » → recherche limitée à la liste concernée (`:scope > ol >`) et compteur commun à la page.
+- **Prompt amélioré :**
+  > Lis les règles. Crée le module Admin « Compétences » : titres de la section, catégories (icône parmi celles du site, titre, phrase) contenant chacune sa liste de compétences, et liste des outils du bandeau. Ajouter / réordonner / retirer avec confirmation, FR/EN, validation navigateur + serveur, site public à jour dès l'enregistrement. Réutilise ListeEditable. Un seul module.
+- **Vérification :** enregistrement sans changement → site identique ; compétence « Kanban » ajoutée et montée en tête de la catégorie 2, outil « Notion » et nouvelle catégorie ajoutés → visibles aussitôt sur `/fr`, sans doublon au 2e enregistrement ; tout retiré (boîte de confirmation) → site public identique à l'état de départ ; compétence vide → « Ce champ est obligatoire. » ; module « À propos » toujours fonctionnel ; `tsc`, lint et build réussis.
+- **Commit :** `feat: module Admin Compétences`
+
 ---
 
 ## Sélection finale

@@ -99,6 +99,45 @@ export async function lireAProposAdmin() {
 
 export type DonneesAProposAdmin = Awaited<ReturnType<typeof lireAProposAdmin>>;
 
+/** Contenu du module « Compétences » : titres, catégories (avec leurs compétences) et outils. */
+export async function lireCompetencesAdmin() {
+  await exigerAdministratrice();
+  const client = await clientServeur();
+  const [categories, competences, textes] = await Promise.all([
+    client.from("categories_competences").select("id, icone, titre_fr, titre_en, texte_fr, texte_en").order("ordre"),
+    client.from("competences").select("id, categorie_id, nom_fr, nom_en").order("ordre"),
+    client.from("textes_sections").select("cle, texte_fr, texte_en").like("cle", "competences.%"),
+  ]);
+  if (categories.error || competences.error) throw new Error("Compétences introuvables");
+
+  const titre = (nom: string) => {
+    const t = textes.data?.find((x) => x.cle === `competences.${nom}`);
+    return { fr: t?.texte_fr ?? "", en: t?.texte_en ?? "" };
+  };
+  const ligne = (c: { id: number; nom_fr: string; nom_en: string }) => ({ cle: String(c.id), nom: { fr: c.nom_fr, en: c.nom_en } });
+
+  return {
+    titres: {
+      sur_titre: titre("sur_titre"),
+      titre_debut: titre("titre_debut"),
+      titre_mot_cle: titre("titre_mot_cle"),
+      introduction: titre("introduction"),
+      outils_titre: titre("outils_titre"),
+    },
+    categories: categories.data.map((c) => ({
+      cle: String(c.id),
+      icone: c.icone as string,
+      titre: { fr: c.titre_fr, en: c.titre_en },
+      texte: { fr: c.texte_fr, en: c.texte_en },
+      competences: competences.data.filter((x) => x.categorie_id === c.id).map(ligne),
+    })),
+    // Un outil = une compétence sans catégorie (bandeau qui défile)
+    outils: competences.data.filter((x) => x.categorie_id === null).map(ligne),
+  };
+}
+
+export type DonneesCompetencesAdmin = Awaited<ReturnType<typeof lireCompetencesAdmin>>;
+
 export type ApercuMessage = { id: string; nom: string; email: string; message: string; lu: boolean; creeLe: string };
 
 /** Chiffres et derniers messages du tableau de bord. */
