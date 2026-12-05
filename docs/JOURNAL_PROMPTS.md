@@ -406,6 +406,21 @@
 - **Vérification :** prénom vide → « Ce champ est obligatoire. » et curseur sur le champ ; accroche anglaise trop courte → « Trop court : 10 caractères minimum. » ; bouton « Me contacter » changé en « Écrivez-moi » → visible tout de suite sur `/fr`, puis remis à « Me contacter » ; `tsc`, lint et build réussis.
 - **Commit :** `feat: module Admin Profil et Hero`
 
+### Étape 12 — Module Admin « À propos »
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > À propos
+- **Résultat obtenu :**
+  1. Page `/admin/a-propos` : titres de la section, texte de présentation (paragraphes séparés par une ligne vide), puis quatre listes modifiables : chiffres clés, « Ce que j'apporte », langues parlées, centres d'intérêt. Tout en français et en anglais.
+  2. Composant réutilisable `ListeEditable` : ajouter un élément, le monter ou le descendre (flèches, utilisables au clavier), le retirer avec une boîte de confirmation ; nombre minimum et maximum d'éléments.
+  3. Enregistrement : les éléments retirés sont supprimés, les autres modifiés, les nouveaux créés ; leur position devient l'ordre d'affichage. Le site public se met à jour aussitôt (`updateTag`) et la page Admin est relue (`refresh`).
+  4. Mêmes règles de validation dans le navigateur et sur le serveur (`src/lib/validations/schema-apropos.ts`).
+- **Problèmes rencontrés :** (1) après un enregistrement, un élément ajouté restait « nouveau » dans le formulaire : un 2e clic l'aurait créé en double → `refresh()` dans l'action et la liste repart des données relues ; (2) le focus clavier se perdait après un ajout ou un retrait (il visait le champ caché, ou le bouton supprimé) → il va sur le premier champ visible de l'élément voisin ; (3) le message « Vérifiez les champs » restait affiché après le retrait de l'élément en erreur → les erreurs d'un élément retiré sont effacées.
+- **Prompt amélioré :**
+  > Lis les règles. Crée le module Admin « À propos » : titres de la section, présentation FR/EN, et listes chiffres clés / atouts / langues / centres d'intérêt où l'on peut ajouter, réordonner (accessible au clavier) et retirer avec confirmation. Validation navigateur + serveur, site public mis à jour dès l'enregistrement, pas de doublon si on enregistre deux fois. Un seul module.
+- **Vérification :** données actuelles bien chargées ; centre d'intérêt « Cinéma » ajouté, monté en 1re position et enregistré → visible tout de suite sur `/fr`, sans doublon au 2e enregistrement, puis retiré (boîte de confirmation) → disparu du site ; langue ajoutée vide → « Ce champ est obligatoire. » et curseur sur le champ ; retrait au clavier (Tab + Entrée) ; contenu remis exactement comme avant ; `tsc`, lint et build réussis.
+- **Commit :** `feat: module Admin À propos`
+
 ---
 
 ## Sélection finale

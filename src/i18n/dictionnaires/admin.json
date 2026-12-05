@@ -152,6 +152,70 @@
       "contact": "Bouton vers le contact"
     }
   },
+  "liste": {
+    "monter": "Monter",
+    "descendre": "Descendre",
+    "retirer": "Retirer",
+    "position": "n°",
+    "maximum": "Maximum atteint : {n} éléments.",
+    "vide": "Aucun élément pour le moment.",
+    "confirmation": {
+      "titre": "Retirer cet élément ?",
+      "texte": "Il disparaîtra du site dès que vous enregistrerez les modifications. Avant cela, vous pouvez encore recharger la page pour annuler.",
+      "annuler": "Annuler",
+      "confirmer": "Oui, retirer"
+    }
+  },
+  "apropos": {
+    "surTitre": "Contenu du site",
+    "introduction": "La section qui vous présente : votre texte, vos chiffres clés, ce que vous apportez, vos langues et vos centres d'intérêt.",
+    "titres": {
+      "titre": "Titres de la section",
+      "surTitre": "Petit titre au-dessus",
+      "titreDebut": "Début du grand titre",
+      "titreMotCle": "Mot surligné en orange",
+      "aideMotCle": "Affiché à la fin du grand titre, sur un fond orange, suivi d'un point."
+    },
+    "presentation": {
+      "titre": "Présentation",
+      "texte": "Texte de présentation",
+      "aide": "Laissez une ligne vide entre deux paragraphes. Le premier paragraphe est mis en avant."
+    },
+    "chiffres": {
+      "titre": "Chiffres clés",
+      "aide": "Le nombre défile de 0 jusqu'à sa valeur quand la section apparaît. La 2e tuile est orange.",
+      "element": "Chiffre",
+      "valeur": "Nombre",
+      "suffixe": "Après le nombre (facultatif)",
+      "aideSuffixe": "Ex. « e » pour 2e, « + » pour 10+.",
+      "libelle": "Texte sous le nombre",
+      "ajouter": "Ajouter un chiffre"
+    },
+    "atouts": {
+      "titre": "Ce que j'apporte",
+      "titreBloc": "Titre du bloc",
+      "element": "Atout",
+      "titreAtout": "Titre",
+      "texte": "Description",
+      "ajouter": "Ajouter un atout"
+    },
+    "langues": {
+      "titre": "Langues parlées",
+      "titreBloc": "Titre du bloc",
+      "element": "Langue",
+      "nom": "Langue (et niveau)",
+      "ajouter": "Ajouter une langue"
+    },
+    "interets": {
+      "titre": "Centres d'intérêt",
+      "titreBloc": "Titre du bloc",
+      "element": "Centre d'intérêt",
+      "icone": "Icône",
+      "icones": { "lecture": "Livre (lecture)", "voyage": "Avion (voyage)", "sport": "Haltère (sport)" },
+      "texte": "Texte",
+      "ajouter": "Ajouter un centre d'intérêt"
+    }
+  },
   "enConstruction": {
     "surTitre": "Module à venir",
     "texte": "Ce module sera construit à l'étape 12 du projet. En attendant, son contenu reste modifiable directement dans Supabase.",

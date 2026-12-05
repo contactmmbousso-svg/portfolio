@@ -35,13 +35,15 @@ type PropsChamp = {
   erreur?: string;
   aide?: string;
   multiligne?: boolean;
+  /** Hauteur d'un champ multiligne, en lignes. */
+  lignes?: number;
   langue?: "fr" | "en";
   onModification?: (nom: string) => void;
 };
 
 // Champ texte de l'Admin (REGLES_DESIGN.md : étiquette au-dessus, 48 px, anneau orange, erreur rouge avec icône),
 // avec un compteur de caractères qui passe en orange foncé près de la limite.
-export function ChampTexte({ nom, libelle, valeur, max, erreur, aide, multiligne, langue, onModification }: PropsChamp) {
+export function ChampTexte({ nom, libelle, valeur, max, erreur, aide, multiligne, lignes = 3, langue, onModification }: PropsChamp) {
   const [longueur, setLongueur] = useState(valeur.length);
   const id = `champ-${nom}`;
   const decrit = [aide && `${id}-aide`, erreur && `${id}-erreur`].filter(Boolean).join(" ") || undefined;
@@ -69,7 +71,7 @@ export function ChampTexte({ nom, libelle, valeur, max, erreur, aide, multiligne
           {longueur}/{max}
         </span>
       </div>
-      {multiligne ? <Textarea {...commun} rows={3} /> : <Input {...commun} />}
+      {multiligne ? <Textarea {...commun} rows={lignes} /> : <Input {...commun} />}
       {aide && (
         <p id={`${id}-aide`} className="text-petit text-muted-foreground">
           {aide}
@@ -89,6 +91,7 @@ export function ChampBilingue({
   erreurs,
   aide,
   multiligne,
+  lignes,
   onModification,
 }: {
   base: string;
@@ -98,6 +101,7 @@ export function ChampBilingue({
   erreurs: Record<string, string>;
   aide?: string;
   multiligne?: boolean;
+  lignes?: number;
   onModification?: (nom: string) => void;
 }) {
   return (
@@ -114,6 +118,7 @@ export function ChampBilingue({
             erreur={erreurs[`${base}_${l}`]}
             aide={aide}
             multiligne={multiligne}
+            lignes={lignes}
             langue={l}
             onModification={onModification}
           />

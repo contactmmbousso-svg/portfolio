@@ -45,6 +45,60 @@ export async function lireProfilAdmin() {
 
 export type DonneesProfilAdmin = Awaited<ReturnType<typeof lireProfilAdmin>>;
 
+/** Contenu du module « À propos » : présentation, langues, chiffres clés, atouts, centres d'intérêt et titres. */
+export async function lireAProposAdmin() {
+  await exigerAdministratrice();
+  const client = await clientServeur();
+  const [profil, chiffres, atouts, interets, textes] = await Promise.all([
+    client.from("profil").select("a_propos_fr, a_propos_en, langues_fr, langues_en").eq("id", 1).single(),
+    client.from("chiffres_cles").select("id, valeur, suffixe_fr, suffixe_en, libelle_fr, libelle_en").order("ordre"),
+    client.from("atouts").select("id, titre_fr, titre_en, texte_fr, texte_en").order("ordre"),
+    client.from("centres_interet").select("id, icone, texte_fr, texte_en").order("ordre"),
+    client.from("textes_sections").select("cle, texte_fr, texte_en").like("cle", "apropos.%"),
+  ]);
+  if (profil.error || !profil.data) throw new Error("Profil introuvable");
+
+  const p = profil.data;
+  const titre = (nom: string) => {
+    const t = textes.data?.find((x) => x.cle === `apropos.${nom}`);
+    return { fr: t?.texte_fr ?? "", en: t?.texte_en ?? "" };
+  };
+  const nbLangues = Math.max(p.langues_fr.length, p.langues_en.length);
+
+  return {
+    presentation: { fr: p.a_propos_fr, en: p.a_propos_en },
+    titres: {
+      sur_titre: titre("sur_titre"),
+      titre_debut: titre("titre_debut"),
+      titre_mot_cle: titre("titre_mot_cle"),
+      atouts_titre: titre("atouts_titre"),
+      langues_titre: titre("langues_titre"),
+      interets_titre: titre("interets_titre"),
+    },
+    chiffres: (chiffres.data ?? []).map((c) => ({
+      cle: String(c.id),
+      valeur: String(c.valeur),
+      champs: { suffixe: { fr: c.suffixe_fr, en: c.suffixe_en }, libelle: { fr: c.libelle_fr, en: c.libelle_en } },
+    })),
+    atouts: (atouts.data ?? []).map((a) => ({
+      cle: String(a.id),
+      champs: { titre: { fr: a.titre_fr, en: a.titre_en }, texte: { fr: a.texte_fr, en: a.texte_en } },
+    })),
+    // Les langues n'ont pas de table : la ligne n° i associe langues_fr[i] et langues_en[i]
+    langues: Array.from({ length: nbLangues }, (_, i) => ({
+      cle: String(i + 1),
+      champs: { nom: { fr: p.langues_fr[i] ?? "", en: p.langues_en[i] ?? "" } },
+    })),
+    interets: (interets.data ?? []).map((c) => ({
+      cle: String(c.id),
+      icone: c.icone as string,
+      champs: { texte: { fr: c.texte_fr, en: c.texte_en } },
+    })),
+  };
+}
+
+export type DonneesAProposAdmin = Awaited<ReturnType<typeof lireAProposAdmin>>;
+
 export type ApercuMessage = { id: string; nom: string; email: string; message: string; lu: boolean; creeLe: string };
 
 /** Chiffres et derniers messages du tableau de bord. */
