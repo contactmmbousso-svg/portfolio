@@ -467,6 +467,21 @@
 - **Vérification :** les 10 expériences et les 4 chapitres réels réenregistrés sans changement → page Parcours identique ; chapitre 2030 créé (année 2023 refusée car déjà prise, mois 13 et fin avant début refusés) avec une scène et une photo → visible sur `/fr/parcours` ; expérience 2030 ajoutée (date « 30-01 » refusée) → visible ; tout supprimé (confirmations) → page Parcours identique à l'état de départ ; module Projets toujours fonctionnel ; `tsc`, lint et build réussis.
 - **Commit :** `feat: module Admin Expériences et parcours`
 
+### Étape 12 — Module Admin « Contact et réseaux »
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Contact et réseaux
+- **Résultat obtenu :**
+  1. Page `/admin/contact` : e-mail (obligatoire, format vérifié) et numéro WhatsApp (facultatif, indicatif du pays, exemple « +221 77 000 00 00 ») ; réseaux sociaux (nom + adresse en https://, dans l'ordre voulu, 8 au maximum, retrait confirmé) ; textes de la section Contact en FR/EN (titres, introduction, mots devant l'e-mail, le WhatsApp et la ville, ville et pays).
+  2. Validation partagée navigateur + serveur (`schema-coordonnees.ts`), mêmes règles que la base de données (e-mail, liens en `https://`).
+  3. Après l'enregistrement, la section Contact et le pied de page du site public sont à jour tout de suite.
+  4. Les textes du formulaire de contact (champs, bouton, messages d'erreur) sont laissés au module « Textes des sections ».
+- **Problèmes rencontrés :** pendant le test, mon script a cliqué sur le premier bouton « envoyer » de la page, qui était « Se déconnecter » (en-tête) au lieu d'« Enregistrer » → session fermée, aucune donnée modifiée ; reconnexion faite par la propriétaire, puis tests en ciblant le bouton à l'intérieur du formulaire.
+- **Prompt amélioré :**
+  > Lis les règles. Crée le module Admin « Contact et réseaux » : e-mail, WhatsApp (facultatif, jamais le vrai numéro du CV), réseaux sociaux ordonnables (https obligatoire, retrait confirmé) et textes FR/EN de la section Contact. Validation navigateur + serveur, site à jour aussitôt. Un seul module.
+- **Vérification :** contenu réel réenregistré sans changement → section Contact et pied de page identiques ; e-mail « pas-un-email », WhatsApp « 77 abc », lien en http:// et nom de réseau vide → 4 erreurs claires, curseur sur le premier champ ; réseau de test ajouté et monté en 1re position → visible en premier sur `/fr` (Contact et pied de page) ; retiré (confirmation) et ville modifiée → à jour aussitôt ; tout remis → `/fr` identique à l'état de départ, `/en` correct ; affichage mobile sans débordement ; `tsc`, lint et build réussis.
+- **Commit :** `feat: module Admin Contact et réseaux`
+
 ---
 
 ## Sélection finale

@@ -326,6 +326,43 @@ export async function lireChapitreAdmin(id: number | null) {
 
 export type DonneesChapitreAdmin = NonNullable<Awaited<ReturnType<typeof lireChapitreAdmin>>>;
 
+/** Module « Contact et réseaux » : e-mail et WhatsApp (table profil), réseaux sociaux et textes de la section Contact. */
+export async function lireCoordonneesAdmin() {
+  await exigerAdministratrice();
+  const client = await clientServeur();
+  const [profil, reseaux, textes] = await Promise.all([
+    client.from("profil").select("email, whatsapp").eq("id", 1).single(),
+    client.from("liens_sociaux").select("id, reseau, url").order("ordre"),
+    client.from("textes_sections").select("cle, texte_fr, texte_en").like("cle", "contact.%"),
+  ]);
+  if (profil.error || reseaux.error) throw new Error("Coordonnées introuvables");
+
+  const titre = (nom: string) => {
+    const t = textes.data?.find((x) => x.cle === `contact.${nom}`);
+    return { fr: t?.texte_fr ?? "", en: t?.texte_en ?? "" };
+  };
+  const noms = [
+    "sur_titre",
+    "titre_debut",
+    "titre_mot_cle",
+    "introduction",
+    "titre_coordonnees",
+    "libelle_email",
+    "libelle_whatsapp",
+    "libelle_lieu",
+    "lieu",
+    "titre_reseaux",
+  ] as const;
+  return {
+    email: (profil.data.email as string | null) ?? "",
+    whatsapp: (profil.data.whatsapp as string | null) ?? "",
+    titres: Object.fromEntries(noms.map((n) => [n, titre(n)])) as Record<(typeof noms)[number], { fr: string; en: string }>,
+    reseaux: reseaux.data.map((r) => ({ cle: String(r.id), reseau: r.reseau as string, url: r.url as string })),
+  };
+}
+
+export type DonneesCoordonneesAdmin = Awaited<ReturnType<typeof lireCoordonneesAdmin>>;
+
 export type ApercuMessage = { id: string; nom: string; email: string; message: string; lu: boolean; creeLe: string };
 
 /** Chiffres et derniers messages du tableau de bord. */

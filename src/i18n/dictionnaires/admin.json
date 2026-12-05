@@ -106,7 +106,9 @@
       "slugPris": "Cette adresse est déjà utilisée par un autre projet.",
       "date": "Format attendu : AAAA-MM (ex. 2025-03) ou AAAA (ex. 2025).",
       "finAvantDebut": "La fin ne peut pas être avant le début.",
-      "anneePrise": "Un chapitre existe déjà pour cette année."
+      "anneePrise": "Un chapitre existe déjà pour cette année.",
+      "email": "Indiquez une adresse e-mail valide (ex. nom@exemple.com).",
+      "telephone": "Indiquez un numéro avec l'indicatif du pays, au moins 8 chiffres (ex. +221 77 000 00 00)."
     }
   },
   "profil": {
@@ -438,6 +440,40 @@
       "alt": "Description de la photo",
       "ajouterPhoto": "Ajouter une photo",
       "ajouterScene": "Ajouter une scène"
+    }
+  },
+  "coordonnees": {
+    "surTitre": "Contenu du site",
+    "introduction": "Vos coordonnées et vos réseaux sociaux : ils s'affichent dans la section Contact et en bas de chaque page.",
+    "coordonnees": {
+      "titre": "Coordonnées",
+      "aide": "Visibles par tous les visiteurs. N'indiquez que ce que vous acceptez de rendre public.",
+      "email": "Adresse e-mail",
+      "whatsapp": "Numéro WhatsApp (facultatif)",
+      "aideWhatsapp": "Avec l'indicatif du pays, ex. +221 77 000 00 00. Laissez vide pour ne pas l'afficher."
+    },
+    "reseaux": {
+      "titre": "Réseaux sociaux",
+      "aide": "Affichés dans la section Contact et dans le pied de page, dans cet ordre.",
+      "element": "Réseau",
+      "nom": "Nom du réseau (ex. LinkedIn)",
+      "url": "Adresse du profil",
+      "aideUrl": "Adresse complète, qui commence par https://",
+      "ajouter": "Ajouter un réseau"
+    },
+    "titres": {
+      "titre": "Textes de la section Contact",
+      "aide": "Les textes du formulaire de contact (champs, bouton, messages d'erreur) se modifient dans le module « Textes des sections ».",
+      "surTitre": "Petit titre au-dessus",
+      "titreDebut": "Début du grand titre",
+      "titreMotCle": "Mot mis en valeur",
+      "introduction": "Phrase d'introduction",
+      "titreCoordonnees": "Titre du bloc des coordonnées",
+      "libelleEmail": "Mot devant l'e-mail",
+      "libelleWhatsapp": "Mot devant le numéro WhatsApp",
+      "libelleLieu": "Mot devant la ville",
+      "lieu": "Ville et pays",
+      "titreReseaux": "Titre du bloc des réseaux"
     }
   },
   "enConstruction": {
