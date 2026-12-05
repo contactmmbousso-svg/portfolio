@@ -12,7 +12,7 @@ export const profilTemporaire = {
 // Hero (section 1) — textes provisoires tirés de docs/CADRAGE.md
 export const heroTemporaire = {
   photo: {
-    src: "/temporaire/portrait.webp", // provisoire : sera remplacée par la photo détourée (Admin)
+    src: "/temporaire/portrait-studio.webp", // provisoire : sera remplacée par la photo détourée (Admin)
     detouree: false, // passer à true quand la photo détourée (PNG transparent) sera fournie
   },
   fr: {
@@ -25,7 +25,7 @@ export const heroTemporaire = {
       "Je coordonne vos projets de l'idée à la livraison, avec méthode, rigueur et une vraie culture digitale.",
     boutonProjets: "Voir mes projets",
     boutonContact: "Me contacter",
-    altPhoto: "Portrait de Mame Bousso Thioune, souriante, bras croisés",
+    altPhoto: "Portrait de Mame Bousso Thioune, souriante, en chemise blanche et cravate noire, bras croisés",
     cartes: [
       { icone: "briefcase", surTitre: "Actuellement", texte: "Delivery Unit · Made In Senegal Center" },
       { icone: "trophy", surTitre: "2e prix", texte: "Hackathon ADEPME 2025" },
@@ -42,7 +42,7 @@ export const heroTemporaire = {
       "I coordinate your projects from idea to delivery, with method, rigour and a strong digital culture.",
     boutonProjets: "See my projects",
     boutonContact: "Contact me",
-    altPhoto: "Portrait of Mame Bousso Thioune, smiling, arms crossed",
+    altPhoto: "Portrait of Mame Bousso Thioune, smiling, in a white shirt and black tie, arms crossed",
     cartes: [
       { icone: "briefcase", surTitre: "Currently", texte: "Delivery Unit · Made In Senegal Center" },
       { icone: "trophy", surTitre: "2nd prize", texte: "ADEPME Hackathon 2025" },
