@@ -575,6 +575,22 @@
 - **Vérification :** bilan « Conforme » sur les 3 points ; refus dans le navigateur (champs vides, trop court, différent de l'actuel, confirmation différente, focus sur le premier champ en erreur) ; solidité « Faible » pour `aaaaaaaaaaaa1` et `motdepasse12345`, « Excellente » pour une phrase variée ; un faux mot de passe actuel refusé par le serveur sans rien changer ; confirmation « Déconnecter tous les appareils » annulée → toujours connectée ; aucun débordement sur mobile ; `tsc`, lint et build réussis. Le vrai changement de mot de passe et la vraie déconnexion globale sont à tester par l'administratrice elle-même.
 - **Commit :** `feat: module Admin Sécurité`
 
+### Étape 13 — Tester la sécurité
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > oui commite les et passe à l'étape 13 14 15
+- **Résultat obtenu :** une seule étape traitée (règle « un prompt, une tâche ») : 23 tests de sécurité sur ce projet uniquement, rapport dans `docs/RAPPORT_SECURITE.md`.
+  1. **Accès Admin sans connexion** : 14 adresses de l'Admin, adresses détournées, faux cookie de connexion, appel direct des actions de l'Admin → tout renvoie vers la page de connexion ; les 27 actions et 16 lectures de l'Admin revérifient l'administratrice.
+  2. **Base de données avec la clé publique** : ajout, modification, lecture des messages, suppression, envoi de fichiers dans le stockage → tout refusé par les règles RLS.
+  3. **Code dans les champs** (`<script>`, `<img onerror>`, `DROP TABLE`…) dans le formulaire de contact et dans un champ de l'Admin → affiché comme simple texte, jamais exécuté.
+  4. **Fichiers interdits** envoyés directement au serveur (HTML, SVG avec script, `.exe` renommé, PDF, fichiers trop lourds) → tous refusés, photo inchangée.
+  5. **Clés secrètes** : aucune dans le code, dans tout l'historique Git ni dans les fichiers envoyés au navigateur.
+- **Problème rencontré :** le serveur n'envoyait **aucun en-tête de sécurité** (un autre site pouvait afficher l'Admin dans un cadre invisible : « clickjacking ») et annonçait « Next.js » → ajout des en-têtes dans `next.config.ts` (cadres interdits, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HTTPS obligatoire) et suppression de `X-Powered-By`.
+- **Prompt amélioré :**
+  > Lis les règles. Étape 13 : teste la sécurité de ce projet uniquement : accès direct aux adresses Admin sans connexion (et avec un faux cookie), écriture dans chaque table et dans le stockage avec la clé publique, code dans les champs de texte (public et Admin), fichiers interdits envoyés directement au serveur, recherche de clés secrètes dans le code, l'historique Git et le navigateur. Corrige ce qui échoue, remets les données de test dans leur état de départ et écris un mini rapport (test, résultat, correction).
+- **Vérification :** en-têtes présents sur toutes les pages (y compris les redirections et la 404), affichage dans un cadre bloqué, enregistrement Admin et site public toujours fonctionnels ; messages et texte de test supprimés ou remis ; `tsc`, lint et build réussis. 3 risques restants notés dans le rapport (messages envoyés directement à Supabase, limites d'essais en mémoire, pas de `script-src`).
+- **Commit :** `feat: tests de sécurité et en-têtes de protection`
+
 ---
 
 ## Sélection finale
