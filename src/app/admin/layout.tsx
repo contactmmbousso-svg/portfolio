@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import { StyleApparence } from "@/components/StyleApparence";
 import textes from "@/i18n/dictionnaires/admin.json";
+import { lireApparence } from "@/lib/data/contenu";
+import { classesPolices } from "@/lib/polices";
 import { scriptTheme } from "@/lib/theme";
 import "../globals.css";
-
-// Mêmes polices que le site public (REGLES_DESIGN.md, section 3) : l'Admin reste cohérent.
-const policeTitres = Bricolage_Grotesque({ variable: "--font-titres", subsets: ["latin"], weight: ["600", "800"], display: "swap" });
-const policeTexte = DM_Sans({ variable: "--font-texte", subsets: ["latin"], weight: ["400", "500", "700"], display: "swap" });
 
 // L'espace Admin ne doit jamais apparaître dans Google
 export const metadata: Metadata = {
@@ -15,10 +13,13 @@ export const metadata: Metadata = {
 };
 
 // Racine de l'espace Admin (séparée du site public, qui vit dans src/app/[lang]). Interface en français.
-export default function RacineAdmin({ children }: LayoutProps<"/admin">) {
+// Mêmes couleurs et polices que le site public (module « Apparence ») : l'Admin reste cohérent.
+export default async function RacineAdmin({ children }: LayoutProps<"/admin">) {
+  const apparence = await lireApparence();
   return (
-    <html lang="fr" className={`${policeTitres.variable} ${policeTexte.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="fr" className={`${classesPolices(apparence)} h-full antialiased`} suppressHydrationWarning>
       <head>
+        <StyleApparence couleurs={apparence} />
         {/* Applique le mode sombre choisi sur le site avant l'affichage */}
         <script dangerouslySetInnerHTML={{ __html: scriptTheme }} />
       </head>

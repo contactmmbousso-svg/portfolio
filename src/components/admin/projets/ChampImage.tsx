@@ -27,6 +27,7 @@ export function ChampImage({
   retirable = false,
   onModification,
   envoyer = envoyerImageProjet,
+  contenir = false,
 }: {
   nom: string;
   libelle: string;
@@ -37,6 +38,8 @@ export function ChampImage({
   onModification?: (nom: string) => void;
   /** Server Action qui range l’image dans Storage (par défaut : dossier des projets). */
   envoyer?: (formulaire: FormData) => Promise<{ chemin?: string; code?: string }>;
+  /** Vrai : image affichée en entier dans l'aperçu, sans être recadrée (ex. un logo). */
+  contenir?: boolean;
 }) {
   const [chemin, setChemin] = useState(valeur);
   const [etat, setEtat] = useState<Etat>("repos");
@@ -87,7 +90,7 @@ export function ChampImage({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl border bg-background sm:w-56">
           {src ? (
-            <Image src={src} alt={alt} fill sizes="224px" className="object-cover" />
+            <Image src={src} alt={alt} fill sizes="224px" className={contenir ? "object-contain p-4" : "object-cover"} />
           ) : (
             <span className="flex h-full items-center justify-center gap-2 text-petit text-muted-foreground">
               <ImageOff className="size-4" aria-hidden />

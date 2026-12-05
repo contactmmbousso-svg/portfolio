@@ -71,6 +71,14 @@ type LigneAnnee = Bilingue<"titre"> & { annee: string; scenes_parcours: LigneSce
 type LigneReseau = { reseau: string; url: string; ordre: number };
 type LigneSeo = Bilingue<"titre_site" | "description"> & { image_partage_url: string | null };
 type LigneTexte = { cle: string; texte_fr: string; texte_en: string };
+export type LigneApparence = {
+  couleur_principale: string;
+  couleur_secondaire: string;
+  couleur_accent: string;
+  police_titres: string;
+  police_texte: string;
+  mode_sombre_actif: boolean;
+};
 
 type Contenu = {
   profil: LigneProfil;
@@ -86,6 +94,7 @@ type Contenu = {
   reseaux: LigneReseau[];
   seo: LigneSeo;
   textes: LigneTexte[];
+  apparence: LigneApparence;
 };
 
 // Arrête la lecture si Supabase répond une erreur (message générique, sans détail technique pour le visiteur)
@@ -103,7 +112,7 @@ export async function lireContenu(): Promise<Contenu> {
   cacheTag(ETIQUETTE_CONTENU);
 
   const s = clientPublic();
-  const [profil, cartesHero, chiffres, atouts, interets, categories, competences, projets, experiences, annees, reseaux, seo, textes] =
+  const [profil, cartesHero, chiffres, atouts, interets, categories, competences, projets, experiences, annees, reseaux, seo, textes, apparence] =
     await Promise.all([
       s.from("profil").select("*").single(),
       s.from("cartes_hero").select("*"),
@@ -118,6 +127,7 @@ export async function lireContenu(): Promise<Contenu> {
       s.from("liens_sociaux").select("*"),
       s.from("seo").select("*").single(),
       s.from("textes_sections").select("*"),
+      s.from("apparence").select("couleur_principale, couleur_secondaire, couleur_accent, police_titres, police_texte, mode_sombre_actif").single(),
     ]);
 
   return {
@@ -139,6 +149,7 @@ export async function lireContenu(): Promise<Contenu> {
     reseaux: parOrdre(verifier(reseaux, "liens_sociaux") as LigneReseau[]),
     seo: verifier(seo, "seo") as LigneSeo,
     textes: verifier(textes, "textes_sections") as LigneTexte[],
+    apparence: verifier(apparence, "apparence") as LigneApparence,
   };
 }
 
@@ -195,6 +206,7 @@ export async function lireProfil(langue: Langue) {
     prenom: p.prenom,
     nom: p.nom,
     nomLogo: p.nom_logo,
+    logo: urlImage(p.logo_url), // image du logo (module « Apparence ») ; sinon logo en texte
     nomComplet: `${p.prenom} ${p.nom.toUpperCase()}`,
     email: p.email,
     whatsapp: p.whatsapp,
@@ -323,6 +335,11 @@ export async function lireContact(langue: Langue) {
 
 export async function lireReseaux() {
   return (await lireContenu()).reseaux.map((r) => ({ reseau: r.reseau, url: r.url }));
+}
+
+/** Couleurs, polices et bouton du mode sombre (module Admin « Apparence »). */
+export async function lireApparence() {
+  return (await lireContenu()).apparence;
 }
 
 export async function lireSeo(langue: Langue) {

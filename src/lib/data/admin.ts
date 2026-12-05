@@ -2,6 +2,7 @@ import { exigerAdministratrice } from "@/lib/auth-admin";
 import { clientServeur } from "@/lib/supabase/serveur";
 import { urlImage } from "@/lib/supabase/public";
 import { TOUTES_LES_CLES, valeurParDefaut } from "@/lib/validations/schema-textes";
+import type { LigneApparence } from "@/lib/data/contenu";
 
 // Lectures réservées à l'Admin. Elles passent par la session de l'administratrice :
 // les règles RLS lui donnent accès à tout (messages, projets masqués…).
@@ -385,6 +386,28 @@ export async function lireCvAdmin() {
 }
 
 export type DonneesCvAdmin = Awaited<ReturnType<typeof lireCvAdmin>>;
+
+/** Module « Apparence » : couleurs, polices, bouton du mode sombre et chemin du logo. */
+export async function lireApparenceAdmin() {
+  await exigerAdministratrice();
+  const client = await clientServeur();
+  const [apparence, profil] = await Promise.all([
+    client
+      .from("apparence")
+      .select("couleur_principale, couleur_secondaire, couleur_accent, police_titres, police_texte, mode_sombre_actif")
+      .eq("id", 1)
+      .single(),
+    client.from("profil").select("logo_url, nom_logo").eq("id", 1).single(),
+  ]);
+  if (apparence.error || profil.error) throw new Error("Apparence introuvable");
+  return {
+    ...(apparence.data as LigneApparence),
+    logo: (profil.data.logo_url as string | null) ?? "",
+    nomLogo: profil.data.nom_logo as string,
+  };
+}
+
+export type DonneesApparenceAdmin = Awaited<ReturnType<typeof lireApparenceAdmin>>;
 
 /** Module « Textes des sections » : valeur actuelle de chaque texte (celle de la base, sinon celle écrite dans le code). */
 export async function lireTextesAdmin() {

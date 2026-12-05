@@ -12,6 +12,10 @@ import { Logo } from "./Logo";
 type Props = {
   langue: Langue;
   nomLogo: string;
+  /** Image du logo (module Admin « Apparence ») ; sinon logo en texte. */
+  logo?: string;
+  /** Faux : le bouton clair/sombre est désactivé dans l'Admin, le site reste en mode clair. */
+  modeSombre: boolean;
   liens: { ancre: string; libelle: string }[];
   libelles: {
     meContacter: string;
@@ -28,7 +32,7 @@ type Props = {
 // Navigation (REGLES_DESIGN.md, section 5) : barre fixe en haut, fond blanc
 // légèrement transparent et flouté ; sur mobile, panneau plein écran ;
 // sélecteur FR/EN et bouton clair/sombre toujours visibles.
-export function BarreNavigation({ langue, nomLogo, liens, libelles }: Props) {
+export function BarreNavigation({ langue, nomLogo, logo, modeSombre, liens, libelles }: Props) {
   const [menuOuvert, setMenuOuvert] = useState(false);
   const [defile, setDefile] = useState(false);
   const chemin = usePathname();
@@ -36,10 +40,14 @@ export function BarreNavigation({ langue, nomLogo, liens, libelles }: Props) {
   // En développement, React peut effacer la classe posée par le script du <head> :
   // on la réapplique avant l'affichage (sans effet en production).
   useLayoutEffect(() => {
+    if (!modeSombre) {
+      document.documentElement.classList.remove("dark");
+      return;
+    }
     try {
       if (localStorage.getItem(CLE_THEME) === "dark") appliquerTheme("dark");
     } catch {}
-  }, []);
+  }, [modeSombre]);
 
   const basculerTheme = () =>
     appliquerTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
@@ -109,7 +117,7 @@ export function BarreNavigation({ langue, nomLogo, liens, libelles }: Props) {
         )}
       >
         <div className="conteneur flex h-16 items-center justify-between gap-4 lg:h-20">
-          <Logo nom={nomLogo} href={accueil} />
+          <Logo nom={nomLogo} href={accueil} image={logo} />
 
           <nav aria-label={libelles.menuPrincipal} className="hidden lg:block">
             <ul className="flex items-center gap-8">
@@ -128,7 +136,7 @@ export function BarreNavigation({ langue, nomLogo, liens, libelles }: Props) {
 
           <div className="flex items-center gap-2">
             {boutonLangue}
-            {boutonTheme}
+            {modeSombre && boutonTheme}
             <Button size="sm" className="hidden lg:inline-flex" asChild>
               <a href={`${accueil}#contact`} className="no-underline">
                 {libelles.meContacter} <ArrowRight aria-hidden />
@@ -159,7 +167,7 @@ export function BarreNavigation({ langue, nomLogo, liens, libelles }: Props) {
         className="fixed inset-0 z-[55] flex flex-col bg-background lg:hidden"
       >
         <div className="conteneur flex h-16 items-center justify-between">
-          <Logo nom={nomLogo} href={accueil} />
+          <Logo nom={nomLogo} href={accueil} image={logo} />
           <Button variant="ghost" size="icon-sm" onClick={() => setMenuOuvert(false)} autoFocus>
             <X aria-hidden />
             <span className="sr-only">{libelles.fermerMenu}</span>

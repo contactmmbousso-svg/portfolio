@@ -1,5 +1,5 @@
 import { obtenirDictionnaire, langueCourante } from "@/i18n/dictionnaires";
-import { lireProfil } from "@/lib/data/contenu";
+import { lireApparence, lireProfil } from "@/lib/data/contenu";
 import { BarreNavigation } from "./BarreNavigation";
 
 // Partie serveur : prépare les textes dans la bonne langue, puis délègue
@@ -7,12 +7,14 @@ import { BarreNavigation } from "./BarreNavigation";
 export async function Navigation() {
   const [d, langue] = await Promise.all([obtenirDictionnaire(), langueCourante()]);
   const n = d.navigation;
-  const profil = await lireProfil(langue);
+  const [profil, apparence] = await Promise.all([lireProfil(langue), lireApparence()]);
 
   return (
     <BarreNavigation
       langue={langue}
       nomLogo={profil.nomLogo}
+      logo={profil.logo}
+      modeSombre={apparence.mode_sombre_actif}
       liens={[
         { ancre: "a-propos", libelle: n.aPropos },
         { ancre: "competences", libelle: n.competences },

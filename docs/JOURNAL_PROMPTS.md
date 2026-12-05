@@ -513,6 +513,24 @@
 - **Vérification :** les 178 champs (89 textes × 2 langues) sont remplis ; réenregistrement sans changement → accueil, Parcours (FR/EN) et 404 identiques ; champ vide → erreur claire et curseur dessus ; menu « Projets » → « Réalisations » (menu et pied de page), bouton du formulaire, bouton du billet de cinéma et titre de la 404 modifiés → visibles aussitôt en français, anglais inchangé ; valeurs d'origine remises → site identique ; `tsc`, lint et build réussis.
 - **Commit :** `feat: module Admin Textes des sections`
 
+### Étape 12 — Module Admin « Apparence »
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Yes, Apparence
+- **Résultat obtenu :**
+  1. Page `/admin/apparence` :
+     - **Couleurs** : principale, secondaire (encre) et liens, avec pipette et code `#RRGGBB`, bouton « Remettre les couleurs d'origine », aperçu en direct, et vérification en direct de la lisibilité (4 contrôles WCAG AA, 4,5:1 minimum : texte des boutons, couleur principale en mode sombre, texte et pied de page, liens sur fond clair). Une couleur pas assez lisible est refusée (navigateur + serveur).
+     - **Polices** : Bricolage Grotesque ou Sora (titres), DM Sans ou Inter (texte), avec un aperçu de chacune.
+     - **Mode sombre** : case pour proposer ou non le bouton clair / sombre ; décochée, le bouton disparaît et le site reste clair (même pour un visiteur qui avait choisi le sombre).
+     - **Logo** : image (fond transparent conservé, convertie en WebP) qui remplace le logo en texte dans la barre du haut et le pied de page.
+  2. Les couleurs remplacent les variables de base du thème (`--orange`, `--encre`, `--orange-fonce`) dans une balise `<style>` : tout le site et l'Admin suivent, sans toucher aux composants.
+  3. Les 4 polices sont déclarées une seule fois (`src/lib/polices.ts`, méthode officielle next/font) ; seules les polices par défaut sont préchargées.
+- **Problèmes rencontrés :** aucun bloquant. Les pages Admin affichent désormais une durée de cache dans le build (elles lisent les couleurs) mais restent calculées à chaque visite ; les pages publiques restent préparées à l'avance.
+- **Prompt amélioré :**
+  > Lis les règles. Crée le module Admin « Apparence » : 3 couleurs avec contraste WCAG AA vérifié en direct et sur le serveur, polices autorisées seulement (avec aperçu), activation du bouton mode sombre, logo en image (sinon logo texte). Applique-les via les variables du thème, sans couleur en dur dans les composants. Un seul module.
+- **Vérification :** réenregistrement sans changement → site identique ; code couleur mal écrit et couleurs illisibles (#1E293B, #FDBA74) refusés avec message clair et rapports affichés ; palette ambre + Sora + Inter + mode sombre désactivé → appliqués sur le site (couleurs et polices relevées dans la page, bouton clair/sombre absent, site clair même avec « sombre » mémorisé) ; logo de test envoyé → visible en haut et dans le pied de page ; tout remis à l'état d'origine → site identique ; `tsc`, lint et build réussis. Image de test laissée dans Storage : `images/logo/1796500812014-6b4f28cd.webp`.
+- **Commit :** `feat: module Admin Apparence`
+
 ---
 
 ## Sélection finale

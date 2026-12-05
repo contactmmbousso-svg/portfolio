@@ -1,27 +1,13 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { Navigation } from "@/components/public/Navigation";
 import { PiedDePage } from "@/components/public/PiedDePage";
+import { StyleApparence } from "@/components/StyleApparence";
 import { langueCourante } from "@/i18n/dictionnaires";
 import { langues } from "@/i18n/config";
-import { lireSeo } from "@/lib/data/contenu";
+import { lireApparence, lireSeo } from "@/lib/data/contenu";
+import { classesPolices } from "@/lib/polices";
 import { scriptTheme } from "@/lib/theme";
 import "../globals.css";
-
-// Polices autorisées par REGLES_DESIGN.md (section 3)
-const policeTitres = Bricolage_Grotesque({
-  variable: "--font-titres",
-  subsets: ["latin"],
-  weight: ["600", "800"],
-  display: "swap",
-});
-
-const policeTexte = DM_Sans({
-  variable: "--font-texte",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
 
 // Titre, description et image de partage du site : table `seo` (modifiable depuis l'Admin)
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,16 +25,19 @@ export async function generateStaticParams() {
 }
 
 export default async function RacinePublique({ children }: LayoutProps<"/[lang]">) {
+  // Couleurs, polices et mode sombre choisis dans le module Admin « Apparence »
+  const apparence = await lireApparence();
   return (
     <html
       lang={await langueCourante()}
-      className={`${policeTitres.variable} ${policeTexte.variable} h-full antialiased`}
+      className={`${classesPolices(apparence)} h-full antialiased`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
-        {/* Applique le mode sombre choisi par le visiteur avant l'affichage */}
-        <script dangerouslySetInnerHTML={{ __html: scriptTheme }} />
+        <StyleApparence couleurs={apparence} />
+        {/* Applique le mode sombre choisi par le visiteur avant l'affichage (si le bouton est activé dans l'Admin) */}
+        {apparence.mode_sombre_actif && <script dangerouslySetInnerHTML={{ __html: scriptTheme }} />}
       </head>
       <body className="min-h-full flex flex-col">
         <Navigation />

@@ -111,7 +111,12 @@
       "telephone": "Indiquez un numéro avec l'indicatif du pays, au moins 8 chiffres (ex. +221 77 000 00 00).",
       "typePdf": "Choisissez un fichier PDF.",
       "poidsPdf": "Fichier trop lourd : 5 Mo maximum.",
-      "pdfVide": "Choisissez d'abord un fichier PDF."
+      "pdfVide": "Choisissez d'abord un fichier PDF.",
+      "couleur": "Indiquez une couleur au format #RRGGBB (ex. #F97316).",
+      "contrasteBouton": "Pas assez de contraste avec la couleur secondaire : le texte des boutons serait difficile à lire.",
+      "contrasteSombre": "Trop foncée pour le mode sombre : elle serait difficile à lire sur fond noir.",
+      "contrasteTexte": "Trop claire : le texte et le pied de page seraient difficiles à lire.",
+      "contrasteLien": "Trop claire : les liens seraient difficiles à lire sur fond blanc."
     }
   },
   "profil": {
@@ -640,6 +645,54 @@
       "interface.introuvable.texte": "Phrase d'explication",
       "interface.introuvable.accueil": "Bouton « Retour à l'accueil »",
       "interface.introuvable.projets": "Bouton « Voir mes projets »"
+    }
+  },
+  "apparence": {
+    "surTitre": "Réglages",
+    "introduction": "Les couleurs, les polices et le logo du site. Chaque changement s'applique partout (site et Admin) dès l'enregistrement.",
+    "couleurs": {
+      "titre": "Couleurs",
+      "aide": "Le site garde une seule couleur vive (REGLES_DESIGN). Chaque couleur est vérifiée : le texte doit rester lisible (contraste d'au moins 4,5 pour 1, norme WCAG AA).",
+      "principale": "Couleur principale",
+      "aidePrincipale": "Boutons, soulignements, formes pleines. Le texte des boutons s'écrit avec la couleur secondaire.",
+      "secondaire": "Couleur secondaire (encre)",
+      "aideSecondaire": "Texte, titres et fond du pied de page.",
+      "accent": "Couleur des liens",
+      "aideAccent": "Liens et petits textes colorés sur fond clair : une version plus foncée de la couleur principale.",
+      "choisir": "Choisir avec la pipette",
+      "parDefaut": "Remettre les couleurs d'origine",
+      "verifications": "Lisibilité",
+      "ok": "lisible",
+      "pasOk": "pas assez lisible",
+      "controles": {
+        "contrasteBouton": "Texte des boutons",
+        "contrasteSombre": "Couleur principale en mode sombre",
+        "contrasteTexte": "Texte et pied de page",
+        "contrasteLien": "Liens sur fond clair"
+      },
+      "apercu": "Aperçu",
+      "apercuBouton": "Bouton",
+      "apercuLien": "Un lien",
+      "apercuTexte": "Texte du site",
+      "apercuPied": "Pied de page"
+    },
+    "polices": {
+      "titre": "Polices",
+      "aide": "Seules les polices autorisées par les règles de design sont proposées.",
+      "titres": "Police des titres",
+      "texte": "Police du texte",
+      "exempleTitre": "Coordonner, structurer, livrer.",
+      "exempleTexte": "Je coordonne vos projets de l'idée à la livraison."
+    },
+    "modeSombre": {
+      "titre": "Mode sombre",
+      "libelle": "Proposer le bouton clair / sombre aux visiteurs",
+      "aide": "Décoché : le bouton disparaît et le site reste en mode clair. (La page Parcours, salle de cinéma, reste toujours sombre.)"
+    },
+    "logo": {
+      "titre": "Logo",
+      "libelle": "Image du logo",
+      "aide": "Remplace le logo en texte dans la barre du haut et le pied de page. Utilisez une image au fond transparent (PNG ou WebP). Sans image, le logo en texte s'affiche (son texte se modifie dans « Profil et Hero »)."
     }
   },
   "enConstruction": {

@@ -41,7 +41,7 @@ export const MODULES: ModuleAdmin[] = [
   { cle: "contact", href: "/admin/contact", icone: AtSign, groupe: "contenu", pret: true },
   { cle: "cv", href: "/admin/cv", icone: FileText, groupe: "contenu", pret: true },
   { cle: "textes", href: "/admin/textes", icone: Type, groupe: "contenu", pret: true },
-  { cle: "apparence", href: "/admin/apparence", icone: Palette, groupe: "reglages", pret: false },
+  { cle: "apparence", href: "/admin/apparence", icone: Palette, groupe: "reglages", pret: true },
   { cle: "seo", href: "/admin/seo", icone: Search, groupe: "reglages", pret: false },
   { cle: "securite", href: "/admin/securite", icone: ShieldCheck, groupe: "reglages", pret: false },
 ];

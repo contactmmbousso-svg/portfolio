@@ -32,7 +32,7 @@ export async function PiedDePage() {
     <footer className="mt-auto bg-pied text-pied-texte">
       <div className="conteneur grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4">
-          <Logo nom={profil.nomLogo} href={accueil} className="text-2xl" />
+          <Logo nom={profil.nomLogo} href={accueil} image={profil.logo} className="text-2xl" />
           <a href={`mailto:${profil.email}`} className={`inline-flex items-center gap-2 text-petit ${lienClair}`}>
             <Mail className="size-4" aria-hidden />
             {profil.email}
