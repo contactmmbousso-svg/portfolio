@@ -108,7 +108,10 @@
       "finAvantDebut": "La fin ne peut pas être avant le début.",
       "anneePrise": "Un chapitre existe déjà pour cette année.",
       "email": "Indiquez une adresse e-mail valide (ex. nom@exemple.com).",
-      "telephone": "Indiquez un numéro avec l'indicatif du pays, au moins 8 chiffres (ex. +221 77 000 00 00)."
+      "telephone": "Indiquez un numéro avec l'indicatif du pays, au moins 8 chiffres (ex. +221 77 000 00 00).",
+      "typePdf": "Choisissez un fichier PDF.",
+      "poidsPdf": "Fichier trop lourd : 5 Mo maximum.",
+      "pdfVide": "Choisissez d'abord un fichier PDF."
     }
   },
   "profil": {
@@ -474,6 +477,43 @@
       "libelleLieu": "Mot devant la ville",
       "lieu": "Ville et pays",
       "titreReseaux": "Titre du bloc des réseaux"
+    }
+  },
+  "cv": {
+    "surTitre": "Contenu du site",
+    "introduction": "Votre CV au format PDF, que les visiteurs peuvent télécharger depuis le Hero et la section Contact.",
+    "fichier": {
+      "titre": "Fichier du CV",
+      "confidentialite": "Ce fichier sera public. Avant de l'envoyer, retirez-en votre date de naissance et votre numéro de téléphone personnel.",
+      "actuel": "CV en ligne",
+      "envoyeLe": "envoyé le {date}",
+      "aucun": "Aucun CV en ligne : les boutons de téléchargement sont cachés sur le site.",
+      "ouvrir": "Ouvrir le PDF",
+      "choisir": "Choisir un fichier PDF",
+      "changer": "Remplacer le CV",
+      "aide": "PDF uniquement, 5 Mo maximum. Envoyé tout de suite ; il apparaîtra sur le site après « Enregistrer ». L'ancien CV sera alors effacé.",
+      "envoi": "Envoi du CV…",
+      "envoye": "CV envoyé. Pensez à enregistrer.",
+      "retirer": "Retirer le CV",
+      "retire": "CV retiré. Pensez à enregistrer.",
+      "confirmation": {
+        "titre": "Retirer le CV du site ?",
+        "texte": "Les boutons de téléchargement disparaîtront et le fichier sera effacé dès que vous enregistrerez les modifications. Avant cela, vous pouvez encore recharger la page pour annuler.",
+        "annuler": "Annuler",
+        "confirmer": "Oui, retirer"
+      }
+    },
+    "textes": {
+      "titre": "Textes des liens de téléchargement",
+      "aide": "Affichés seulement quand un CV est en ligne.",
+      "boutonCv": "Bouton du Hero",
+      "libelleCv": "Petit titre dans la section Contact",
+      "lienCv": "Lien dans la section Contact"
+    },
+    "suggestions": {
+      "bouton_cv": { "fr": "Télécharger mon CV", "en": "Download my résumé" },
+      "libelle_cv": { "fr": "CV", "en": "Résumé" },
+      "lien_cv": { "fr": "Télécharger en PDF", "en": "Download as PDF" }
     }
   },
   "enConstruction": {

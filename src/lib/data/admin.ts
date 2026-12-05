@@ -363,6 +363,28 @@ export async function lireCoordonneesAdmin() {
 
 export type DonneesCoordonneesAdmin = Awaited<ReturnType<typeof lireCoordonneesAdmin>>;
 
+/** Module « CV » : chemin du CV en ligne et textes des liens de téléchargement (vides s'ils n'existent pas encore). */
+export async function lireCvAdmin() {
+  await exigerAdministratrice();
+  const client = await clientServeur();
+  const [profil, textes] = await Promise.all([
+    client.from("profil").select("cv_url").eq("id", 1).single(),
+    client.from("textes_sections").select("cle, texte_fr, texte_en").in("cle", ["hero.bouton_cv", "contact.libelle_cv", "contact.lien_cv"]),
+  ]);
+  if (profil.error) throw new Error("Profil introuvable");
+
+  const texte = (cle: string) => {
+    const t = textes.data?.find((x) => x.cle === cle);
+    return t ? { fr: t.texte_fr as string, en: t.texte_en as string } : null;
+  };
+  return {
+    cv: (profil.data.cv_url as string | null) ?? "",
+    textes: { bouton_cv: texte("hero.bouton_cv"), libelle_cv: texte("contact.libelle_cv"), lien_cv: texte("contact.lien_cv") },
+  };
+}
+
+export type DonneesCvAdmin = Awaited<ReturnType<typeof lireCvAdmin>>;
+
 export type ApercuMessage = { id: string; nom: string; email: string; message: string; lu: boolean; creeLe: string };
 
 /** Chiffres et derniers messages du tableau de bord. */

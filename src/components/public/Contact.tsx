@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MapPin, MessageCircle } from "lucide-react";
 import { FormulaireContact } from "@/components/public/FormulaireContact";
 import { Section } from "@/components/public/Section";
 import { langueCourante, obtenirDictionnaire } from "@/i18n/dictionnaires";
@@ -21,6 +21,8 @@ export async function Contact() {
     },
     { icone: MessageCircle, libelle: t.libelleWhatsapp, valeur: profil.whatsapp },
     { icone: MapPin, libelle: t.libelleLieu, valeur: t.lieu },
+    // Seulement quand un CV est en ligne (module Admin « CV »)
+    ...(profil.cv && t.libelleCv && t.lienCv ? [{ icone: Download, libelle: t.libelleCv, valeur: t.lienCv, lien: profil.cv }] : []),
   ];
 
   return (

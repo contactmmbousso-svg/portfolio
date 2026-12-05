@@ -168,6 +168,12 @@ function textesDe(contenu: Contenu, section: string, langue: Langue): Textes {
 }
 
 // ---------- Sections ----------
+/** Nom du fichier téléchargé : « CV-Prénom-NOM.pdf », sans accents ni espaces. */
+function nomFichierCv(prenom: string, nom: string) {
+  const propre = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `CV-${propre(prenom)}-${propre(nom.toUpperCase())}.pdf`;
+}
+
 export async function lireProfil(langue: Langue) {
   const { profil: p } = await lireContenu();
   return {
@@ -177,7 +183,8 @@ export async function lireProfil(langue: Langue) {
     nomComplet: `${p.prenom} ${p.nom.toUpperCase()}`,
     email: p.email,
     whatsapp: p.whatsapp,
-    cv: urlDocument(p.cv_url),
+    // « ?download= » : le navigateur télécharge le PDF sous un nom lisible (ex. CV-Mame-Bousso-THIOUNE.pdf)
+    cv: p.cv_url ? `${urlDocument(p.cv_url)}?download=${encodeURIComponent(nomFichierCv(p.prenom, p.nom))}` : undefined,
     localisation: tr(p, "localisation", langue) as string,
   };
 }

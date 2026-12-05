@@ -482,6 +482,22 @@
 - **Vérification :** contenu réel réenregistré sans changement → section Contact et pied de page identiques ; e-mail « pas-un-email », WhatsApp « 77 abc », lien en http:// et nom de réseau vide → 4 erreurs claires, curseur sur le premier champ ; réseau de test ajouté et monté en 1re position → visible en premier sur `/fr` (Contact et pied de page) ; retiré (confirmation) et ville modifiée → à jour aussitôt ; tout remis → `/fr` identique à l'état de départ, `/en` correct ; affichage mobile sans débordement ; `tsc`, lint et build réussis.
 - **Commit :** `feat: module Admin Contact et réseaux`
 
+### Étape 12 — Module Admin « CV »
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Oui, module CV
+- **Décision de design (validée par la propriétaire) :** le site n'avait pas encore de bouton de téléchargement → un lien discret « Télécharger mon CV » dans le Hero (à côté des deux boutons) **et** une ligne « CV — Télécharger en PDF » dans la carte des coordonnées de la section Contact. Les deux n'apparaissent que si un CV est en ligne.
+- **Résultat obtenu :**
+  1. Page `/admin/cv` : rappel de confidentialité (retirer la date de naissance et le téléphone avant l'envoi), CV en ligne avec sa date d'envoi et un lien pour l'ouvrir, envoi d'un PDF (5 Mo maximum), retrait avec confirmation ; textes FR/EN des liens (bouton du Hero, petit titre et lien de la section Contact).
+  2. Envoi direct du navigateur vers Supabase Storage avec une **autorisation d'envoi à usage unique** donnée par le serveur (une Server Action est limitée à 1 Mo). Au clic sur « Enregistrer », le serveur revérifie que le fichier est un vrai PDF (il commence par « %PDF- ») ; sinon il l'efface et le refuse.
+  3. L'ancien CV (remplacé ou retiré) est effacé de Storage ; copie du CDN gardée 5 minutes au lieu d'1 heure.
+  4. Téléchargement sous un nom lisible : `CV-Mame-Bousso-THIOUNE.pdf`.
+- **Problèmes rencontrés :** (1) après le refus d'un faux PDF par le serveur, le champ affichait encore « CV en ligne » → il revient au CV enregistré ; (2) un CV retiré restait accessible environ 1 h par sa copie en cache (CDN) → durée ramenée à 5 min.
+- **Prompt amélioré :**
+  > Lis les règles. Crée le module Admin « CV » : envoi d'un PDF (5 Mo, type vérifié sur le serveur), retrait confirmé, ancien fichier effacé, rappel de retirer date de naissance et téléphone. Ajoute le bouton de téléchargement public (Hero + Contact, seulement si un CV existe), textes FR/EN modifiables. Un seul module.
+- **Vérification :** fichier .txt refusé dans le navigateur ; faux PDF (texte renommé) refusé par le serveur et effacé de Storage ; PDF de test envoyé → lien visible dans le Hero et la section Contact (FR et EN), téléchargement `attachment; filename=CV-Mame-Bousso-THIOUNE.pdf` ; remplacement → ancien fichier effacé ; retrait (confirmation) → liens cachés, fichier effacé ; aucun fichier de test restant ; `tsc`, lint et build réussis.
+- **Commit :** `feat: module Admin CV et bouton de téléchargement`
+
 ---
 
 ## Sélection finale
