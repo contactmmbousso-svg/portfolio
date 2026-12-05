@@ -605,6 +605,22 @@
 - **Vérification :** après corrections, contrastes du mode sombre conformes, Lighthouse toujours à 100 (accessibilité, bonnes pratiques, SEO public), page 404 Admin vérifiée sur trois adresses ; outils de test retirés (fichier axe temporaire, variables du navigateur) ; `tsc`, lint et build réussis. Relecture par un camarade : à faire par Mame Bousso.
 - **Commit :** `fix: corrections qualité (404 Admin, contrastes mode sombre, taille étiquette)`
 
+### Étape 15 — Mettre en ligne sur Vercel
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Oui, étape 15
+- **Résultat obtenu :** site en ligne à l'adresse **https://mamebousso.vercel.app**.
+  1. Vérifications avant l'envoi : compilation de production réussie, aucune clé, aucun fichier de `ref/` ni donnée personnelle (date de naissance, téléphone) dans ce qui part sur GitHub (dépôt public), images servies par Supabase et non par le dossier local ignoré.
+  2. 17 commits (étapes 9 à 14) envoyés sur GitHub avec l'accord de Mame Bousso.
+  3. Projet importé dans Vercel (plan gratuit Hobby, réglages Next.js par défaut), avec les deux variables d'environnement publiques (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`). Intégration Supabase de Vercel volontairement refusée : elle aurait ajouté la clé secrète `service_role`.
+  4. Adresse renommée de `portfolio-alpha-rose-…vercel.app` en `mamebousso.vercel.app` (l'ancienne redirige vers la nouvelle).
+  5. Supabase (Authentication › URL Configuration) : « Site URL » passée de `http://localhost:3000` à l'adresse Vercel.
+- **Problèmes rencontrés :** l'IA n'a pas le droit de saisir une clé dans un site → valeurs copiées dans le presse-papiers sans être affichées, collées par Mame Bousso, puis presse-papiers vidé. Vercel a demandé une vérification d'identité par code e-mail, faite par Mame Bousso, comme les connexions à Vercel, GitHub et Supabase.
+- **Prompt amélioré :**
+  > Lis les règles. Étape 15 : vérifie que la compilation réussit et que rien de secret ou personnel ne part sur GitHub, puis guide-moi pour envoyer le code, importer le projet dans Vercel avec les seules variables publiques de Supabase, donner une adresse lisible au site et mettre à jour l'adresse du site dans Supabase Auth. Je fais moi-même les connexions et la saisie des clés. Vérifie ensuite le site en ligne.
+- **Vérification :** en ligne, pages FR, EN, Parcours, 404 et redirection de l'Admin correctes ; 6 en-têtes de sécurité présents ; aucune erreur dans la console ; connexion à l'Admin réussie par Mame Bousso ; bilan de sécurité de l'Admin entièrement « Conforme » en production.
+- **Commit :** `docs: journal étape 15 (mise en ligne Vercel)`
+
 ---
 
 ## Sélection finale
