@@ -98,7 +98,12 @@
       "inconnue": "Une erreur est survenue. Réessayez plus tard.",
       "typePhoto": "Format non accepté : choisissez une image JPG, PNG ou WebP.",
       "poidsPhoto": "Image trop lourde : 2 Mo maximum.",
-      "photoVide": "Choisissez d'abord une photo."
+      "photoVide": "Choisissez d'abord une photo.",
+      "imageVide": "Ajoutez une image, ou retirez cet élément.",
+      "lienHttps": "Indiquez une adresse complète qui commence par https://",
+      "annee": "Indiquez une année sur 4 chiffres (ex. 2025).",
+      "slug": "Seulement des lettres minuscules sans accent, des chiffres et des tirets (ex. mon-projet).",
+      "slugPris": "Cette adresse est déjà utilisée par un autre projet."
     }
   },
   "profil": {
@@ -254,6 +259,108 @@
       "element": "Outil",
       "nom": "Nom de l'outil",
       "ajouter": "Ajouter un outil"
+    }
+  },
+  "projets": {
+    "surTitre": "Contenu du site",
+    "introduction": "Ajoutez, modifiez, masquez ou réordonnez vos projets. Un projet masqué n'apparaît nulle part sur le site, même avec son adresse.",
+    "titres": {
+      "titre": "Titres de la section",
+      "surTitre": "Petit titre au-dessus",
+      "titreDebut": "Début du grand titre",
+      "titreMotCle": "Mot surligné en orange",
+      "introduction": "Phrase d'introduction"
+    },
+    "liste": {
+      "titre": "Vos projets",
+      "aide": "L'ordre ci-dessous est celui du site. Les changements de cette liste sont enregistrés tout de suite.",
+      "ajouter": "Ajouter un projet",
+      "aucun": "Aucun projet pour le moment.",
+      "publie": "Publié",
+      "masque": "Masqué",
+      "publier": "Publier",
+      "masquer": "Masquer",
+      "modifier": "Modifier",
+      "voir": "Voir sur le site",
+      "supprimer": "Supprimer",
+      "monter": "Monter",
+      "descendre": "Descendre",
+      "sansImage": "Pas d'image",
+      "erreur": "L'action n'a pas pu être faite. Réessayez.",
+      "confirmation": {
+        "titre": "Supprimer ce projet ?",
+        "texte": "« {titre} » sera supprimé définitivement, avec sa galerie. Cette action ne peut pas être annulée. Pour le retirer du site sans le perdre, utilisez plutôt « Masquer ».",
+        "annuler": "Annuler",
+        "confirmer": "Oui, supprimer"
+      }
+    },
+    "fiche": {
+      "nouveau": "Nouveau projet",
+      "retour": "Retour à la liste des projets",
+      "cree": "Projet créé. Vous pouvez continuer à le compléter.",
+      "introduction": "Les textes de la carte du projet et de sa page de détail. Les champs « facultatif » peuvent rester vides.",
+      "facultatif": "facultatif",
+      "publication": {
+        "titre": "Publication",
+        "publie": "Publier ce projet sur le site",
+        "aide": "Décoché : le projet est masqué. Il reste ici, mais n'apparaît nulle part sur le site."
+      },
+      "identite": {
+        "titre": "Carte du projet",
+        "titreProjet": "Titre du projet",
+        "categorie": "Catégorie (facultatif)",
+        "description": "Description courte",
+        "aideDescription": "Affichée sur la carte du projet, en page d'accueil.",
+        "annee": "Année (facultatif)",
+        "slug": "Adresse de la page",
+        "aideSlug": "Fin de l'adresse : /fr/projets/…  Lettres minuscules, chiffres et tirets. Si vous la changez, l'ancienne adresse ne marchera plus.",
+        "proposer": "Proposer depuis le titre"
+      },
+      "detail": {
+        "titre": "Page de détail",
+        "role": "Mon rôle (facultatif)",
+        "contexte": "Contexte (facultatif)",
+        "resultat": "Résultat (facultatif)",
+        "etapes": "Étapes du projet",
+        "etape": "Étape",
+        "texteEtape": "Texte de l'étape",
+        "ajouterEtape": "Ajouter une étape"
+      },
+      "technologies": {
+        "titre": "Technologies et outils",
+        "element": "Technologie",
+        "nom": "Nom",
+        "ajouter": "Ajouter une technologie"
+      },
+      "liens": {
+        "titre": "Liens (facultatif)",
+        "demo": "Lien de la démo",
+        "code": "Lien du code",
+        "aide": "Adresse complète, qui commence par https://"
+      },
+      "couverture": {
+        "titre": "Image de couverture",
+        "aide": "Affichée sur la carte et en haut de la page du projet.",
+        "alt": "Description de l'image (pour les personnes malvoyantes)"
+      },
+      "galerie": {
+        "titre": "Galerie de photos",
+        "aide": "Photos affichées sur la page du projet, après la couverture.",
+        "element": "Photo",
+        "alt": "Description de la photo",
+        "ajouter": "Ajouter une photo"
+      },
+      "image": {
+        "actuelle": "Image actuelle",
+        "aucune": "Aucune image.",
+        "choisir": "Choisir une image",
+        "changer": "Remplacer l'image",
+        "retirer": "Retirer l'image",
+        "aide": "JPG, PNG ou WebP, 2 Mo maximum. Convertie en WebP et allégée (moins de 300 Ko), puis envoyée tout de suite. Elle apparaîtra sur le site après « Enregistrer ».",
+        "preparation": "Préparation de l'image…",
+        "envoi": "Envoi de l'image…",
+        "envoyee": "Image envoyée. Pensez à enregistrer."
+      }
     }
   },
   "enConstruction": {

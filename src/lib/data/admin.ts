@@ -1,5 +1,6 @@
 import { exigerAdministratrice } from "@/lib/auth-admin";
 import { clientServeur } from "@/lib/supabase/serveur";
+import { urlImage } from "@/lib/supabase/public";
 
 // Lectures réservées à l'Admin. Elles passent par la session de l'administratrice :
 // les règles RLS lui donnent accès à tout (messages, projets masqués…).
@@ -137,6 +138,108 @@ export async function lireCompetencesAdmin() {
 }
 
 export type DonneesCompetencesAdmin = Awaited<ReturnType<typeof lireCompetencesAdmin>>;
+
+/** Liste des projets (publiés ET masqués : l'administratrice voit tout) et titres de la section. */
+export async function lireProjetsAdmin() {
+  await exigerAdministratrice();
+  const client = await clientServeur();
+  const [projets, textes] = await Promise.all([
+    client
+      .from("projets")
+      .select("id, slug, titre_fr, categorie_fr, annee, publie, image_couverture_url, alt_couverture_fr")
+      .order("ordre"),
+    client.from("textes_sections").select("cle, texte_fr, texte_en").like("cle", "projets.%"),
+  ]);
+  if (projets.error) throw new Error("Projets introuvables");
+
+  const titre = (nom: string) => {
+    const t = textes.data?.find((x) => x.cle === `projets.${nom}`);
+    return { fr: t?.texte_fr ?? "", en: t?.texte_en ?? "" };
+  };
+  return {
+    titres: {
+      sur_titre: titre("sur_titre"),
+      titre_debut: titre("titre_debut"),
+      titre_mot_cle: titre("titre_mot_cle"),
+      introduction: titre("introduction"),
+    },
+    projets: projets.data.map((p) => ({
+      id: p.id as number,
+      slug: p.slug as string,
+      titre: p.titre_fr as string,
+      categorie: p.categorie_fr as string,
+      annee: p.annee as string | null,
+      publie: p.publie as boolean,
+      image: urlImage(p.image_couverture_url),
+      alt: p.alt_couverture_fr as string,
+    })),
+  };
+}
+
+export type DonneesProjetsAdmin = Awaited<ReturnType<typeof lireProjetsAdmin>>;
+
+const deux = (fr: string | null, en: string | null) => ({ fr: fr ?? "", en: en ?? "" });
+const parIndex = (fr: string[], en: string[]) =>
+  Array.from({ length: Math.max(fr.length, en.length) }, (_, i) => ({ cle: String(i + 1), valeurs: deux(fr[i] ?? "", en[i] ?? "") }));
+
+/** Fiche complète d'un projet (null si l'identifiant n'existe pas). Sans identifiant : fiche vide (nouveau projet). */
+export async function lireProjetAdmin(id: number | null) {
+  await exigerAdministratrice();
+  if (id === null) {
+    return {
+      id: null,
+      slug: "",
+      publie: false,
+      annee: "",
+      lien_demo: "",
+      lien_code: "",
+      couverture: "",
+      textes: {
+        titre: deux("", ""),
+        categorie: deux("", ""),
+        description_courte: deux("", ""),
+        role: deux("", ""),
+        contexte: deux("", ""),
+        resultat: deux("", ""),
+        alt_couverture: deux("", ""),
+      },
+      etapes: [] as { cle: string; valeurs: { fr: string; en: string } }[],
+      technologies: [] as { cle: string; valeurs: { fr: string; en: string } }[],
+      images: [] as { cle: string; url: string; alt: { fr: string; en: string } }[],
+    };
+  }
+
+  const client = await clientServeur();
+  const { data: p, error } = await client.from("projets").select("*, images_projets(*)").eq("id", id).maybeSingle();
+  if (error) throw new Error("Projet illisible");
+  if (!p) return null;
+
+  return {
+    id: p.id as number,
+    slug: p.slug as string,
+    publie: p.publie as boolean,
+    annee: (p.annee as string | null) ?? "",
+    lien_demo: (p.lien_demo as string | null) ?? "",
+    lien_code: (p.lien_code as string | null) ?? "",
+    couverture: (p.image_couverture_url as string | null) ?? "",
+    textes: {
+      titre: deux(p.titre_fr, p.titre_en),
+      categorie: deux(p.categorie_fr, p.categorie_en),
+      description_courte: deux(p.description_courte_fr, p.description_courte_en),
+      role: deux(p.role_fr, p.role_en),
+      contexte: deux(p.contexte_fr, p.contexte_en),
+      resultat: deux(p.resultat_fr, p.resultat_en),
+      alt_couverture: deux(p.alt_couverture_fr, p.alt_couverture_en),
+    },
+    etapes: parIndex(p.etapes_fr, p.etapes_en),
+    technologies: parIndex(p.technologies_fr, p.technologies_en),
+    images: (p.images_projets as { id: number; url: string; alt_fr: string; alt_en: string; ordre: number }[])
+      .sort((a, b) => a.ordre - b.ordre)
+      .map((i) => ({ cle: String(i.id), url: i.url, alt: deux(i.alt_fr, i.alt_en) })),
+  };
+}
+
+export type DonneesProjetAdmin = NonNullable<Awaited<ReturnType<typeof lireProjetAdmin>>>;
 
 export type ApercuMessage = { id: string; nom: string; email: string; message: string; lu: boolean; creeLe: string };
 

@@ -436,6 +436,21 @@
 - **Vérification :** enregistrement sans changement → site identique ; compétence « Kanban » ajoutée et montée en tête de la catégorie 2, outil « Notion » et nouvelle catégorie ajoutés → visibles aussitôt sur `/fr`, sans doublon au 2e enregistrement ; tout retiré (boîte de confirmation) → site public identique à l'état de départ ; compétence vide → « Ce champ est obligatoire. » ; module « À propos » toujours fonctionnel ; `tsc`, lint et build réussis.
 - **Commit :** `feat: module Admin Compétences`
 
+### Étape 12 — Module Admin « Projets » (avec envoi d'images)
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > oui projet
+- **Résultat obtenu :**
+  1. Page liste `/admin/projets` : tous les projets (publiés et masqués) avec vignette, état, et actions immédiates : publier/masquer, monter/descendre, supprimer (confirmation qui propose plutôt « Masquer »), modifier, voir sur le site. Titres de la section modifiables.
+  2. Fiche `/admin/projets/nouveau` et `/admin/projets/[id]` : publication, titre, catégorie, description courte, adresse de la page (bouton « Proposer depuis le titre », adresse unique vérifiée), année, rôle, contexte, étapes, résultat, technologies, liens (https obligatoire), image de couverture et galerie de photos avec descriptions. Après une création, la fiche du nouveau projet s'ouvre (« Projet créé »).
+  3. Images : chaque image est convertie en WebP < 300 Ko dans le navigateur puis envoyée **seule** dès qu'elle est choisie (un projet complet dépasserait la limite de 1 Mo d'un envoi) ; le serveur vérifie son vrai format (`src/lib/images-serveur.ts`) et lui donne un nom unique.
+  4. Site public à jour à chaque action (`updateTag`) ; un projet masqué renvoie une 404.
+- **Problèmes rencontrés :** (1) le focus clavier se perdait pendant une action de la liste (bouton désactivé) → boutons laissés actifs, 2e clic ignoré, focus rendu après la mise à jour ; (2) vignette vide trop grande sur mobile → cachée sur petit écran ; (3) le formatage automatique avait modifié la mise en page de code existant → remis à l'identique.
+- **Prompt amélioré :**
+  > Lis les règles. Crée le module Admin « Projets » : liste (publier/masquer, réordonner, supprimer avec confirmation, ajouter) et fiche projet complète FR/EN (adresse unique, liens https, étapes, technologies), image de couverture + galerie avec descriptions, images converties en WebP < 300 Ko et vérifiées côté serveur. Un projet masqué ne doit jamais être visible. Un seul module.
+- **Vérification :** projet 3 masqué → absent du site et page 404, puis republié ; projet 3 monté puis redescendu → ordre du site suivi ; nouveau projet : champs vides refusés, lien `http://` refusé, adresse déjà prise refusée, couverture + photo envoyées en WebP, créé masqué (404) puis publié (page complète avec images, étape et lien), puis supprimé (confirmation) → disparu ; les 3 vrais projets réenregistrés sans changement → pages identiques ; `tsc`, lint et build réussis.
+- **Commit :** `feat: module Admin Projets`
+
 ---
 
 ## Sélection finale
