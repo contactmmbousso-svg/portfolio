@@ -358,6 +358,22 @@
 - **Vérification :** une modification du texte « Voir mes projets » dans la base apparaît sur le site sans toucher au code (puis remise à l'identique) ; un message de test arrive bien dans `messages` (non lu) ; pages FR/EN, parcours, détail projet et 404 correctes ; `tsc`, lint et build réussis.
 - **Commit :** `feat: site public branché sur Supabase`
 
+### Étape 10 — Créer l'authentification
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > oui etape 10
+- **Résultat obtenu :**
+  1. `src/proxy.ts` : toute adresse `/admin` (sauf `/admin/login`) renvoie vers la connexion si personne n'est connecté ; la session est rafraîchie au passage (`src/lib/supabase/session-proxy.ts`, jeton vérifié par `getClaims()`).
+  2. Double vérification côté serveur (`src/lib/auth-admin.ts`) : jeton valide **et** compte présent dans la table `administratrice` (fonction `est_admin()`), dans le layout `admin/(protege)` et dans chaque page.
+  3. Page `/admin/login` : e-mail + mot de passe (afficher/masquer), validation zod navigateur + serveur, message d'erreur identique que le compte existe ou non, 5 essais ratés max par 15 min ; un compte connecté mais non administrateur est déconnecté aussitôt.
+  4. Page `/admin` provisoire (« Bienvenue », adresse connectée, bouton « Se déconnecter ») ; le tableau de bord arrive à l'étape 11. Admin non indexé par Google ; textes dans `src/i18n/dictionnaires/admin.json`.
+  5. Supabase : un seul compte (créé par Mame Bousso, mot de passe connu d'elle seule), relié à la table `administratrice` ; inscriptions publiques désactivées.
+- **Problèmes rencontrés :** (1) l'Admin a sa propre racine (pas de langue dans l'adresse) → `langueCourante()` accepte une langue absente ; (2) risque de boucle de redirection entre le proxy et la page de connexion → c'est la page de connexion (et non le proxy) qui renvoie une administratrice déjà connectée vers `/admin`.
+- **Prompt amélioré :**
+  > Lis les règles. Crée l'authentification Supabase de l'unique administratrice : page /admin/login (zod navigateur + serveur, erreurs génériques, limite d'essais), protection de toutes les routes /admin par proxy.ts puis revérification serveur (session + est_admin()), déconnexion. Guide-moi pour créer le compte (je choisis le mot de passe) et fermer les inscriptions.
+- **Vérification :** connexion puis déconnexion testées par Mame Bousso avec son compte (« Ça marche ») ; sans connexion, `/admin`, `/admin/messages` et toute adresse `/admin/...` renvoient vers `/admin/login` ; mauvais identifiants → « Adresse e-mail ou mot de passe incorrect. » ; tentative d'inscription publique refusée par Supabase (« Signups not allowed ») ; site public inchangé ; `tsc`, lint et build réussis.
+- **Commit :** `feat: authentification de l'administratrice`
+
 ---
 
 ## Sélection finale

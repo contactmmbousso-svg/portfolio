@@ -1,0 +1,31 @@
+{
+  "titreOnglet": "Administration — Mame Bousso",
+  "connexion": {
+    "titreOnglet": "Connexion — Administration",
+    "surTitre": "Espace administration",
+    "titre": "Connexion",
+    "introduction": "Connectez-vous pour modifier le contenu du portfolio.",
+    "email": "Adresse e-mail",
+    "motDePasse": "Mot de passe",
+    "afficherMotDePasse": "Afficher le mot de passe",
+    "masquerMotDePasse": "Masquer le mot de passe",
+    "bouton": "Se connecter",
+    "enCours": "Connexion…",
+    "retourSite": "Retour au site",
+    "erreurs": {
+      "emailInvalide": "Indiquez une adresse e-mail valide.",
+      "motDePasseVide": "Indiquez votre mot de passe.",
+      "identifiants": "Adresse e-mail ou mot de passe incorrect.",
+      "tropDEssais": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "inconnue": "Une erreur est survenue. Réessayez plus tard."
+    }
+  },
+  "accueil": {
+    "surTitre": "Espace administration",
+    "titre": "Bienvenue",
+    "connecteeEn": "Connectée en tant que",
+    "texte": "Vous êtes bien connectée. Le tableau de bord et les modules de modification arrivent aux étapes suivantes.",
+    "voirSite": "Voir le site",
+    "deconnexion": "Se déconnecter"
+  }
+}

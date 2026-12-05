@@ -14,7 +14,8 @@ export type Dictionnaire = Awaited<ReturnType<(typeof dictionnaires)["fr"]>>;
 /** Langue de la page en cours, lue dans l'adresse (/fr/... ou /en/...). */
 export async function langueCourante(): Promise<Langue> {
   const valeur = await lang();
-  if (!estLangue(valeur)) notFound();
+  // (valeur absente dans l'espace Admin, qui n'a pas de langue dans son adresse)
+  if (!valeur || !estLangue(valeur)) notFound();
   return valeur;
 }
 
