@@ -26,6 +26,25 @@
     "demo": "View demo",
     "code": "View code",
     "details": "View project",
-    "technologies": "Methods and tools"
+    "technologies": "Methods and tools",
+    "tousLesProjets": "All projects",
+    "annee": "Year",
+    "role": "My role",
+    "contexte": "The context",
+    "etapes": "What I did",
+    "resultat": "The result",
+    "galerie": "In pictures",
+    "projetSuivant": "Next project",
+    "fil": "Breadcrumb",
+    "accueil": "Home",
+    "appelBouton": "Contact me"
+  },
+  "introuvable": {
+    "titrePage": "Page not found",
+    "code": "Error 404",
+    "titre": "This page isn't showing.",
+    "texte": "The address may be wrong, or the page has moved. Don't worry: here's how to pick up the thread.",
+    "accueil": "Back to home",
+    "projets": "See my projects"
   }
 }

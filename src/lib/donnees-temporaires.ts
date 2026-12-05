@@ -188,7 +188,9 @@ export const competencesTemporaires = {
 
 // Projets (section 4) — les 3 projets de CADRAGE.md. Future table `projets`.
 // Images provisoires (public/temporaire, jamais sur GitHub) : pas de visage reconnaissable
-// à part celui de Mame Bousso (règle n°7). IKIGAÏ Market : pas encore d'image.
+// à part celui de Mame Bousso (règle n°7). IKIGAÏ Market : pas encore d'image de carte.
+// Page de détail (/[langue]/projets/[slug]) : année, rôle, contexte, étapes, résultat, galerie, liens.
+// Une valeur à null = information pas encore connue : le bloc n'est pas affiché.
 export const projetsTemporaires = {
   fr: {
     surTitre: "Projets",
@@ -206,6 +208,10 @@ export const projetsTemporaires = {
     {
       slug: "ikigai-market",
       image: undefined,
+      annee: "2025",
+      lienDemo: null,
+      lienCode: null,
+      galerie: ["/temporaire/projets/ikigai-market.webp", "/temporaire/projets/ikigai-market-2.webp"],
       fr: {
         titre: "IKIGAÏ Market",
         categorie: "Gestion de projet",
@@ -213,6 +219,21 @@ export const projetsTemporaires = {
           "Projet fil rouge à Sonatel Academy, mené en Scrumban : des besoins et de l'étude de marché jusqu'au site web et à la communication.",
         technologies: ["Scrumban", "Trello", "Business Model Canvas", "Figma"],
         altImage: "",
+        role: "Pilote du projet",
+        contexte:
+          "Le projet fil rouge de ma formation à Sonatel Academy (Orange Digital Center) : faire naître IKIGAÏ Market, de l'idée jusqu'au site web, en équipe et avec une méthode agile.",
+        etapes: [
+          "Recueillir les besoins et les transformer en user stories dans un backlog sur Trello",
+          "Mener l'étude de marché et construire le Business Model Canvas",
+          "Créer l'identité visuelle de la marque",
+          "Concevoir le parcours et les maquettes (UX/UI) sur Figma",
+          "Organiser les sprints jusqu'au site web, puis préparer la communication",
+        ],
+        resultat: "Un projet mené de bout en bout, présenté lors de ma soutenance finale à l'Orange Digital Center.",
+        altGalerie: [
+          "Écran montrant des sweats à capuche aux couleurs d'IKIGAÏ Market, avec le logo en forme de chariot",
+          "Mame Bousso présente la diapositive « Gestion de projet » et le tableau Scrumban d'IKIGAÏ Market",
+        ],
       },
       en: {
         titre: "IKIGAÏ Market",
@@ -221,11 +242,31 @@ export const projetsTemporaires = {
           "Capstone project at Sonatel Academy, run with Scrumban: from needs and market research to the website and communication.",
         technologies: ["Scrumban", "Trello", "Business Model Canvas", "Figma"],
         altImage: "",
+        role: "Project lead",
+        contexte:
+          "The capstone project of my training at Sonatel Academy (Orange Digital Center): bringing IKIGAÏ Market to life, from the idea to the website, as a team and with an agile method.",
+        etapes: [
+          "Gather the needs and turn them into user stories in a Trello backlog",
+          "Run the market research and build the Business Model Canvas",
+          "Create the brand's visual identity",
+          "Design the user journey and mock-ups (UX/UI) in Figma",
+          "Organise the sprints up to the website, then prepare the communication",
+        ],
+        resultat: "A project carried through end to end, presented at my final defence at the Orange Digital Center.",
+        altGalerie: [
+          "Screen showing hoodies in IKIGAÏ Market colours, with the shopping-cart logo",
+          "Mame Bousso presenting the “Project management” slide and IKIGAÏ Market's Scrumban board",
+        ],
       },
     },
     {
       slug: "hackathon-adepme",
       image: "/temporaire/projets/hackathon-adepme.webp",
+      annee: "2025",
+      lienDemo: null,
+      lienCode: null,
+      // Pas d'autre photo : toutes montrent d'autres personnes reconnaissables (règle n°7)
+      galerie: [],
       fr: {
         titre: "Hackathon Challenge ADEPME",
         categorie: "Travail d'équipe · 2e prix",
@@ -233,6 +274,16 @@ export const projetsTemporaires = {
           "2e prix (1 000 000 F CFA) avec Belladone, une équipe de 6 femmes devenue depuis une agence de communication digitale.",
         technologies: ["Charte graphique", "Brand guidelines", "Landing page", "Pitch"],
         altImage: "Écran présentant la charte graphique proposée pour l'ADEPME : logo, couleurs et police",
+        role: "Membre de l'équipe Belladone",
+        contexte:
+          "Le 11 septembre 2025, le Hackathon Challenge ADEPME : une compétition en temps limité où chaque équipe défend sa proposition devant un jury. Avec Belladone, une équipe de 6 femmes, nous relevons le défi.",
+        etapes: [
+          "Construire la charte graphique et les brand guidelines",
+          "Réaliser la landing page",
+          "Préparer et présenter le pitch devant le jury",
+        ],
+        resultat: "2e prix, soit 1 000 000 F CFA. Après le hackathon, Belladone est devenue une agence de communication digitale.",
+        altGalerie: [],
       },
       en: {
         titre: "ADEPME Hackathon Challenge",
@@ -241,11 +292,21 @@ export const projetsTemporaires = {
           "2nd prize (1,000,000 F CFA) with Belladone, a team of 6 women that has since become a digital communication agency.",
         technologies: ["Visual identity", "Brand guidelines", "Landing page", "Pitch"],
         altImage: "Screen showing the visual identity proposed for ADEPME: logo, colours and font",
+        role: "Member of the Belladone team",
+        contexte:
+          "On 11 September 2025, the ADEPME Hackathon Challenge: a time-limited competition where each team defends its proposal in front of a jury. With Belladone, a team of 6 women, we took on the challenge.",
+        etapes: ["Build the visual identity and brand guidelines", "Create the landing page", "Prepare and deliver the pitch to the jury"],
+        resultat: "2nd prize, i.e. 1,000,000 F CFA. After the hackathon, Belladone became a digital communication agency.",
+        altGalerie: [],
       },
     },
     {
       slug: "atelier-branding",
       image: "/temporaire/projets/atelier-branding.webp",
+      annee: "2026",
+      lienDemo: null,
+      lienCode: null,
+      galerie: ["/temporaire/projets/atelier-branding-2.webp", "/temporaire/projets/atelier-branding-3.webp"],
       fr: {
         titre: "Atelier « Branding et identité de marque »",
         categorie: "Formation",
@@ -253,6 +314,19 @@ export const projetsTemporaires = {
           "Une journée de formation pour des entrepreneurs et des PME/PMI, dont le module « Connaître sa cible ».",
         technologies: ["Branding", "Pédagogie", "Prise de parole"],
         altImage: "Mame Bousso Thioune animant l'atelier, devant la diapositive « Connaître sa cible »",
+        role: "Coach formatrice",
+        contexte:
+          "Une journée de formation sur le branding et l'identité de marque, pour des entrepreneurs et des PME/PMI qui veulent mieux se faire connaître.",
+        etapes: [
+          "Préparer le contenu et les supports de présentation de la journée",
+          "Animer le module « Connaître sa cible » : ce qu'est une cible et pourquoi la définir",
+          "Transmettre des repères simples, utilisables tout de suite par chaque entreprise",
+        ],
+        resultat: null,
+        altGalerie: [
+          "Mame Bousso, debout, explique un point de l'atelier aux participants",
+          "Mame Bousso, assise devant l'écran, présente le module « Connaître sa cible »",
+        ],
       },
       en: {
         titre: "“Branding and brand identity” workshop",
@@ -261,6 +335,19 @@ export const projetsTemporaires = {
           "A one-day training for entrepreneurs and SMEs, including the “Know your target audience” module.",
         technologies: ["Branding", "Teaching", "Public speaking"],
         altImage: "Mame Bousso Thioune leading the workshop, in front of the “Know your target audience” slide",
+        role: "Coach and trainer",
+        contexte:
+          "A one-day training on branding and brand identity, for entrepreneurs and SMEs who want to make themselves better known.",
+        etapes: [
+          "Prepare the content and slides for the day",
+          "Lead the “Know your target audience” module: what a target is and why to define it",
+          "Share simple guidelines that each business can use right away",
+        ],
+        resultat: null,
+        altGalerie: [
+          "Mame Bousso, standing, explains a point of the workshop to the participants",
+          "Mame Bousso, seated in front of the screen, presents the “Know your target audience” module",
+        ],
       },
     },
   ],

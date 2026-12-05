@@ -300,6 +300,25 @@
 - **Vérification :** formulaire vide (3 erreurs, curseur sur « Nom »), e-mail invalide, envoi trop rapide refusé, envoi valide accepté, 4e envoi en 10 minutes refusé, champ piège rempli → faux succès ; ordinateur, mobile (375 px, pas de défilement horizontal), anglais et mode sombre.
 - **Commit :** `feat: section Contact avec formulaire validé et anti-spam`
 
+### Étape 7 — Page détail projet et page 404
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Oui, étape 7
+- **Résultat obtenu :**
+  1. Page de détail `/[langue]/projets/[slug]` pour les 3 projets : fil d'Ariane, catégorie, titre, résumé, fiche « Année / Mon rôle », grande image, « Le contexte », « Ce que j'ai fait » (étapes numérotées), « Le résultat » (carte orange), colonne « Méthodes et outils » + bouton « Me contacter », galerie, lien « Tous les projets » et « Projet suivant ». FR et EN.
+  2. Textes écrits **uniquement à partir des faits connus** (CADRAGE.md et parcours validé). Une information inconnue vaut `null` et son bloc n'est pas affiché (ex. résultat de l'atelier, liens démo/code).
+  3. Galerie (règle n°7) : IKIGAÏ Market (sweats à la marque, présentation « Gestion de projet ») ; atelier (2 photos où Mame Bousso est seule) ; hackathon sans galerie, car toutes les autres photos montrent d'autres personnes reconnaissables.
+  4. Page 404 personnalisée et bilingue (`src/app/[lang]/not-found.tsx`) : « Cette page n'est pas à l'affiche. », clin d'œil au cinéma, boutons « Retour à l'accueil » et « Voir mes projets ». Une page « attrape-tout » (`[...introuvable]`) l'affiche pour toute adresse inconnue.
+  5. Projet inconnu ou adresse inconnue → vrai code 404 (important pour Google).
+- **Problèmes rencontrés :**
+  1. Next.js 16 signalait que la page lisait l'adresse (`params`) en dehors d'un `<Suspense>` → `export const instant = false` : les 3 projets sont préparés à l'avance de toute façon, et une adresse inconnue renvoie bien un code 404.
+  2. Le titre de l'onglet de la page 404 revenait au titre général après le chargement → titre écrit directement dans la page avec une balise `<title>`.
+- **Prompt amélioré :**
+  > Lis les règles et la doc Next.js 16. Crée la page détail projet `/[langue]/projets/[slug]` (generateStaticParams, generateMetadata, notFound pour un slug inconnu) avec contexte, rôle, étapes, résultat, outils, galerie et liens, à partir des seuls faits de CADRAGE.md (null si inconnu, bloc masqué). Ajoute une 404 bilingue et une route attrape-tout. Photos : une seule personne visible.
+- **Résultat final :** `lint`, `tsc` et `build` sans erreur.
+- **Vérification :** les 3 projets en FR et EN (code 200), `/fr/projets/inconnu` et `/en/nimporte/quoi` → 404 personnalisée (code 404, bon titre d'onglet), ordinateur, mobile (375 px, pas de défilement horizontal), mode sombre.
+- **Commit :** `feat: page détail projet et page 404 bilingue`
+
 ---
 
 ## Sélection finale

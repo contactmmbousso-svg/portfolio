@@ -26,6 +26,25 @@
     "demo": "Voir la démo",
     "code": "Voir le code",
     "details": "Voir le projet",
-    "technologies": "Méthodes et outils"
+    "technologies": "Méthodes et outils",
+    "tousLesProjets": "Tous les projets",
+    "annee": "Année",
+    "role": "Mon rôle",
+    "contexte": "Le contexte",
+    "etapes": "Ce que j'ai fait",
+    "resultat": "Le résultat",
+    "galerie": "En images",
+    "projetSuivant": "Projet suivant",
+    "fil": "Fil d'Ariane",
+    "accueil": "Accueil",
+    "appelBouton": "Me contacter"
+  },
+  "introuvable": {
+    "titrePage": "Page introuvable",
+    "code": "Erreur 404",
+    "titre": "Cette page n'est pas à l'affiche.",
+    "texte": "L'adresse est peut-être incorrecte, ou la page a été déplacée. Pas de panique : voici de quoi reprendre le fil.",
+    "accueil": "Retour à l'accueil",
+    "projets": "Voir mes projets"
   }
 }
