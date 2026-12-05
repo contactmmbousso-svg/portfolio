@@ -409,6 +409,43 @@ export async function lireApparenceAdmin() {
 
 export type DonneesApparenceAdmin = Awaited<ReturnType<typeof lireApparenceAdmin>>;
 
+export const MESSAGES_PAR_PAGE = 20;
+
+/** Module « Messages » : une page de messages (du plus récent au plus ancien), tous ou seulement les non lus.
+ *  Si la page demandée n'existe pas (ex. après avoir supprimé le dernier message de la dernière page), on montre la dernière. */
+export async function lireMessagesAdmin({ nonLusSeulement, page }: { nonLusSeulement: boolean; page: number }) {
+  await exigerAdministratrice();
+  const client = await clientServeur();
+  const [total, nonLus] = await Promise.all([
+    client.from("messages").select("id", { count: "exact", head: true }),
+    client.from("messages").select("id", { count: "exact", head: true }).eq("lu", false),
+  ]);
+  if (total.error || nonLus.error) throw new Error("Messages introuvables");
+  const nombre = (nonLusSeulement ? nonLus.count : total.count) ?? 0;
+  const pages = Math.max(1, Math.ceil(nombre / MESSAGES_PAR_PAGE));
+  const pageAffichee = Math.min(page, pages);
+
+  const debut = (pageAffichee - 1) * MESSAGES_PAR_PAGE;
+  let requete = client
+    .from("messages")
+    .select("id, nom, email, message, lu, cree_le")
+    .order("cree_le", { ascending: false })
+    .range(debut, debut + MESSAGES_PAR_PAGE - 1);
+  if (nonLusSeulement) requete = requete.eq("lu", false);
+  const liste = await requete;
+  if (liste.error) throw new Error("Messages introuvables");
+
+  return {
+    messages: liste.data.map(
+      (m): ApercuMessage => ({ id: String(m.id), nom: m.nom, email: m.email, message: m.message, lu: m.lu, creeLe: m.cree_le }),
+    ),
+    page: pageAffichee,
+    pages,
+    total: total.count ?? 0,
+    nonLus: nonLus.count ?? 0,
+  };
+}
+
 /** Module « SEO » : titre, description (FR/EN) et image de partage. */
 export async function lireSeoAdmin() {
   await exigerAdministratrice();

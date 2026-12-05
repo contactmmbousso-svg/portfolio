@@ -32,7 +32,7 @@ export type ModuleAdmin = {
 // Ordre = ordre du menu. Les adresses suivent REGLES_PROJET.md (section 2).
 export const MODULES: ModuleAdmin[] = [
   { cle: "accueil", href: "/admin", icone: LayoutDashboard, groupe: "principal", pret: true },
-  { cle: "messages", href: "/admin/messages", icone: Inbox, groupe: "principal", pret: false },
+  { cle: "messages", href: "/admin/messages", icone: Inbox, groupe: "principal", pret: true },
   { cle: "profil", href: "/admin/profil", icone: UserRound, groupe: "contenu", pret: true },
   { cle: "a-propos", href: "/admin/a-propos", icone: Info, groupe: "contenu", pret: true },
   { cle: "competences", href: "/admin/competences", icone: Sparkles, groupe: "contenu", pret: true },

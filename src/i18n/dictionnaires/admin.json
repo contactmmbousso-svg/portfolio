@@ -721,6 +721,39 @@
       "sansImage": "Pas d'image de partage"
     }
   },
+  "boiteMessages": {
+    "surTitre": "Boîte de réception",
+    "introduction": "Les messages envoyés par le formulaire de contact du site, du plus récent au plus ancien. Ils ne sont visibles que par vous.",
+    "filtres": {
+      "nom": "Afficher",
+      "tous": "Tous ({n})",
+      "nonLus": "Non lus ({n})"
+    },
+    "toutMarquerLu": "Tout marquer comme lu",
+    "aucun": "Aucun message pour le moment. Ils arriveront ici dès qu'un visiteur utilisera le formulaire de contact.",
+    "aucunNonLu": "Aucun message non lu : vous êtes à jour.",
+    "nouveau": "Nouveau",
+    "recuLe": "Reçu le",
+    "repondre": "Répondre par e-mail",
+    "objetReponse": "Votre message sur mon portfolio",
+    "marquerLu": "Marquer comme lu",
+    "marquerNonLu": "Marquer comme non lu",
+    "supprimer": "Supprimer",
+    "de": "de {nom}",
+    "erreur": "L'action n'a pas pu être faite. Réessayez dans un instant.",
+    "confirmation": {
+      "titre": "Supprimer ce message ?",
+      "texte": "Le message de {nom} sera supprimé définitivement. Cette action ne peut pas être annulée.",
+      "annuler": "Annuler",
+      "confirmer": "Oui, supprimer"
+    },
+    "pagination": {
+      "nom": "Pages des messages",
+      "precedente": "Page précédente",
+      "suivante": "Page suivante",
+      "page": "Page {page} sur {pages}"
+    }
+  },
   "enConstruction": {
     "surTitre": "Module à venir",
     "texte": "Ce module sera construit à l'étape 12 du projet. En attendant, son contenu reste modifiable directement dans Supabase.",

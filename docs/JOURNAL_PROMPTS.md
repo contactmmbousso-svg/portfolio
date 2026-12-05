@@ -545,6 +545,21 @@
 - **Vérification :** réenregistrement sans changement → balises `title`, `description`, `og:*`, `twitter:*` identiques (FR et EN) ; titre de 3 caractères et description vide refusés, conseil affiché au-delà de 155 caractères, aperçu mis à jour en direct ; titre modifié + image de partage → balises du site mises à jour (titre en français seulement, `og:image` en .jpg, grande carte) ; tout remis → balises identiques à l'état de départ ; `tsc`, lint et build réussis. Images de test laissées dans Storage : `images/partage/1796501269130-fbd0a29f.jpg`, `images/partage/1796501362211-237c8bdb.jpg`.
 - **Commit :** `feat: module Admin SEO`
 
+### Étape 12 — Module Admin « Messages »
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Yes, Messages
+- **Résultat obtenu :**
+  1. Page `/admin/messages` : les messages du formulaire de contact, du plus récent au plus ancien, avec nom, e-mail, date (heure de Dakar) et texte complet (retours à la ligne gardés, contenu affiché comme du texte, jamais interprété).
+  2. Filtres « Tous (n) » / « Non lus (n) », pastille « Nouveau », bouton « Tout marquer comme lu », bascule lu / non lu par message : le compteur du menu se met à jour aussitôt.
+  3. « Répondre par e-mail » ouvre la messagerie avec l'adresse et l'objet déjà remplis ; « Supprimer » demande toujours une confirmation (le focus démarre sur « Annuler »).
+  4. Pagination par 20 messages ; une page qui n'existe plus affiche la dernière page au lieu d'une erreur.
+- **Problèmes rencontrés :** une adresse avec un numéro de page trop grand (`?page=99`, ou après avoir supprimé le dernier message de la dernière page) faisait planter la page → on compte d'abord les messages, puis on ramène la page demandée à la dernière page existante.
+- **Prompt amélioré :**
+  > Lis les règles. Crée le module Admin « Messages » : liste des messages du formulaire de contact (récents en premier), filtre tous / non lus, lu / non lu, tout marquer comme lu, répondre par e-mail, suppression avec confirmation, pagination robuste. Chaque action revérifie l'administratrice. Un seul module.
+- **Vérification :** 2 messages de test envoyés par le formulaire public → visibles dans l'Admin (dates, retours à la ligne, compteurs, pastille du menu « 3 non lus ») ; marquer lu → compteurs et pastille mis à jour ; filtre « Non lus » ; suppression annulée → rien supprimé ; suppression confirmée → message retiré, focus sur le suivant ; « Tout marquer comme lu » → « vous êtes à jour » ; `?page=99` → dernière page ; aucun débordement sur mobile ; messages de test supprimés et ancien message remis en « non lu » (état de départ) ; `tsc`, lint et build réussis.
+- **Commit :** `feat: module Admin Messages`
+
 ---
 
 ## Sélection finale
