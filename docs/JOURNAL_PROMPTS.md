@@ -498,6 +498,21 @@
 - **Vérification :** fichier .txt refusé dans le navigateur ; faux PDF (texte renommé) refusé par le serveur et effacé de Storage ; PDF de test envoyé → lien visible dans le Hero et la section Contact (FR et EN), téléchargement `attachment; filename=CV-Mame-Bousso-THIOUNE.pdf` ; remplacement → ancien fichier effacé ; retrait (confirmation) → liens cachés, fichier effacé ; aucun fichier de test restant ; `tsc`, lint et build réussis.
 - **Commit :** `feat: module Admin CV et bouton de téléchargement`
 
+### Étape 12 — Module Admin « Textes des sections »
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Yes, Textes
+- **Décision (validée par la propriétaire) :** rendre modifiables **aussi** les textes de l'interface écrits dans le code (menu, pied de page, pages projet, page 404). Les fichiers `fr.json` / `en.json` restent la valeur par défaut ; une version modifiée dans l'Admin est enregistrée en base (clé `interface.<groupe>.<nom>`) et la remplace. Ainsi, tout ce qui est visible sur le site se modifie depuis l'Admin.
+- **Résultat obtenu :**
+  1. Page `/admin/textes` : 89 textes en FR/EN, rangés en 7 groupes avec un sommaire (formulaire de contact, ses messages d'erreur, salle de cinéma, menu, pied de page, projets, page 404), chacun avec un libellé clair et une aide.
+  2. `obtenirDictionnaire()` applique les textes modifiés sur le site (un seul changement, pas un par composant).
+  3. Un texte de l'interface remis à sa valeur d'origine est retiré de la base : le site reprend celle du code (aucune perte, et une future correction dans le code s'appliquera).
+- **Problèmes rencontrés :** la page 404 s'affiche pendant le chargement (streaming) : on ne peut pas la vérifier en lisant le HTML brut → vérification dans un vrai onglet.
+- **Prompt amélioré :**
+  > Lis les règles. Crée le module Admin « Textes des sections » : tous les petits textes FR/EN non modifiables ailleurs (formulaire de contact et ses erreurs, salle de cinéma), plus les textes de l'interface du code (menu, pied de page, projets, 404) avec le code comme valeur par défaut. Libellés clairs, groupes avec sommaire, validation navigateur + serveur, site à jour aussitôt. Un seul module.
+- **Vérification :** les 178 champs (89 textes × 2 langues) sont remplis ; réenregistrement sans changement → accueil, Parcours (FR/EN) et 404 identiques ; champ vide → erreur claire et curseur dessus ; menu « Projets » → « Réalisations » (menu et pied de page), bouton du formulaire, bouton du billet de cinéma et titre de la 404 modifiés → visibles aussitôt en français, anglais inchangé ; valeurs d'origine remises → site identique ; `tsc`, lint et build réussis.
+- **Commit :** `feat: module Admin Textes des sections`
+
 ---
 
 ## Sélection finale

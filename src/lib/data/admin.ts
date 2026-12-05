@@ -1,6 +1,7 @@
 import { exigerAdministratrice } from "@/lib/auth-admin";
 import { clientServeur } from "@/lib/supabase/serveur";
 import { urlImage } from "@/lib/supabase/public";
+import { TOUTES_LES_CLES, valeurParDefaut } from "@/lib/validations/schema-textes";
 
 // Lectures réservées à l'Admin. Elles passent par la session de l'administratrice :
 // les règles RLS lui donnent accès à tout (messages, projets masqués…).
@@ -384,6 +385,22 @@ export async function lireCvAdmin() {
 }
 
 export type DonneesCvAdmin = Awaited<ReturnType<typeof lireCvAdmin>>;
+
+/** Module « Textes des sections » : valeur actuelle de chaque texte (celle de la base, sinon celle écrite dans le code). */
+export async function lireTextesAdmin() {
+  await exigerAdministratrice();
+  const client = await clientServeur();
+  const { data, error } = await client.from("textes_sections").select("cle, texte_fr, texte_en").in("cle", TOUTES_LES_CLES);
+  if (error) throw new Error("Textes introuvables");
+
+  return Object.fromEntries(
+    TOUTES_LES_CLES.map((cle) => {
+      const ligne = data.find((x) => x.cle === cle);
+      const valeur = ligne ? { fr: ligne.texte_fr as string, en: ligne.texte_en as string } : (valeurParDefaut(cle) ?? { fr: "", en: "" });
+      return [cle, valeur];
+    }),
+  ) as Record<string, { fr: string; en: string }>;
+}
 
 export type ApercuMessage = { id: string; nom: string; email: string; message: string; lu: boolean; creeLe: string };
 

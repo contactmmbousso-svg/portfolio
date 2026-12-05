@@ -168,6 +168,21 @@ function textesDe(contenu: Contenu, section: string, langue: Langue): Textes {
 }
 
 // ---------- Sections ----------
+/**
+ * Textes de l'interface modifiés dans l'Admin (module « Textes des sections ») :
+ * clé « interface.navigation.a_propos » → { navigation: { aPropos: "…" } }. Les autres gardent leur valeur du code.
+ */
+export async function lireTextesInterface(langue: Langue): Promise<Record<string, Textes>> {
+  const contenu = await lireContenu();
+  const resultat: Record<string, Textes> = {};
+  for (const t of contenu.textes) {
+    const [prefixe, groupe, nom, ...reste] = t.cle.split(".");
+    if (prefixe !== "interface" || !groupe || !nom || reste.length > 0) continue;
+    (resultat[enChameau(groupe)] ??= {})[enChameau(nom)] = langue === "fr" ? t.texte_fr : t.texte_en;
+  }
+  return resultat;
+}
+
 /** Nom du fichier téléchargé : « CV-Prénom-NOM.pdf », sans accents ni espaces. */
 function nomFichierCv(prenom: string, nom: string) {
   const propre = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
