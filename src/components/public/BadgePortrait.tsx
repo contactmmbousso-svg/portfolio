@@ -77,8 +77,10 @@ export function BadgePortrait({ photo, prenom, nom, titre, localisation, email, 
   const cache = !visible && "opacity-0";
   const ombre = "shadow-[0_24px_60px_-24px_color-mix(in_srgb,var(--encre),transparent_40%)]";
 
+  // [zoom:0.88] : le badge et ses cartes forment un tout ; on réduit l'ensemble d'un coup,
+  // pour que les cartes gardent leur taille et leur place par rapport au badge.
   return (
-    <div ref={scene} className="group relative mx-auto flex w-full max-w-[440px] flex-col items-center pb-24 lg:pb-6">
+    <div ref={scene} className="group relative mx-auto flex w-full max-w-[440px] flex-col items-center pb-24 [zoom:0.88] lg:pb-6">
       {/* Décor derrière le badge : halo et grand cercle orange */}
       <div
         aria-hidden
