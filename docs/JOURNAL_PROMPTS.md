@@ -703,6 +703,20 @@
 - **Vérification :** `tsc --noEmit`, lint et build réussis ; testé en local (ordinateur, mobile, clair/sombre) ; blocs et retrait du montant vérifiés sur le site en ligne en FR et EN.
 - **Commits :** `feat: À propos sur une ligne avec le badge, « Ce que j'apporte » en section à part` · `docs: retrait du montant du prix du hackathon (seul « 2e prix » est mentionné)` · `feat: blocs de compétences Audiovisuel et Social media & community management` · `feat: encre orange qui suit la souris, nom mot par mot et apparitions au défilement`
 
+### Étape 17 quinquies — Effet souris : de l'encre à la constellation
+- **Date :** 2026-12-07
+- **Prompts initiaux (résumés) :**
+  > C'est trop sombre, le truc noir qui ressemble à de la fumée : fais quelque chose de plus digital, plus clair.
+  > C'est trop foncé, je veux quelque chose de discret mais remarquable.
+  > C'est trop basique, juste des bulles : je veux stylisé, simple, comme de la fumée. Propose autre chose.
+- **Résultat obtenu :** après une traînée claire avec des pixels (« juste des bulles ») et des volutes de fumée, Claude a présenté 4 démos interactives à essayer avec la souris (fil d'encre, grille lumineuse, fumée vaporeuse, constellation). Choix : la **constellation**, des points orange semés autour du curseur, reliés par des fils fins, qui s'effacent en 1,5 s.
+- **Problèmes rencontrés :** les dégradés « vers transparent » donnaient un bord noir → couleur convertie et fondue vers elle-même. Les retours « plus clair », « plus discret » corrigeaient l'intensité mais pas le style.
+- **Prompt amélioré :**
+  > Propose-moi 3 ou 4 effets de souris très différents, en démos à essayer, dans ma couleur principale et discrets. Je choisirai, puis tu l'intègres dans le Hero et tu vérifies en clair et en sombre.
+- **Leçon :** quand on n'arrive pas à décrire ce qu'on veut, demander plusieurs pistes à essayer va plus vite que corriger une seule version.
+- **Vérification :** prettier, `tsc --noEmit` et lint réussis ; testé dans l'aperçu en clair et en sombre.
+- **Commits :** `style: traînée de la souris claire, digitale et discrète` · `style: effet souris en constellation (points reliés par des fils fins)`
+
 ---
 
 ## Sélection finale
