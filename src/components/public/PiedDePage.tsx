@@ -69,7 +69,14 @@ export async function PiedDePage() {
 
         <div className="flex flex-col gap-4">
           <p className="text-petit font-medium uppercase tracking-widest text-pied-texte-secondaire">{d.piedDePage.contact}</p>
-          <p className="text-petit text-pied-texte-secondaire">WhatsApp : {profil.whatsapp}</p>
+          {/* WhatsApp facultatif : sans numéro dans l'Admin, la colonne renvoie vers le formulaire de contact */}
+          {profil.whatsapp ? (
+            <p className="text-petit text-pied-texte-secondaire">WhatsApp : {profil.whatsapp}</p>
+          ) : (
+            <a href={`${accueil}#contact`} className={`text-petit ${lienClair}`}>
+              {d.navigation.meContacter}
+            </a>
+          )}
         </div>
       </div>
 

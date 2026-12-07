@@ -6,7 +6,7 @@ import { lireContact, lireHero, lireProfil } from "@/lib/data/contenu";
 
 // Section 6 — Contact (REGLES_DESIGN.md) : à gauche, une carte orange avec les coordonnées et les réseaux ;
 // à droite, le formulaire (vérifié dans le navigateur et sur le serveur, avec protections anti-spam).
-// Rappel : jamais le numéro de téléphone du CV ; le WhatsApp affiché est une valeur provisoire.
+// Rappel : jamais le numéro de téléphone du CV ; le WhatsApp est facultatif (masqué s'il est vide).
 export async function Contact() {
   const langue = await langueCourante();
   const d = await obtenirDictionnaire();
@@ -19,7 +19,8 @@ export async function Contact() {
       valeur: profil.email,
       lien: `mailto:${profil.email}`,
     },
-    { icone: MessageCircle, libelle: t.libelleWhatsapp, valeur: profil.whatsapp },
+    // WhatsApp facultatif : rien n'est affiché si le champ est vide dans l'Admin (module Contact)
+    ...(profil.whatsapp ? [{ icone: MessageCircle, libelle: t.libelleWhatsapp, valeur: profil.whatsapp }] : []),
     { icone: MapPin, libelle: t.libelleLieu, valeur: t.lieu },
     // Seulement quand un CV est en ligne (module Admin « CV »)
     ...(profil.cv && t.libelleCv && t.lienCv ? [{ icone: Download, libelle: t.libelleCv, valeur: t.lienCv, lien: profil.cv }] : []),
@@ -44,7 +45,10 @@ export async function Contact() {
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-8">
         {/* --- Carte des coordonnées --- */}
         <div className="relative flex flex-col gap-8 overflow-hidden rounded-3xl bg-primary p-6 text-primary-foreground sm:p-8">
-          <span aria-hidden className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full border-[24px] border-primary-foreground/10" />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full border-[24px] border-primary-foreground/10"
+          />
 
           <p className="inline-flex items-center gap-2 self-start rounded-full bg-background px-4 py-2 text-petit font-bold text-foreground">
             <span aria-hidden className="size-2 rounded-full bg-succes" />

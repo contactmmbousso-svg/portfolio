@@ -649,6 +649,20 @@
 - **Vérification :** 3 passages Lighthouse mobile (99, 100, 100) ; dans le navigateur, le son démarre au premier clic et aussitôt quand on arrive par le billet ; « Couper le son » et « réduire les animations » inchangés ; `tsc --noEmit`, `npm run lint` et `npm run build` réussis.
 - **Commit :** `perf: son de la salle de cinéma chargé seulement quand il peut jouer`
 
+### Étape 17 (1/2) — Finaliser : README et contenus provisoires
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Oui, étape 17
+- **Résultat obtenu :**
+  1. **README.md** écrit : présentation du projet et liens, contenu du site, stack, organisation du code, installation locale (Supabase, compte administratrice, variables d'environnement, commandes), mise en ligne, guide des 13 modules de l'Admin, sécurité, liste de la documentation.
+  2. **Contenus provisoires repérés** sur le site en ligne : faux numéro WhatsApp « +221 77 000 00 00 » visible (Contact et pied de page) ; chiffre clé « 2 — prix au Hackathon » qui se lit « deux prix » au lieu de « 2e prix » ; CV pas encore en ligne ; projet IKIGAÏ Market sans image de couverture. Corrections de contenu faites par Mame Bousso depuis l'Admin.
+  3. **WhatsApp facultatif** (choix de Mame Bousso : pas de numéro public) : un champ vide laissait « WhatsApp : » sans numéro → la ligne disparaît dans la section Contact, et la colonne Contact du pied de page renvoie alors vers le formulaire (texte « Me contacter », modifiable dans Admin › Textes).
+- **Problèmes rencontrés :** l'Admin acceptait déjà un WhatsApp vide, mais le site public ne le prévoyait pas → correction de 2 composants (`Contact.tsx`, `PiedDePage.tsx`). Une autre session travaillait en même temps sur la page Parcours → aucun fichier commun modifié, commits séparés.
+- **Prompt amélioré :**
+  > Lis les règles. Étape 17 : repère tous les contenus encore provisoires du site en ligne (faux numéros, textes d'exemple, images ou fichiers manquants) et donne-moi la liste à corriger moi-même dans l'Admin. Écris le README (projet, stack, installation locale, utilisation de l'Admin) sans aucun secret. Demande-moi avant tout changement de contenu.
+- **Vérification :** `tsc --noEmit` et lint réussis ; page d'accueil inchangée tant que le numéro est rempli ; le cas « champ vide » est vérifié en ligne après publication.
+- **Commit :** `docs: README et WhatsApp facultatif (étape 17)`
+
 ---
 
 ## Sélection finale
