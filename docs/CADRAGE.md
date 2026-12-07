@@ -21,7 +21,7 @@
 | # | Projet | Pourquoi celui-là | Méthodes / outils | Démo | Code |
 |---|--------|-------------------|-------------------|------|------|
 | 1 | **IKIGAÏ Market** — projet fil rouge, Sonatel Academy | Preuve directe de gestion de projet : Scrumban, backlog, user stories, sprints (besoins → étude de marché/BMC → identité visuelle → UX/UI → site web → communication) | Scrumban, Trello, Business Model Canva, Figma | ❓ | ❓ |
-| 2 | **Hackathon Challenge ADEPME** — 11 septembre 2025, **2e prix (1 000 000 F CFA)** avec **Belladone** | Résultat mesurable, travail en équipe sous contrainte de temps. Belladone = équipe de 6 femmes, membre de l'équipe ; après le hackathon, Belladone est devenue une **agence de communication digitale** formalisée | Travail d'équipe, charte graphique, brand guidelines, landing page, présentation | — | — |
+| 2 | **Hackathon Challenge ADEPME** — 11 septembre 2025, **2e prix** avec **Belladone** | Résultat mesurable, travail en équipe sous contrainte de temps. Belladone = équipe de 6 femmes, membre de l'équipe ; après le hackathon, Belladone est devenue une **agence de communication digitale** formalisée | Travail d'équipe, charte graphique, brand guidelines, landing page, présentation | — | — |
 | 3 | **Coach formatrice** — atelier « Branding et identité de marque » (dont le module « Connaître sa cible ») | Montre la transmission, la prise de parole et la pédagogie | Public : entrepreneurs, PME/PMI · Durée : 1 journée | — | — |
 
 Autres pistes : Delivery Unit – Made In Senegal Center (outils d'amélioration des processus), GreenFuture (cheffe de projet digital, 2024), ALMEMO (identité visuelle).

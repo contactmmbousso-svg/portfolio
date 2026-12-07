@@ -271,7 +271,7 @@ export const projetsTemporaires = {
         titre: "Hackathon Challenge ADEPME",
         categorie: "Travail d'équipe · 2e prix",
         descriptionCourte:
-          "2e prix (1 000 000 F CFA) avec Belladone, une équipe de 6 femmes devenue depuis une agence de communication digitale.",
+          "2e prix avec Belladone, une équipe de 6 femmes devenue depuis une agence de communication digitale.",
         technologies: ["Charte graphique", "Brand guidelines", "Landing page", "Pitch"],
         altImage: "Écran présentant la charte graphique proposée pour l'ADEPME : logo, couleurs et police",
         role: "Membre de l'équipe Belladone",
@@ -282,21 +282,21 @@ export const projetsTemporaires = {
           "Réaliser la landing page",
           "Préparer et présenter le pitch devant le jury",
         ],
-        resultat: "2e prix, soit 1 000 000 F CFA. Après le hackathon, Belladone est devenue une agence de communication digitale.",
+        resultat: "2e prix au Hackathon ADEPME. Après le hackathon, Belladone est devenue une agence de communication digitale.",
         altGalerie: [],
       },
       en: {
         titre: "ADEPME Hackathon Challenge",
         categorie: "Teamwork · 2nd prize",
         descriptionCourte:
-          "2nd prize (1,000,000 F CFA) with Belladone, a team of 6 women that has since become a digital communication agency.",
+          "2nd prize with Belladone, a team of 6 women that has since become a digital communication agency.",
         technologies: ["Visual identity", "Brand guidelines", "Landing page", "Pitch"],
         altImage: "Screen showing the visual identity proposed for ADEPME: logo, colours and font",
         role: "Member of the Belladone team",
         contexte:
           "On 11 September 2025, the ADEPME Hackathon Challenge: a time-limited competition where each team defends its proposal in front of a jury. With Belladone, a team of 6 women, we took on the challenge.",
         etapes: ["Build the visual identity and brand guidelines", "Create the landing page", "Prepare and deliver the pitch to the jury"],
-        resultat: "2nd prize, i.e. 1,000,000 F CFA. After the hackathon, Belladone became a digital communication agency.",
+        resultat: "2nd prize at the ADEPME Hackathon. After the hackathon, Belladone became a digital communication agency.",
         altGalerie: [],
       },
     },
@@ -563,12 +563,12 @@ export const parcoursTemporaire = {
           images: [],
           fr: {
             titre: "Hackathon ADEPME : 2e prix",
-            recit: "Avec Belladone, cinq autres femmes et moi relevons le défi de l'ADEPME : 2e prix et 1 000 000 F CFA.",
+            recit: "Avec Belladone, cinq autres femmes et moi relevons le défi de l'ADEPME : 2e prix.",
             altImages: [],
           },
           en: {
             titre: "ADEPME Hackathon: 2nd prize",
-            recit: "With Belladone, five other women and I take on the ADEPME challenge: 2nd prize and 1,000,000 F CFA.",
+            recit: "With Belladone, five other women and I take on the ADEPME challenge: 2nd prize.",
             altImages: [],
           },
         },
@@ -719,11 +719,11 @@ export const parcoursTemporaire = {
       fin: "2025-09",
       fr: {
         intitule: "Hackathon Challenge ADEPME · 2e prix",
-        description: "Avec Belladone, une équipe de 6 femmes, nous proposons une nouvelle identité visuelle pour l'ADEPME : 2e prix et 1 000 000 F CFA.",
+        description: "Avec Belladone, une équipe de 6 femmes, nous proposons une nouvelle identité visuelle pour l'ADEPME : 2e prix.",
       },
       en: {
         intitule: "ADEPME Hackathon Challenge · 2nd prize",
-        description: "With Belladone, a team of 6 women, we propose a new visual identity for ADEPME: 2nd prize and 1,000,000 F CFA.",
+        description: "With Belladone, a team of 6 women, we propose a new visual identity for ADEPME: 2nd prize.",
       },
     },
     {
