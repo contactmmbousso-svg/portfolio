@@ -13,7 +13,7 @@ const icones = { briefcase: Briefcase, trophy: Trophy, badge: BadgeCheck };
 const positionsCartes = [
   "top-0 -left-2 lg:top-[14%] lg:-left-16",
   "bottom-0 -right-2 lg:bottom-auto lg:top-[46%] lg:-right-14",
-  "hidden lg:flex lg:top-[60%] lg:-left-14",
+  "hidden lg:flex lg:top-[60%] lg:-left-20",
 ];
 
 // Inclinaison maximale du badge sous la souris (en degrés) : légère, pour ne pas gêner la lecture
