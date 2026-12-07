@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { creerAmbiance, type Ambiance } from "./ambiance";
+import type { Ambiance } from "./ambiance";
 
 // Une étape (formation, expérience, événement) racontée dans le détail d'une année
 export type DetailCinema = {
@@ -163,28 +163,50 @@ export function SalleCinema({
 
   // Ambiance sonore : démarre dès l'entrée dans la salle si le navigateur l'autorise
   // (c'est le cas quand on arrive en cliquant sur le billet), sinon au premier clic ou à la première touche.
+  // Performance : le code du son est téléchargé à part (import dynamique) et la « table de mixage » du navigateur
+  // n'est créée que lorsqu'il a le droit de jouer du son (le visiteur a déjà cliqué ou tapé une touche).
+  // Avant, elle était créée dès l'arrivée et bloquait le téléphone pour rien.
+  const sonVoulu = useRef(son);
+  const projecteurAllume = useRef(enLecture);
   useEffect(() => {
-    const a = creerAmbiance();
-    ambiance.current = a;
-    if (!a) return;
+    let a: Ambiance | null = null;
+    let quitte = false;
+    let preparation: Promise<void> | null = null;
     const retirer = () => {
       window.removeEventListener("pointerdown", essayer);
       window.removeEventListener("keydown", essayer);
     };
+    // Charge le module du son et crée l'ambiance une seule fois
+    const preparer = () =>
+      (preparation ??= import("./ambiance").then(({ creerAmbiance }) => {
+        if (quitte) return;
+        a = creerAmbiance();
+        ambiance.current = a;
+        a?.audible(sonVoulu.current);
+        a?.projecteur(projecteurAllume.current);
+      }));
     function essayer() {
-      void a?.demarrer().then((ok) => ok && retirer());
+      void preparer().then(() => a?.demarrer().then((ok) => ok && retirer()));
     }
     window.addEventListener("pointerdown", essayer);
     window.addEventListener("keydown", essayer);
-    essayer();
+    // Le navigateur garde en mémoire un clic récent (sur le billet, par exemple) : le son peut alors partir tout de suite
+    if (navigator.userActivation?.hasBeenActive ?? true) essayer();
     return () => {
+      quitte = true;
       retirer();
-      a.fermer();
+      a?.fermer();
       ambiance.current = null;
     };
   }, []);
-  useEffect(() => ambiance.current?.audible(son), [son]);
-  useEffect(() => ambiance.current?.projecteur(enLecture), [enLecture]);
+  useEffect(() => {
+    sonVoulu.current = son;
+    ambiance.current?.audible(son);
+  }, [son]);
+  useEffect(() => {
+    projecteurAllume.current = enLecture;
+    ambiance.current?.projecteur(enLecture);
+  }, [enLecture]);
 
   // Compte à rebours, puis le film démarre tout seul
   useEffect(() => {

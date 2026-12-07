@@ -637,6 +637,18 @@
 - **Vérification :** chaque test refait par une lecture réelle du site en ligne ; image de partage vérifiée (1200 × 630, 104 Ko, visage entier) ; texte du pied de page revenu à l'original.
 - **Commit :** `test: tests en production (contenu, contact, partage, sécurité, Lighthouse)`
 
+### Étape 16 bis — Performance mobile de la page Parcours
+- **Date :** 2026-12-05
+- **Prompt initial :**
+  > Améliorer la performance mobile de la page Parcours (83 sur mobile, Total Blocking Time 640 ms), sans changer l'apparence ni le contenu.
+- **Résultat obtenu :** la cause n'était pas les animations mais **le son**. À l'arrivée sur la page, le navigateur préparait toute l'ambiance sonore (sa « table de mixage » audio et ses bruits de pellicule), alors qu'il n'a pas le droit de jouer du son avant un clic du visiteur. Sur un téléphone, cela bloquait la page plusieurs centaines de millisecondes. Désormais, le code du son est téléchargé à part (import dynamique) et l'ambiance n'est créée qu'au premier clic ou à la première touche, ou tout de suite si le visiteur vient de cliquer (sur le billet « Entrer dans la salle », par exemple). Un seul fichier modifié : `src/components/public/cinema/SalleCinema.tsx`.
+  - Lighthouse mobile en production locale : **performance 83-87 → 99-100**, temps de blocage (TBT) **≈ 600 ms → ≈ 50 ms**, accessibilité toujours 100, affichage toujours en 1,1 s.
+- **Problèmes rencontrés :** la piste annoncée (bibliothèque `motion`) était fausse : la page n'utilise pas `motion`, ses animations sont en CSS. La mesure pas à pas (chronométrage dans le navigateur) a montré que la création du son coûtait à elle seule ≈ 30 ms sur ordinateur, soit ≈ 120 ms sur un téléphone simulé 4 fois plus lent, en plus du blocage du lecteur audio.
+- **Prompt amélioré :**
+  > Lis les règles. Page Parcours : Lighthouse mobile à 83 à cause du Total Blocking Time. Mesure d'abord ce qui bloque vraiment (Lighthouse en production, détail des tâches longues), puis corrige seulement la cause, sans changer l'apparence, le contenu ni le son. Vérifie que le son démarre toujours (arrivée par le billet et premier clic), et donne les scores avant / après.
+- **Vérification :** 3 passages Lighthouse mobile (99, 100, 100) ; dans le navigateur, le son démarre au premier clic et aussitôt quand on arrive par le billet ; « Couper le son » et « réduire les animations » inchangés ; `tsc --noEmit`, `npm run lint` et `npm run build` réussis.
+- **Commit :** `perf: son de la salle de cinéma chargé seulement quand il peut jouer`
+
 ---
 
 ## Sélection finale
