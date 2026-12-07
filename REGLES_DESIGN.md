@@ -58,8 +58,8 @@
 
 ## 6. Images et icônes
 - Style des images : vraies photos uniquement (pas d'illustrations génériques) ; portrait du Hero **détouré** sur une forme orange avec halo lumineux derrière ; cartes d'information superposées sur la photo
-- **Mise en page du Hero (validée le 2026-12-04 ; un essai photo à gauche / photo plus petite a été testé puis annulé à sa demande)** : comme le modèle Hawra Graphics — **textes à gauche, photo détourée à droite** (largeur 440 px maximum) ; sur mobile, les textes passent au-dessus de la photo
-- **Badge suspendu du Hero (validé le 2026-12-07, à la place de la photo détourée)** : la photo est présentée sur un **badge blanc à bandeau orange** (carte de la couleur « carte » : blanche en mode clair, sombre en mode sombre), accroché à un **cordon orange** qui descend du haut de la section, avec une attache. Recto : photo (4:5), nom, titre, ville. Verso (bouton « Retourner le badge », ou clic sur le recto) : e-mail et réseaux. Le halo et le grand cercle orange restent derrière le badge ; les cartes d'information flottent autour (une à côté du cordon et une sous le badge sur mobile) et s'effacent quand le badge est retourné. Inspiré de l'ancien portfolio de la propriétaire
+- **Mise en page du Hero (validée le 2026-12-07, remplace la version « textes à gauche, photo à droite » du 2026-12-04)** : **une seule colonne centrée** (inspiration portfolio Montana, portfolio-montana-pxl.vercel.app) — disponibilité, ville, nom, titre, accroche et boutons au milieu de l'écran, avec les mêmes styles et le même fond. Les blocs apparaissent l'un après l'autre (100 ms d'écart)
+- **Badge suspendu (validé le 2026-12-07 ; d'abord dans le Hero, déplacé le même jour dans la section « À propos », colonne de droite au-dessus des chiffres clés)** : la photo est présentée sur un **badge blanc à bandeau orange** (carte de la couleur « carte » : blanche en mode clair, sombre en mode sombre), accroché à un **cordon orange** avec une attache. Recto : photo (4:5), nom, titre, ville. Verso (bouton « Retourner le badge », ou clic sur le recto) : e-mail et réseaux. Le halo et le grand cercle orange restent derrière le badge ; les cartes d'information flottent autour (une à côté du cordon et une sous le badge sur mobile) et s'effacent quand le badge est retourné. Sous la souris, le badge **s'incline légèrement** (6° au maximum, souris uniquement). Inspiré de l'ancien portfolio de la propriétaire
 - Rapport largeur/hauteur des images de projet : 16:10
 - Bibliothèque d'icônes unique : Lucide (celle de shadcn/ui). Lucide ne fournit pas les logos des marques : les réseaux sociaux s'affichent avec leur **nom en texte + flèche ↗** (ajout du 2026-12-04, étape 5)
 - Textes alternatifs obligatoires sur toutes les images (FR et EN)
@@ -77,7 +77,7 @@
 ## 7. Animations et interactions
 - Animations autorisées : apparition douce vers le haut au défilement, cartes du Hero qui flottent légèrement, compteurs chiffrés, bandeau de logos qui défile, défilement fluide
 - Durée maximale : 600 ms par animation (hors bandeau continu)
-- **Exception validée le 2026-12-07 : badge du Hero.** Au chargement, une seule fois : chute depuis le haut de l'écran (1,2 s), balancement au bout du cordon (3 s), un tour complet sur lui-même (1,4 s). Retournement du badge au clic : 500 ms. Désactivé avec « réduire les animations »
+- **Exception validée le 2026-12-07 : badge de l'« À propos ».** Quand la section arrive à l'écran, une seule fois : chute (1,2 s), balancement au bout du cordon (3 s), un tour complet sur lui-même (1,4 s) ; puis les cartes d'information tombent l'une après l'autre en rebondissant (0,8 s chacune, 250 ms d'écart). Retournement du badge au clic : 500 ms. Désactivé avec « réduire les animations »
 - Respect de la préférence « réduire les animations » : si elle est activée, toutes les animations sont désactivées
 
 ## 8. Accessibilité et performance

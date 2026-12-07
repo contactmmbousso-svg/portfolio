@@ -674,6 +674,17 @@
 - **Vérification :** `tsc --noEmit`, lint et build réussis ; testé sur ordinateur et mobile, en mode clair et sombre, en FR et EN ; retournement au clic et au clavier, face cachée inaccessible au clavier (`inert`).
 - **Commit :** `feat: badge suspendu dans le Hero (chute, balancement, retournement)`
 
+### Étape 17 ter — Hero centré et badge dans « À propos »
+- **Date :** 2026-12-07
+- **Prompt initial :**
+  > Je veux que tu centres les informations […] comme sur le portfolio de Montana […] avec le même design, ne change rien au fond. Et dans une deuxième section, peut-être à propos, tu mets la photo de la carte […] les badges autour, qu'ils viennent avec des animations en tombant. […] Pour le badge, quand tu mets le curseur dessus, ça s'incline un peu sans pour autant perturber le lecteur.
+- **Résultat obtenu :** analyse du portfolio de Montana (Hero centré, apparitions mot par mot, encre qui suit la souris, badge suspendu dans « À propos »). Hero passé en une colonne centrée, mêmes styles, blocs qui apparaissent l'un après l'autre. Badge déplacé dans « À propos » (au-dessus des chiffres clés) : animations lancées quand la section arrive à l'écran, cartes qui tombent l'une après l'autre en rebondissant, inclinaison légère (6° max) sous la souris. Avant, j'avais aussi demandé des cartes plus petites (retouche commitée à part).
+- **Problèmes rencontrés :** l'animation du badge, une fois sous le Hero, se serait jouée sans être vue → déclenchement au défilement (IntersectionObserver). Le lint refusait un changement d'état direct dans `useEffect` → vérification de « réduire les animations » déplacée au moment où la section devient visible. Pour les cartes, j'ai dû préciser « mêmes positions, juste plus petites » après un premier essai qui les éloignait du badge.
+- **Prompt amélioré :**
+  > Lis les règles. Hero : centre tous les éléments sur une colonne comme portfolio-montana-pxl.vercel.app, sans changer couleurs, polices ni fond. Déplace le badge et ses cartes dans « À propos » : animations lancées à l'arrivée de la section, cartes qui tombent l'une après l'autre, inclinaison légère sous la souris (lecture non gênée). Respecte « réduire les animations ». Vérifie mobile et ordinateur.
+- **Vérification :** `tsc --noEmit`, lint et build réussis ; testé sur ordinateur et mobile (aucun débordement horizontal), inclinaison mesurée (environ 3° au survol), retournement toujours fonctionnel.
+- **Commit :** `feat: Hero centré et badge déplacé dans À propos (inclinaison, cartes animées)`
+
 ---
 
 ## Sélection finale

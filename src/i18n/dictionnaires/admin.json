@@ -555,8 +555,8 @@
         "aide": "Affichée quand une adresse n'existe pas."
       },
       "interface_badge": {
-        "titre": "Badge du Hero",
-        "aide": "Badge avec votre photo, en haut de la page d'accueil. Au clic, il se retourne et montre vos coordonnées."
+        "titre": "Badge (section À propos)",
+        "aide": "Badge avec votre photo, dans la section « À propos ». Au clic, il se retourne et montre vos coordonnées."
       }
     },
     "libelles": {

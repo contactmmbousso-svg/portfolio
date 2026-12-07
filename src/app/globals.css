@@ -339,6 +339,27 @@
 @utility animer-tour {
   animation: tourner 1.4s ease-in-out 1.9s;
 }
+/* Cartes autour du badge : elles tombent, rebondissent un peu, puis se posent */
+@keyframes arriver-carte {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(8px);
+  }
+  80% {
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@utility animer-arrivee-carte {
+  animation: arriver-carte 0.8s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
 
 /* Préférence « réduire les animations » : tout est désactivé (section 7) */
 @media (prefers-reduced-motion: reduce) {
