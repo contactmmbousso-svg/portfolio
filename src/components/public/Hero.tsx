@@ -115,17 +115,17 @@ export async function Hero() {
                 <div
                   key={c.texte}
                   className={cn(
-                    "animer-flottement absolute z-10 flex max-w-[15rem] items-center gap-3 rounded-2xl border bg-card p-3 pr-4 shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--encre),transparent_60%)]",
+                    "animer-flottement absolute z-10 flex max-w-[13rem] items-center gap-2 rounded-xl border bg-card p-2 pr-3 shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--encre),transparent_60%)]",
                     positionsCartes[i],
                   )}
                   style={{ animationDelay: `${i * -2}s` }}
                 >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                    <Icone className="size-5" aria-hidden />
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                    <Icone className="size-4" aria-hidden />
                   </span>
                   <span className="flex flex-col leading-tight">
-                    <span className="text-etiquette font-bold uppercase tracking-wider text-lien">{c.surTitre}</span>
-                    <span className="text-petit font-medium">{c.texte}</span>
+                    <span className="text-etiquette font-bold uppercase tracking-wide text-lien">{c.surTitre}</span>
+                    <span className="text-petit leading-snug font-medium">{c.texte}</span>
                   </span>
                 </div>
               );
