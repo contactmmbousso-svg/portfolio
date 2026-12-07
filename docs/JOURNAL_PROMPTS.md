@@ -709,13 +709,13 @@
   > C'est trop sombre, le truc noir qui ressemble à de la fumée : fais quelque chose de plus digital, plus clair.
   > C'est trop foncé, je veux quelque chose de discret mais remarquable.
   > C'est trop basique, juste des bulles : je veux stylisé, simple, comme de la fumée. Propose autre chose.
-- **Résultat obtenu :** après une traînée claire avec des pixels (« juste des bulles ») et des volutes de fumée, Claude a présenté 4 démos interactives à essayer avec la souris (fil d'encre, grille lumineuse, fumée vaporeuse, constellation). Choix : la **constellation**, des points orange semés autour du curseur, reliés par des fils fins, qui s'effacent en 1,5 s.
+- **Résultat obtenu :** après une traînée claire avec des pixels (« juste des bulles ») et des volutes de fumée, Claude a présenté 4 démos interactives à essayer avec la souris (fil d'encre, grille lumineuse, fumée vaporeuse, constellation). Choix : la **constellation**, des points orange semés autour du curseur, reliés par des fils fins, qui s'effacent en 1,5 s. Puis changement d'avis pour la **grille de points lumineuse** : une grille invisible au repos, dont les points s'allument en orange autour du curseur et s'éteignent en 0,8 s (premier essai trop pâle et trop court → plus lumineux, traînée plus longue).
 - **Problèmes rencontrés :** les dégradés « vers transparent » donnaient un bord noir → couleur convertie et fondue vers elle-même. Les retours « plus clair », « plus discret » corrigeaient l'intensité mais pas le style.
 - **Prompt amélioré :**
   > Propose-moi 3 ou 4 effets de souris très différents, en démos à essayer, dans ma couleur principale et discrets. Je choisirai, puis tu l'intègres dans le Hero et tu vérifies en clair et en sombre.
-- **Leçon :** quand on n'arrive pas à décrire ce qu'on veut, demander plusieurs pistes à essayer va plus vite que corriger une seule version.
+- **Leçon :** quand on n'arrive pas à décrire ce qu'on veut, demander plusieurs pistes à essayer va plus vite que corriger une seule version ; et avec les démos sous la main, essayer une autre piste ne coûte presque rien.
 - **Vérification :** prettier, `tsc --noEmit` et lint réussis ; testé dans l'aperçu en clair et en sombre.
-- **Commits :** `style: traînée de la souris claire, digitale et discrète` · `style: effet souris en constellation (points reliés par des fils fins)`
+- **Commits :** `style: traînée de la souris claire, digitale et discrète` · `style: effet souris en constellation (points reliés par des fils fins)` · `style: effet souris en grille de points lumineuse`
 
 ---
 
