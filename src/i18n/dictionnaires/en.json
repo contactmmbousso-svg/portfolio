@@ -46,5 +46,9 @@
     "texte": "The address may be wrong, or the page has moved. Don't worry: here's how to pick up the thread.",
     "accueil": "Back to home",
     "projets": "See my projects"
+  },
+  "badge": {
+    "retourner": "Flip the badge",
+    "titreDos": "Reach me"
   }
 }

@@ -46,5 +46,9 @@
     "texte": "L'adresse est peut-être incorrecte, ou la page a été déplacée. Pas de panique : voici de quoi reprendre le fil.",
     "accueil": "Retour à l'accueil",
     "projets": "Voir mes projets"
+  },
+  "badge": {
+    "retourner": "Retourner le badge",
+    "titreDos": "Me joindre"
   }
 }

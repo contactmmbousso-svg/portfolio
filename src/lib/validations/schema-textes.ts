@@ -87,6 +87,7 @@ export const GROUPES_TEXTES = [
   { id: "interface_pied_de_page", cles: clesInterface("piedDePage") },
   { id: "interface_projets", cles: clesInterface("projets") },
   { id: "interface_introuvable", cles: clesInterface("introuvable") },
+  { id: "interface_badge", cles: clesInterface("badge") },
 ] as const;
 
 export const TOUTES_LES_CLES: string[] = GROUPES_TEXTES.flatMap((g) => [...g.cles]);

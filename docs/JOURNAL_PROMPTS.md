@@ -663,6 +663,17 @@
 - **Vérification :** `tsc --noEmit` et lint réussis ; page d'accueil inchangée tant que le numéro est rempli ; le cas « champ vide » est vérifié en ligne après publication.
 - **Commit :** `docs: README et WhatsApp facultatif (étape 17)`
 
+### Étape 17 bis — Repenser le design : badge suspendu dans le Hero
+- **Date :** 2026-12-07
+- **Prompt initial :**
+  > Maintenant j'aimerais repenser le design […] ma photo en forme de badge qui descend, qui se charge et qui monte du haut vers le bas et descend. C'est ça que je veux remettre ici.
+- **Résultat obtenu :** le badge de mon ancien portfolio recréé à la place de la photo du Hero (choix validés : badge blanc à bandeau orange, cordon orange). Au chargement, il tombe, se balance puis fait un tour ; au clic, il se retourne et montre au dos mon e-mail et mes réseaux. Halo, cercle orange et cartes flottantes conservés. Textes du badge modifiables dans Admin › Textes (groupe « Badge du Hero »). Exception aux 600 ms notée dans `REGLES_DESIGN.md`.
+- **Problèmes rencontrés :** les cartes flottantes cachaient mon nom, puis les liens au dos du badge → cartes replacées et effacées quand le badge est retourné ; l'e-mail était coupé au dos → passage à la ligne ; sur mobile, le badge débordait sur la marge du bas → hauteur pleine réservée à l'ordinateur.
+- **Prompt amélioré :**
+  > Lis les règles. Retouche ciblée du Hero : remplace la photo par un badge suspendu (lien vers l'ancien portfolio en exemple) : badge blanc à bandeau orange, cordon orange, photo au recto, e-mail et réseaux au verso. Animation à l'arrivée (chute, balancement, un tour), désactivée avec « réduire les animations ». Garde le halo et les cartes, sans qu'elles cachent le visage ou le texte. Vérifie sur mobile, ordinateur et en mode sombre.
+- **Vérification :** `tsc --noEmit`, lint et build réussis ; testé sur ordinateur et mobile, en mode clair et sombre, en FR et EN ; retournement au clic et au clavier, face cachée inaccessible au clavier (`inert`).
+- **Commit :** `feat: badge suspendu dans le Hero (chute, balancement, retournement)`
+
 ---
 
 ## Sélection finale

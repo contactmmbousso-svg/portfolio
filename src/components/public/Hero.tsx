@@ -1,25 +1,30 @@
-import Image from "next/image";
 import { ArrowRight, BadgeCheck, Briefcase, Download, MapPin, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { langueCourante } from "@/i18n/dictionnaires";
-import { lireHero, lireProfil } from "@/lib/data/contenu";
+import { langueCourante, obtenirDictionnaire } from "@/i18n/dictionnaires";
+import { lireHero, lireProfil, lireReseaux } from "@/lib/data/contenu";
+import { BadgeHero } from "./BadgeHero";
 import { cn } from "@/lib/utils";
 
 const icones = { briefcase: Briefcase, trophy: Trophy, badge: BadgeCheck };
 
-// Position de chaque carte flottante autour de la photo (inspiration bachirjeeng.netlify.app)
+// Position de chaque carte flottante autour du badge (inspiration bachirjeeng.netlify.app)
 const positionsCartes = [
-  "top-[3%] -left-2 sm:-left-16",
-  "bottom-[6%] -right-2 sm:-right-10",
-  "bottom-[34%] -left-4 sm:-left-20 hidden sm:flex",
+  "top-0 -left-2 lg:top-[14%] lg:-left-16",
+  "bottom-0 -right-2 lg:bottom-auto lg:top-[46%] lg:-right-14",
+  "hidden lg:flex lg:top-[60%] lg:-left-20",
 ];
 
-// Section 1 — Hero (REGLES_DESIGN.md) : textes à gauche, photo détourée à droite
-// (modèle Hawra Graphics), grand cercle orange et halo lumineux derrière la photo,
-// cartes d'information superposées. Couleurs : orange + blanc dominants.
+// Section 1 — Hero (REGLES_DESIGN.md) : textes à gauche ; à droite, un badge suspendu
+// à un cordon orange (photo au recto, coordonnées au verso), devant un grand cercle orange
+// et un halo lumineux, avec des cartes d'information superposées. Couleurs : orange + blanc dominants.
 export async function Hero() {
   const langue = await langueCourante();
-  const [{ t, photo }, { cv }] = await Promise.all([lireHero(langue), lireProfil(langue)]);
+  const [{ t, photo }, { cv, email }, reseaux, d] = await Promise.all([
+    lireHero(langue),
+    lireProfil(langue),
+    lireReseaux(),
+    obtenirDictionnaire(),
+  ]);
   const accueil = `/${langue}`;
 
   return (
@@ -54,9 +59,7 @@ export async function Hero() {
             {t.titre}
           </p>
 
-          <p className="animate-in fade-in slide-in-from-bottom-4 texte-lisible text-muted-foreground duration-500">
-            {t.accroche}
-          </p>
+          <p className="animate-in fade-in slide-in-from-bottom-4 texte-lisible text-muted-foreground duration-500">{t.accroche}</p>
 
           <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-wrap gap-4 pt-2 duration-500">
             <Button asChild>
@@ -80,57 +83,54 @@ export async function Hero() {
           </div>
         </div>
 
-        {/* --- Colonne photo --- */}
-        <div className="animate-in fade-in zoom-in-95 relative mx-auto aspect-[4/5] w-full max-w-[440px] duration-500">
-          {/* Halo lumineux orange derrière la personne (inspiration Hawra) */}
-          <div
-            aria-hidden
-            className="absolute -inset-12 rounded-full bg-[radial-gradient(circle_at_50%_55%,color-mix(in_srgb,var(--primary),transparent_45%),transparent_68%)] blur-2xl"
-          />
-          {/* Grand cercle orange (inspiration blackbuur.pro, en orange) */}
-          <div aria-hidden className="absolute -inset-x-[2%] bottom-[2%] aspect-square rounded-full bg-primary" />
-
-          {/* Photo : en arche tant qu'elle n'est pas détourée, libre une fois détourée */}
-          <div
-            className={cn(
-              "absolute inset-x-[16%] top-[2%] bottom-0 overflow-hidden",
-              !photo.detouree && "rounded-t-full border-4 border-background shadow-[0_24px_60px_-24px_color-mix(in_srgb,var(--encre),transparent_50%)]"
-            )}
-          >
-            {photo.src && (
-              <Image
-                src={photo.src}
-                alt={t.altPhoto}
-                fill
-                priority
-                sizes="(min-width: 1024px) 360px, 70vw"
-                className={cn("object-cover", photo.detouree ? "object-bottom" : "object-top")}
-              />
-            )}
+        {/* --- Colonne badge --- */}
+        {/* Sur ordinateur, la colonne remonte jusqu'en haut de la section : le cordon semble tomber du plafond */}
+        <div className="group relative mx-auto flex w-full max-w-[440px] flex-col items-center justify-end pb-24 lg:-mt-16 lg:pb-6 lg:self-stretch">
+          {/* Décor derrière le badge : halo et grand cercle orange */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 aspect-[4/5]">
+            {/* Halo lumineux orange (inspiration Hawra) */}
+            <div className="absolute -inset-12 rounded-full bg-[radial-gradient(circle_at_50%_55%,color-mix(in_srgb,var(--primary),transparent_45%),transparent_68%)] blur-2xl" />
+            {/* Grand cercle orange (inspiration blackbuur.pro, en orange) */}
+            <div className="absolute inset-x-[4%] bottom-[4%] aspect-square rounded-full bg-primary" />
           </div>
 
-          {/* Cartes d'information superposées, qui flottent légèrement */}
-          {t.cartes.map((c, i) => {
-            const Icone = icones[c.icone];
-            return (
-              <div
-                key={c.texte}
-                className={cn(
-                  "animer-flottement absolute z-10 flex max-w-[15rem] items-center gap-3 rounded-2xl border bg-card p-3 pr-4 shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--encre),transparent_60%)]",
-                  positionsCartes[i]
-                )}
-                style={{ animationDelay: `${i * -2}s` }}
-              >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                  <Icone className="size-5" aria-hidden />
-                </span>
-                <span className="flex flex-col leading-tight">
-                  <span className="text-etiquette font-bold uppercase tracking-wider text-lien">{c.surTitre}</span>
-                  <span className="text-petit font-medium">{c.texte}</span>
-                </span>
-              </div>
-            );
-          })}
+          {/* Badge suspendu (photo au recto, coordonnées au verso) */}
+          <BadgeHero
+            photo={{ src: photo.src, alt: t.altPhoto, detouree: photo.detouree }}
+            prenom={t.prenom}
+            nom={t.nom}
+            titre={t.titre}
+            localisation={t.localisation}
+            email={email}
+            reseaux={reseaux}
+            textes={d.badge}
+          />
+
+          {/* Cartes masquées quand le badge est retourné, pour ne pas cacher ses liens */}
+          <div className="pointer-events-none absolute inset-0 z-20 transition-opacity lg:top-auto lg:aspect-[4/5] duration-300 group-has-[[aria-pressed=true]]:opacity-0">
+            {/* Cartes d'information superposées, qui flottent légèrement */}
+            {t.cartes.map((c, i) => {
+              const Icone = icones[c.icone];
+              return (
+                <div
+                  key={c.texte}
+                  className={cn(
+                    "animer-flottement absolute z-10 flex max-w-[15rem] items-center gap-3 rounded-2xl border bg-card p-3 pr-4 shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--encre),transparent_60%)]",
+                    positionsCartes[i],
+                  )}
+                  style={{ animationDelay: `${i * -2}s` }}
+                >
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                    <Icone className="size-5" aria-hidden />
+                  </span>
+                  <span className="flex flex-col leading-tight">
+                    <span className="text-etiquette font-bold uppercase tracking-wider text-lien">{c.surTitre}</span>
+                    <span className="text-petit font-medium">{c.texte}</span>
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

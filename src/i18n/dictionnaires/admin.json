@@ -553,6 +553,10 @@
       "interface_introuvable": {
         "titre": "Page introuvable (erreur 404)",
         "aide": "Affichée quand une adresse n'existe pas."
+      },
+      "interface_badge": {
+        "titre": "Badge du Hero",
+        "aide": "Badge avec votre photo, en haut de la page d'accueil. Au clic, il se retourne et montre vos coordonnées."
       }
     },
     "libelles": {
@@ -644,7 +648,9 @@
       "interface.introuvable.titre": "Grand titre",
       "interface.introuvable.texte": "Phrase d'explication",
       "interface.introuvable.accueil": "Bouton « Retour à l'accueil »",
-      "interface.introuvable.projets": "Bouton « Voir mes projets »"
+      "interface.introuvable.projets": "Bouton « Voir mes projets »",
+      "interface.badge.retourner": "Bouton qui retourne le badge (lu par les lecteurs d'écran)",
+      "interface.badge.titre_dos": "Titre au dos du badge"
     }
   },
   "apparence": {
@@ -774,13 +780,7 @@
       "afficher": "Afficher le mot de passe",
       "masquer": "Masquer le mot de passe",
       "solidite": "Solidité",
-      "niveaux": [
-        "",
-        "Faible",
-        "Moyenne",
-        "Bonne",
-        "Excellente"
-      ],
+      "niveaux": ["", "Faible", "Moyenne", "Bonne", "Excellente"],
       "deconnecterAutres": "Déconnecter mes autres appareils",
       "aideDeconnecterAutres": "Recommandé : si quelqu'un connaissait l'ancien mot de passe, sa session est fermée. Cet appareil reste connecté.",
       "bouton": "Changer le mot de passe",
