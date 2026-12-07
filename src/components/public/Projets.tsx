@@ -30,7 +30,7 @@ export async function Projets() {
       <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {liste.map((p) => {
           return (
-            <li key={p.slug} className="flex">
+            <li key={p.slug} className="apparition-defilement flex">
               <CarteProjet
                 libelles={libelles}
                 projet={{

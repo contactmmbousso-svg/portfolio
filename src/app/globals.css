@@ -339,6 +339,48 @@
 @utility animer-tour {
   animation: tourner 1.4s ease-in-out 1.9s;
 }
+/* Titre du Hero : chaque mot passe de flou à net en montant (inspiration portfolio Montana) */
+@keyframes apparaitre-mot {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(0.25em);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+@utility animer-mot {
+  display: inline-block;
+  animation: apparaitre-mot 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Apparition douce vers le haut au défilement (section 7). Animation liée au défilement,
+   sans JavaScript : l'élément apparaît pendant qu'il entre à l'écran. Les navigateurs qui ne
+   connaissent pas encore cette fonction affichent simplement le contenu, sans animation.
+   Désactivée avec « réduire les animations ». */
+@keyframes apparaitre-defilement {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@utility apparition-defilement {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: apparaitre-defilement linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
 /* Cartes autour du badge : elles tombent, rebondissent un peu, puis se posent */
 @keyframes arriver-carte {
   0% {

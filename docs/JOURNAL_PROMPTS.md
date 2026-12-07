@@ -685,6 +685,24 @@
 - **Vérification :** `tsc --noEmit`, lint et build réussis ; testé sur ordinateur et mobile (aucun débordement horizontal), inclinaison mesurée (environ 3° au survol), retournement toujours fonctionnel.
 - **Commit :** `feat: Hero centré et badge déplacé dans À propos (inclinaison, cartes animées)`
 
+### Étape 17 quater — « À propos » aéré, nouveaux blocs de compétences, animations
+- **Date :** 2026-12-07
+- **Prompts initiaux (résumés) :**
+  > La partie à propos doit être sur la même ligne que le badge […] « Ce que j'apporte » dans une autre section […] le badge et ses cartes, c'est un ensemble : si tu diminues le badge, tu diminues les cartes et tu gardes leur place.
+  > Montage vidéo doit être un bloc à part, « Audiovisuel », et un bloc social media / community manager. Regarde mon CV.
+  > Ne mentionne plus jamais le montant du prix du hackathon, seulement « 2e prix ». Supprime-le dans tout le site.
+  > Fais plus d'animations, dont un effet qui suit la souris.
+- **Résultat obtenu :**
+  1. « À propos » sur une ligne : titre et texte (colonne étroite) à gauche, badge à droite, réduit à 88 % avec ses cartes ; « Ce que j'apporte » et les chiffres clés deviennent une section à part.
+  2. 6 blocs de compétences : ajout de « Social media & community management » et « Audiovisuel » (contenus tirés du CV), 2 nouvelles icônes autorisées dans la base (migration), « Montage vidéo » déplacé (pas supprimé).
+  3. Montant du prix retiré partout : 8 textes dans Supabase (projet, expérience, scène du Parcours, FR/EN) et 3 fichiers du projet ; vérifié en ligne (0 mention).
+  4. Animations inspirées du portfolio Montana mais adaptées à la DA : encre orange qui suit la souris dans le Hero, nom qui apparaît mot par mot, apparitions douces au défilement.
+- **Problèmes rencontrés :** réduire seulement le badge déformait l'ensemble → réduction d'un seul bloc (badge + cartes). Ajouter des blocs avec de nouvelles icônes aurait fait planter la section en ligne si la base changeait avant le code → code mis en ligne d'abord, script SQL ensuite. Supabase a signalé à tort une « table sans RLS » → option qui garde la protection, puis vérification qu'un visiteur ne peut rien écrire. Sur mobile, le halo du badge créait un défilement horizontal → corrigé.
+- **Prompt amélioré :**
+  > Lis les règles. Ajoute un effet qui suit la souris dans le Hero, inspiré de portfolio-montana-pxl.vercel.app mais dans ma couleur principale, léger (rien quand la souris est immobile, coupé sur mobile et avec « réduire les animations »), plus des apparitions au défilement et un titre mot par mot. Vérifie en clair et en sombre.
+- **Vérification :** `tsc --noEmit`, lint et build réussis ; testé en local (ordinateur, mobile, clair/sombre) ; blocs et retrait du montant vérifiés sur le site en ligne en FR et EN.
+- **Commits :** `feat: À propos sur une ligne avec le badge, « Ce que j'apporte » en section à part` · `docs: retrait du montant du prix du hackathon (seul « 2e prix » est mentionné)` · `feat: blocs de compétences Audiovisuel et Social media & community management` · `feat: encre orange qui suit la souris, nom mot par mot et apparitions au défilement`
+
 ---
 
 ## Sélection finale

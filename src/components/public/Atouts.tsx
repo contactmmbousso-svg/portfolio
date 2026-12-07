@@ -17,7 +17,7 @@ export async function Atouts() {
       <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
         <ol className="flex flex-col">
           {t.atouts.map((a, i) => (
-            <li key={a.titre} className="flex items-start gap-4 border-t py-6 last:border-b">
+            <li key={a.titre} className="apparition-defilement flex items-start gap-4 border-t py-6 last:border-b">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-petit font-extrabold text-primary-foreground">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -30,7 +30,7 @@ export async function Atouts() {
         </ol>
 
         {/* --- Chiffres clés : une tuile orange pleine, les autres blanches --- */}
-        <ul className="grid grid-cols-2 content-start gap-4">
+        <ul className="grid grid-cols-2 content-start gap-4 *:apparition-defilement">
           {chiffres.map((c, i) => {
             const accent = i === 1;
             return (

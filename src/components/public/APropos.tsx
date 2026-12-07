@@ -27,7 +27,7 @@ export async function APropos() {
     <Section id="a-propos" className="overflow-x-clip">
       <div className="grid items-center gap-16 lg:grid-cols-[minmax(0,34rem)_1fr] lg:gap-20">
         {/* --- Présentation --- */}
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-8 *:apparition-defilement">
           {/* En-tête de section (mêmes styles que les autres sections), placé ici pour être
               sur la même ligne que le badge */}
           <header className="flex flex-col gap-4">

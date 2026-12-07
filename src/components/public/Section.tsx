@@ -27,7 +27,7 @@ export function Section({ id, surTitre, titre, introduction, fond = "blanc", cla
     >
       <div className="conteneur flex flex-col gap-12">
         {(surTitre || titre || introduction) && (
-          <header className="flex flex-col gap-4">
+          <header className="apparition-defilement flex flex-col gap-4">
             {surTitre && (
               <p
                 className={cn(

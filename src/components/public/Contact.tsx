@@ -42,7 +42,7 @@ export async function Contact() {
         </>
       }
     >
-      <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-8">
+      <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-8 *:apparition-defilement">
         {/* --- Carte des coordonnées --- */}
         <div className="relative flex flex-col gap-8 overflow-hidden rounded-3xl bg-primary p-6 text-primary-foreground sm:p-8">
           <span

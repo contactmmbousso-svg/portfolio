@@ -37,7 +37,7 @@ export async function Competences() {
         </>
       }
     >
-      <ul className="grid gap-4 md:grid-cols-2 lg:gap-6">
+      <ul className="grid gap-4 md:grid-cols-2 lg:gap-6 *:apparition-defilement">
         {t.categories.map((c, i) => {
           const Icone = icones[c.icone];
           const accent = i === 0;
