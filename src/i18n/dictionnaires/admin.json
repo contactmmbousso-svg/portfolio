@@ -253,7 +253,9 @@
         "projet": "Tableau (gestion de projet)",
         "coordination": "Flux (coordination)",
         "communication": "Mégaphone (communication)",
-        "design": "Palette (design)"
+        "social": "Bulles de discussion (réseaux sociaux)",
+        "design": "Palette (design)",
+        "video": "Clap de cinéma (audiovisuel)"
       },
       "titreCategorie": "Titre",
       "texte": "Phrase de description",

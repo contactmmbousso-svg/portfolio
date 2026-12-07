@@ -24,7 +24,7 @@ export const NOMBRES = {
   outil: { min: 0, max: 20 },
 } as const;
 
-export const ICONES_CATEGORIE = ["projet", "coordination", "communication", "design"] as const;
+export const ICONES_CATEGORIE = ["projet", "coordination", "communication", "social", "design", "video"] as const;
 
 // Champ vide → « obligatoire » ; rempli mais trop court → « tropCourt »
 const texte = ([min, max]: readonly [number, number]) =>

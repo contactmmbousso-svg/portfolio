@@ -1,14 +1,21 @@
-import { Megaphone, Palette, SquareKanban, Workflow } from "lucide-react";
+import { Clapperboard, Megaphone, MessagesSquare, Palette, SquareKanban, Workflow } from "lucide-react";
 import { Pastille } from "@/components/public/Pastille";
 import { Section } from "@/components/public/Section";
 import { langueCourante } from "@/i18n/dictionnaires";
 import { lireCompetences } from "@/lib/data/contenu";
 import { cn } from "@/lib/utils";
 
-const icones = { projet: SquareKanban, coordination: Workflow, communication: Megaphone, design: Palette };
+const icones = {
+  projet: SquareKanban,
+  coordination: Workflow,
+  communication: Megaphone,
+  social: MessagesSquare,
+  design: Palette,
+  video: Clapperboard,
+};
 
 // Section 3 — Compétences (REGLES_DESIGN.md) : fond blanc.
-// 4 cartes par catégorie ; la première (gestion de projet, l'axe principal) est en orange plein.
+// Une carte par catégorie (6 aujourd'hui, sur 2 colonnes) ; la première (gestion de projet, l'axe principal) est en orange plein.
 // La catégorie « Outils » est un bandeau orange qui défile (inspiration bachirjeeng.netlify.app).
 export async function Competences() {
   const langue = await langueCourante();
@@ -41,14 +48,14 @@ export async function Competences() {
                 "flex flex-col gap-6 rounded-3xl border p-6 transition-shadow lg:p-8",
                 accent
                   ? "border-transparent bg-primary text-primary-foreground"
-                  : "bg-card hover:shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--encre),transparent_70%)]"
+                  : "bg-card hover:shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--encre),transparent_70%)]",
               )}
             >
               <div className="flex items-start gap-4">
                 <span
                   className={cn(
                     "flex size-12 shrink-0 items-center justify-center rounded-full",
-                    accent ? "bg-background text-foreground" : "bg-primary text-primary-foreground"
+                    accent ? "bg-background text-foreground" : "bg-primary text-primary-foreground",
                   )}
                 >
                   <Icone className="size-6" aria-hidden />
@@ -83,7 +90,7 @@ export async function Competences() {
                 aria-hidden={copie === 1 || undefined}
                 className={cn(
                   "flex shrink-0 items-center motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-2 motion-reduce:px-6",
-                  copie === 1 && "motion-reduce:hidden"
+                  copie === 1 && "motion-reduce:hidden",
                 )}
               >
                 {outils.map((o) => (
