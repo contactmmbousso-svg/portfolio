@@ -756,6 +756,24 @@
 
 ---
 
+### Étape 17 octies — Logo African Skin & Hair, étiquettes du badge sur mobile et vidéos agrandies
+- **Date :** 2026-12-08
+- **Prompt initial (résumé) :**
+  > Les personnes filmées dans les vidéos sont d'accord. Le logo African Skin & Hair (signature « baay art ») est mon ancien logo. Sur mobile, les étiquettes « Actuellement » et « Certifiée » ne sont pas au même endroit que sur la version web : je les veux sur le badge, comme sur ordinateur (capture jointe).
+  > (Ensuite) Pour la section vidéo : quand on lance une vidéo, elle doit s'ouvrir, s'agrandir, et on la regarde.
+- **Résultat obtenu :**
+  1. Logo African Skin & Hair converti en WebP (18 Ko) et ajouté au classeur « Logos » (6 visuels), migration 9.
+  2. Badge de l'« À propos » : sur mobile, les 3 étiquettes sont maintenant sur les bords du badge, aux mêmes hauteurs que sur ordinateur (avant : une près du cordon, une sous le badge, la troisième masquée). Elles sont un peu plus petites sur mobile pour ne pas sortir de l'écran.
+  3. Publicités : au clic sur « Lire », la vidéo s'ouvre en grand par-dessus la page (fond sombre, effet d'agrandissement) et démarre ; ✕, Échap ou clic à côté la referment. Nouveau texte « Fermer la vidéo » (migration 10, modifiable dans Textes des sections).
+- **Problèmes rencontrés :** à la première hauteur, « Certifiée » cachait le début du nom sur mobile → remontée un peu (55 % au lieu de 60 %).
+- **Prompt amélioré :**
+  > Sur mobile, place les étiquettes du badge aux mêmes endroits que sur ordinateur (capture jointe), sans cacher le visage ni le nom ; vérifie sur un écran de 375 px.
+- **Leçon :** une capture d'écran vaut mieux qu'une longue description : elle montre exactement le résultat attendu.
+- **Vérification :** prettier, `tsc --noEmit`, lint et `next build` réussis ; vérifié dans l'aperçu à 390 px (étiquettes sur le badge) classeur Logos à 6 visuels, vidéos agrandies testées à 390 px et 1280 px (lecture automatique, fermeture par ✕ et Échap).
+- **Commit :** `feat: logo African Skin & Hair, badge mobile comme sur ordinateur et vidéos agrandies au clic`
+
+---
+
 ## Sélection finale
 
 ### 10 meilleurs prompts

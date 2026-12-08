@@ -482,6 +482,25 @@
   animation: distribuer-carte 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
 }
 
+/* Publicités : la vidéo s'agrandit depuis le centre, sur un fond qui apparaît en fondu */
+@keyframes fondu-video {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes agrandir-video {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@utility animer-fondu-video {
+  animation: fondu-video 0.3s ease-out both;
+}
+@utility animer-agrandissement-video {
+  animation: agrandir-video 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.05) both;
+}
+
 /* Écran de chargement : le nom s'écrit de gauche à droite, puis l'écran glisse vers le haut */
 @keyframes ecrire-nom {
   from {

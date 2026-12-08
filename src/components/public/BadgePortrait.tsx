@@ -9,12 +9,9 @@ import { cn } from "@/lib/utils";
 const icones = { briefcase: Briefcase, trophy: Trophy, badge: BadgeCheck };
 
 // Position de chaque carte autour du badge.
-// Mobile : une à côté du cordon, une sous le badge. Ordinateur : sur les bords du badge.
-const positionsCartes = [
-  "top-0 -left-2 lg:top-[14%] lg:-left-16",
-  "bottom-0 -right-2 lg:bottom-auto lg:top-[46%] lg:-right-14",
-  "hidden lg:flex lg:top-[60%] lg:-left-20",
-];
+// Sur les bords du badge, à la même hauteur sur mobile et sur ordinateur (demande du 2026-12-08) ;
+// sur mobile, elles débordent moins de l'écran (marges plus petites).
+const positionsCartes = ["top-[14%] -left-1 lg:-left-16", "top-[46%] -right-1 lg:-right-14", "top-[55%] -left-1 lg:top-[60%] lg:-left-20"];
 
 // Inclinaison maximale du badge sous la souris (en degrés) : légère, pour ne pas gêner la lecture
 const INCLINAISON_MAX = 6;
@@ -80,7 +77,7 @@ export function BadgePortrait({ photo, prenom, nom, titre, localisation, email, 
   // [zoom:0.88] : le badge et ses cartes forment un tout ; on réduit l'ensemble d'un coup,
   // pour que les cartes gardent leur taille et leur place par rapport au badge.
   return (
-    <div ref={scene} className="group relative mx-auto flex w-full max-w-[440px] flex-col items-center pb-24 [zoom:0.88] lg:pb-6">
+    <div ref={scene} className="group relative mx-auto flex w-full max-w-[440px] flex-col items-center pb-6 [zoom:0.88]">
       {/* Décor derrière le badge : halo et grand cercle orange */}
       <div
         aria-hidden
@@ -198,7 +195,7 @@ export function BadgePortrait({ photo, prenom, nom, titre, localisation, email, 
 
       {/* Cartes d'information : elles tombent l'une après l'autre, puis flottent.
           Masquées quand le badge est retourné, pour ne pas cacher ses liens. */}
-      <div className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300 group-has-[[aria-pressed=true]]:opacity-0 lg:top-auto lg:aspect-[4/5]">
+      <div className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300 group-has-[[aria-pressed=true]]:opacity-0 top-auto aspect-[4/5]">
         {cartes.map((c, i) => {
           const Icone = icones[c.icone];
           return (
@@ -208,15 +205,15 @@ export function BadgePortrait({ photo, prenom, nom, titre, localisation, email, 
               style={{ animationDelay: `${1.2 + i * 0.25}s` }}
             >
               <div
-                className="animer-flottement flex max-w-[13rem] items-center gap-2 rounded-xl border bg-card p-2 pr-3 shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--encre),transparent_60%)]"
+                className="animer-flottement flex max-w-[10.5rem] items-center gap-2 rounded-xl border bg-card p-1.5 pr-2.5 sm:max-w-[13rem] sm:p-2 sm:pr-3 shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--encre),transparent_60%)]"
                 style={{ animationDelay: `${i * -2}s` }}
               >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <span className="flex size-7 shrink-0 sm:size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
                   <Icone className="size-4" aria-hidden />
                 </span>
                 <span className="flex flex-col leading-tight">
                   <span className="text-etiquette font-bold uppercase tracking-wide text-lien">{c.surTitre}</span>
-                  <span className="text-petit leading-snug font-medium">{c.texte}</span>
+                  <span className="text-[0.8rem] leading-snug font-medium sm:text-petit">{c.texte}</span>
                 </span>
               </div>
             </div>

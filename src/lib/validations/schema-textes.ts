@@ -106,7 +106,14 @@ export const GROUPES_TEXTES = [
   },
   {
     id: "publicites_section",
-    cles: ["publicites.sur_titre", "publicites.titre_debut", "publicites.titre_mot_cle", "publicites.introduction", "publicites.lire"],
+    cles: [
+      "publicites.sur_titre",
+      "publicites.titre_debut",
+      "publicites.titre_mot_cle",
+      "publicites.introduction",
+      "publicites.lire",
+      "publicites.fermer",
+    ],
   },
   { id: "chargement", cles: ["chargement.sous_titre", "chargement.texte"] },
   { id: "interface_navigation", cles: clesInterface("navigation") },

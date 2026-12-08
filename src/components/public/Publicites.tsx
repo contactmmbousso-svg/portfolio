@@ -24,7 +24,15 @@ export async function Publicites() {
       <ul className="grid items-start gap-6 md:grid-cols-2">
         {liste.map((p, i) => (
           <li key={p.id} className="apparition-defilement flex flex-col overflow-hidden rounded-3xl border bg-background">
-            <LecteurPublicite video={p.video} apercu={p.apercu} format={p.format} titre={p.titre} libelleLire={t.lire} numero={i + 1} />
+            <LecteurPublicite
+              video={p.video}
+              apercu={p.apercu}
+              format={p.format}
+              titre={p.titre}
+              libelleLire={t.lire}
+              libelleFermer={t.fermer}
+              numero={i + 1}
+            />
             <div className="flex flex-col gap-1 p-5 sm:p-6">
               <h3 className="text-h3">{p.titre}</h3>
               {p.description && <p className="text-muted-foreground">{p.description}</p>}

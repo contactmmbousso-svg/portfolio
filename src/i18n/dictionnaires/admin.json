@@ -745,6 +745,7 @@
       "publicites.titre_mot_cle": "Fin du titre, en orange",
       "publicites.introduction": "Phrase d'introduction",
       "publicites.lire": "Bouton « lire la vidéo » (lu par les lecteurs d'écran)",
+      "publicites.fermer": "Bouton « fermer la vidéo agrandie » (lu par les lecteurs d'écran)",
       "chargement.sous_titre": "Petite ligne en bas à gauche (après le nom)",
       "chargement.texte": "Message lu par les lecteurs d'écran pendant le chargement",
       "creations.visuels": "Mot après le nombre de visuels (ex. « 9 visuels »)",
