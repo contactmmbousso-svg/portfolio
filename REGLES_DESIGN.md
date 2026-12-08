@@ -88,6 +88,7 @@
 ## 8. Accessibilité et performance
 - Contraste minimal à respecter : WCAG AA (4,5:1 pour le texte, 3:1 pour les gros titres)
 - Navigation au clavier et focus visible sur tous les éléments cliquables
+  - Exception validée le 2026-12-08 : le logo n'a ni carré ni trait au focus, il reste tel quel (« Mame Bousso. »)
 - Poids maximal d'une image : 300 Ko, au format WebP
 - Score Lighthouse minimal visé : 90 en performance, accessibilité, bonnes pratiques et SEO
 
