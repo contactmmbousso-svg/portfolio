@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import type { Langue } from "@/i18n/config";
-import { clientPublic, urlDocument, urlImage } from "@/lib/supabase/public";
+import { clientPublic, urlDocument, urlImage, urlVideo } from "@/lib/supabase/public";
 
 // =====================================================================
 // Lecture du contenu du site dans Supabase (étape 9).
@@ -71,6 +71,15 @@ type LigneAnnee = Bilingue<"titre"> & { annee: string; scenes_parcours: LigneSce
 type LigneReseau = { reseau: string; url: string; ordre: number };
 type LigneSeo = Bilingue<"titre_site" | "description"> & { image_partage_url: string | null };
 type LigneTexte = { cle: string; texte_fr: string; texte_en: string };
+export type CategorieCreation = "affiche" | "logo" | "brochure";
+type LigneCreation = Bilingue<"titre" | "client"> & { id: number; categorie: CategorieCreation; image_url: string; ordre: number };
+type LignePublicite = Bilingue<"titre" | "description"> & {
+  id: number;
+  video_url: string;
+  apercu_url: string | null;
+  format: "paysage" | "portrait";
+  ordre: number;
+};
 export type LigneApparence = {
   couleur_principale: string;
   couleur_secondaire: string;
@@ -95,6 +104,8 @@ type Contenu = {
   seo: LigneSeo;
   textes: LigneTexte[];
   apparence: LigneApparence;
+  creations: LigneCreation[];
+  publicites: LignePublicite[];
 };
 
 // Arrête la lecture si Supabase répond une erreur (message générique, sans détail technique pour le visiteur)
@@ -112,23 +123,44 @@ export async function lireContenu(): Promise<Contenu> {
   cacheTag(ETIQUETTE_CONTENU);
 
   const s = clientPublic();
-  const [profil, cartesHero, chiffres, atouts, interets, categories, competences, projets, experiences, annees, reseaux, seo, textes, apparence] =
-    await Promise.all([
-      s.from("profil").select("*").single(),
-      s.from("cartes_hero").select("*"),
-      s.from("chiffres_cles").select("*"),
-      s.from("atouts").select("*"),
-      s.from("centres_interet").select("*"),
-      s.from("categories_competences").select("*"),
-      s.from("competences").select("*"),
-      s.from("projets").select("*, images_projets(*)"),
-      s.from("experiences").select("*"),
-      s.from("annees_parcours").select("*, scenes_parcours(*, images_scenes(*))"),
-      s.from("liens_sociaux").select("*"),
-      s.from("seo").select("*").single(),
-      s.from("textes_sections").select("*"),
-      s.from("apparence").select("couleur_principale, couleur_secondaire, couleur_accent, police_titres, police_texte, mode_sombre_actif").single(),
-    ]);
+  const [
+    profil,
+    cartesHero,
+    chiffres,
+    atouts,
+    interets,
+    categories,
+    competences,
+    projets,
+    experiences,
+    annees,
+    reseaux,
+    seo,
+    textes,
+    apparence,
+    creations,
+    publicites,
+  ] = await Promise.all([
+    s.from("profil").select("*").single(),
+    s.from("cartes_hero").select("*"),
+    s.from("chiffres_cles").select("*"),
+    s.from("atouts").select("*"),
+    s.from("centres_interet").select("*"),
+    s.from("categories_competences").select("*"),
+    s.from("competences").select("*"),
+    s.from("projets").select("*, images_projets(*)"),
+    s.from("experiences").select("*"),
+    s.from("annees_parcours").select("*, scenes_parcours(*, images_scenes(*))"),
+    s.from("liens_sociaux").select("*"),
+    s.from("seo").select("*").single(),
+    s.from("textes_sections").select("*"),
+    s
+      .from("apparence")
+      .select("couleur_principale, couleur_secondaire, couleur_accent, police_titres, police_texte, mode_sombre_actif")
+      .single(),
+    s.from("creations").select("*"),
+    s.from("publicites").select("*"),
+  ]);
 
   return {
     profil: verifier(profil, "profil") as LigneProfil,
@@ -150,6 +182,8 @@ export async function lireContenu(): Promise<Contenu> {
     seo: verifier(seo, "seo") as LigneSeo,
     textes: verifier(textes, "textes_sections") as LigneTexte[],
     apparence: verifier(apparence, "apparence") as LigneApparence,
+    creations: parOrdre(verifier(creations, "creations") as LigneCreation[]),
+    publicites: parOrdre(verifier(publicites, "publicites") as LignePublicite[]),
   };
 }
 
@@ -196,7 +230,12 @@ export async function lireTextesInterface(langue: Langue): Promise<Record<string
 
 /** Nom du fichier téléchargé : « CV-Prénom-NOM.pdf », sans accents ni espaces. */
 function nomFichierCv(prenom: string, nom: string) {
-  const propre = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const propre = (s: string) =>
+    s
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .replace(/[^A-Za-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
   return `CV-${propre(prenom)}-${propre(nom.toUpperCase())}.pdf`;
 }
 
@@ -349,4 +388,41 @@ export async function lireSeo(langue: Langue) {
     description: tr(seo, "description", langue) as string,
     image: urlImage(seo.image_partage_url),
   };
+}
+
+/** Section « Créations » : affiches, logos, brochures et supports (module Admin « Créations et publicités »). */
+export async function lireCreations(langue: Langue) {
+  const contenu = await lireContenu();
+  return {
+    t: textesDe(contenu, "creations", langue),
+    liste: contenu.creations.map((c) => ({
+      id: c.id,
+      categorie: c.categorie,
+      titre: tr(c, "titre", langue) as string,
+      client: tr(c, "client", langue) as string,
+      image: urlImage(c.image_url) as string,
+    })),
+  };
+}
+
+/** Section « Publicités » : vidéos publicitaires. */
+export async function lirePublicites(langue: Langue) {
+  const contenu = await lireContenu();
+  return {
+    t: textesDe(contenu, "publicites", langue),
+    liste: contenu.publicites.map((p) => ({
+      id: p.id,
+      titre: tr(p, "titre", langue) as string,
+      description: tr(p, "description", langue) as string,
+      video: urlVideo(p.video_url) as string,
+      apercu: urlImage(p.apercu_url),
+      format: p.format,
+    })),
+  };
+}
+
+/** Textes de l'écran de chargement (nom du logo + petite ligne sous le nom). */
+export async function lireChargement(langue: Langue) {
+  const contenu = await lireContenu();
+  return textesDe(contenu, "chargement", langue);
 }

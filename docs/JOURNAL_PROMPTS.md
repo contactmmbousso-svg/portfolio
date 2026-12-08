@@ -732,6 +732,28 @@
 - **Vérification :** prettier, `tsc --noEmit` et lint réussis ; testé dans l'aperçu sur ordinateur et mobile (entrée, bouton « Passer », lecture, pas de défilement horizontal, aucune erreur) ; IKIGAÏ Market vérifié sur le site en ligne.
 - **Commits :** `feat: salle de cinéma avec billet d'entrée, portes et vue depuis les fauteuils` · `fix: un seul billet coupé sur l'accueil, puis les rideaux s'ouvrent dans la salle`
 
+
+### Étape 17 septies — Créations, Publicités, écran de chargement et transitions
+- **Date :** 2026-12-08
+- **Prompts initiaux (résumés) :**
+  > Dans ref, il y a « Affiches & Logo » : prends-les. Inspire-toi du site de Bachir pour montrer mes affiches, sans faire exactement pareil : une section avec « Tout », « Affiches », « Logos », « Brochures ». Le dossier « ikigaï » (3 maquettes) va dans le projet IKIGAÏ.
+  > Il y a aussi deux vidéos publicitaires : mets une section « Publicités ». Pas de lien YouTube, mets-les directement dans le site.
+  > Fais-moi des pages de chargement comme dans le site de Bachir.
+  > (Après la première version) Les affiches éparpillées prennent trop de place : range-les dans un classeur par type ; au clic, elles sortent comme des cartes qu'on distribue, et on les regarde.
+  > Ajoute ça dans le classeur logo (4 images collées dans la conversation : IKIGAÏ Market, Roots & Co, Panda Pack, Drepa'Help).
+- **Résultat obtenu :**
+  1. Claude a étudié le site de Bachir (filtres en pastilles, écran de chargement avec pourcentage, panneau entre les pages), puis proposé une maquette interactive, validée.
+  2. Images converties en WebP de 32 à 182 Ko ; vidéos allégées avec ffmpeg (IKIGAÏ : 463 Mo → 16 Mo ; Jumia : 59 Mo → 14 Mo) et une image d'aperçu pour chacune.
+  3. Base : tables `creations` et `publicites`, espace de stockage « videos » (50 Mo par fichier), règles RLS, 13 créations, 2 publicités, 3 maquettes ajoutées à la galerie d'IKIGAÏ, textes FR/EN. Puis 4 logos de plus (IKIGAÏ Market, Roots & Co, Panda Pack, Drepa'Help) : le classeur Logos passe à 5 visuels.
+  4. Site : section Créations (d'abord filtres + mosaïque, puis, à la demande de Mame Bousso, **un classeur par type** : les visuels dépassent du haut ; au clic, le classeur s'ouvre et ses cartes se distribuent une à une sur une « table » ; clic sur une carte = grande image), section Publicités (vidéo lancée au clic), écran de chargement 0 → 100 %, transition entre les pages.
+  5. Admin : nouveau module « Créations et publicités » (ajouter, réordonner, retirer avec confirmation ; images allégées automatiquement ; vidéos envoyées directement dans Supabase grâce à une autorisation d'envoi à usage unique) ; titres et boutons dans « Textes des sections ».
+- **Problèmes rencontrés :** les vidéos étaient trop lourdes pour le stockage (limite de 50 Mo) → allégées, et rangées avec les images de départ dans le dossier `public/` du site. Une vidéo de 50 Mo ne peut pas passer par le serveur du site (limite d'envoi) → le navigateur l'envoie directement à Supabase. Les nouveaux textes n'apparaissaient pas en local → le serveur de test gardait une ancienne copie en mémoire ; redémarré. Le logo African Skin & Hair porte le filigrane « baay art » → laissé de côté en attendant la réponse de Mame Bousso.
+- **Prompt amélioré :**
+  > Lis les règles. Dans ref/« Affiches & Logo » et ref/ikigaï, il y a mes visuels, et deux vidéos dans ref/. Inspire-toi de <site> (filtres, chargement, transitions) sans le copier : montre-moi d'abord une maquette. Allège images et vidéos, rends tout modifiable dans l'Admin, et vérifie sur ordinateur et mobile.
+- **Leçon :** une vidéo se prépare comme une image : on l'allège avant de la mettre en ligne ; et on montre une maquette avant de coder. Une galerie doit rester compacte : on range d'abord, on déploie au clic.
+- **Vérification :** prettier, `tsc --noEmit` et lint réussis ; testé dans l'aperçu sur ordinateur et mobile (classeurs et distribution des cartes, 3 classeurs côte à côte sur mobile, grande image et flèches, lecture des deux vidéos, chargement 0 → 100 %, transition vers une page projet, galerie IKIGAÏ, enregistrement du module Admin).
+- **Commit :** `feat: sections Créations et Publicités, écran de chargement et transitions entre les pages`
+
 ---
 
 ## Sélection finale

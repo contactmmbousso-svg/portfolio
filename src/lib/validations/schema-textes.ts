@@ -5,7 +5,8 @@ import type { Erreurs } from "@/lib/validations/schema-profil";
 
 // Règles du module « Textes des sections », partagées par le formulaire (navigateur) et la Server Action (serveur).
 // Ce module rassemble les petits textes qui ne sont modifiables dans aucun autre module :
-//  - textes déjà en base (table `textes_sections`) : formulaire de contact, salle de cinéma ;
+//  - textes déjà en base (table `textes_sections`) : formulaire de contact, salle de cinéma, sections Créations
+//    et Publicités, écran de chargement ;
 //  - textes de l'interface (menu, pied de page, pages projet, page 404) : leur valeur par défaut est écrite
 //    dans src/i18n/dictionnaires/fr.json et en.json ; une version modifiée est enregistrée en base sous la clé
 //    « interface.<groupe>.<nom> » et remplace la valeur par défaut sur le site.
@@ -83,6 +84,31 @@ export const GROUPES_TEXTES = [
       "parcours.bouton_retour",
     ],
   },
+  {
+    id: "creations_section",
+    cles: [
+      "creations.sur_titre",
+      "creations.titre_debut",
+      "creations.titre_mot_cle",
+      "creations.introduction",
+      "creations.filtre_affiches",
+      "creations.filtre_logos",
+      "creations.filtre_brochures",
+      "creations.filtres",
+      "creations.visuels",
+      "creations.ouvrir",
+      "creations.refermer",
+      "creations.agrandir",
+      "creations.fermer",
+      "creations.precedente",
+      "creations.suivante",
+    ],
+  },
+  {
+    id: "publicites_section",
+    cles: ["publicites.sur_titre", "publicites.titre_debut", "publicites.titre_mot_cle", "publicites.introduction", "publicites.lire"],
+  },
+  { id: "chargement", cles: ["chargement.sous_titre", "chargement.texte"] },
   { id: "interface_navigation", cles: clesInterface("navigation") },
   { id: "interface_pied_de_page", cles: clesInterface("piedDePage") },
   { id: "interface_projets", cles: clesInterface("projets") },

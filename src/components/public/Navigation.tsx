@@ -19,6 +19,7 @@ export async function Navigation() {
         { ancre: "a-propos", libelle: n.aPropos },
         { ancre: "competences", libelle: n.competences },
         { ancre: "projets", libelle: n.projets },
+        { ancre: "creations", libelle: n.creations },
         { ancre: "parcours", libelle: n.parcours },
         { ancre: "contact", libelle: n.contact },
       ]}

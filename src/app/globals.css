@@ -464,6 +464,69 @@
   animation: arriver-carte 0.8s cubic-bezier(0.22, 0.9, 0.3, 1) both;
 }
 
+/* Créations : les cartes sortent du classeur (en haut) et se posent une à une sur la table, un peu de travers */
+@keyframes distribuer-carte {
+  from {
+    opacity: 0;
+    transform: translateY(-180px) rotate(-24deg) scale(0.55);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--inclinaison, 0deg));
+  }
+}
+@utility animer-distribution-carte {
+  animation: distribuer-carte 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+/* Écran de chargement : le nom s'écrit de gauche à droite, puis l'écran glisse vers le haut */
+@keyframes ecrire-nom {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@utility animer-ecriture-nom {
+  animation: ecrire-nom 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
+}
+
+/* Transition entre deux pages : le panneau couvre la nouvelle page le temps d'afficher son nom, puis s'envole vers le haut */
+@keyframes passer-panneau {
+  0%,
+  45% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+@utility animer-passage-panneau {
+  animation: passer-panneau 1.1s cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+@keyframes monter-nom-page {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animer-nom-page {
+  animation: monter-nom-page 0.4s ease-out both;
+}
+
+/* Écran de chargement masqué d'avance (déjà vu pendant cette visite, ou animations réduites) */
+html[data-sans-chargement] .ecran-chargement {
+  display: none;
+}
+
 /* Préférence « réduire les animations » : tout est désactivé (section 7) */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -39,19 +39,62 @@
     "nonLus": "non lus"
   },
   "modules": {
-    "accueil": { "titre": "Tableau de bord", "description": "Vue d'ensemble du portfolio." },
-    "messages": { "titre": "Messages", "description": "Lire les messages reçus par le formulaire de contact." },
-    "profil": { "titre": "Profil et Hero", "description": "Nom, titre, accroche, photo, disponibilité et cartes du Hero." },
-    "a-propos": { "titre": "À propos", "description": "Présentation, chiffres clés, atouts, langues et centres d'intérêt." },
-    "competences": { "titre": "Compétences", "description": "Catégories de compétences et outils du quotidien." },
-    "projets": { "titre": "Projets", "description": "Ajouter, modifier, masquer ou réordonner les projets et leurs photos." },
-    "experiences": { "titre": "Expériences et parcours", "description": "Expériences, formations et chapitres de la salle de cinéma." },
-    "contact": { "titre": "Contact et réseaux", "description": "E-mail, WhatsApp, localisation et liens vers les réseaux." },
-    "cv": { "titre": "CV", "description": "Envoyer le CV au format PDF." },
-    "textes": { "titre": "Textes des sections", "description": "Titres, boutons et petits textes du site, en français et en anglais." },
-    "apparence": { "titre": "Apparence", "description": "Couleurs, polices et logo." },
-    "seo": { "titre": "SEO", "description": "Titre, description et image de partage du site." },
-    "securite": { "titre": "Sécurité", "description": "Mot de passe et sécurité du compte." }
+    "accueil": {
+      "titre": "Tableau de bord",
+      "description": "Vue d'ensemble du portfolio."
+    },
+    "messages": {
+      "titre": "Messages",
+      "description": "Lire les messages reçus par le formulaire de contact."
+    },
+    "profil": {
+      "titre": "Profil et Hero",
+      "description": "Nom, titre, accroche, photo, disponibilité et cartes du Hero."
+    },
+    "a-propos": {
+      "titre": "À propos",
+      "description": "Présentation, chiffres clés, atouts, langues et centres d'intérêt."
+    },
+    "competences": {
+      "titre": "Compétences",
+      "description": "Catégories de compétences et outils du quotidien."
+    },
+    "projets": {
+      "titre": "Projets",
+      "description": "Ajouter, modifier, masquer ou réordonner les projets et leurs photos."
+    },
+    "creations": {
+      "titre": "Créations et publicités",
+      "description": "Affiches, logos, brochures et vidéos publicitaires."
+    },
+    "experiences": {
+      "titre": "Expériences et parcours",
+      "description": "Expériences, formations et chapitres de la salle de cinéma."
+    },
+    "contact": {
+      "titre": "Contact et réseaux",
+      "description": "E-mail, WhatsApp, localisation et liens vers les réseaux."
+    },
+    "cv": {
+      "titre": "CV",
+      "description": "Envoyer le CV au format PDF."
+    },
+    "textes": {
+      "titre": "Textes des sections",
+      "description": "Titres, boutons et petits textes du site, en français et en anglais."
+    },
+    "apparence": {
+      "titre": "Apparence",
+      "description": "Couleurs, polices et logo."
+    },
+    "seo": {
+      "titre": "SEO",
+      "description": "Titre, description et image de partage du site."
+    },
+    "securite": {
+      "titre": "Sécurité",
+      "description": "Mot de passe et sécurité du compte."
+    }
   },
   "accueil": {
     "surTitre": "Tableau de bord",
@@ -116,7 +159,10 @@
       "contrasteBouton": "Pas assez de contraste avec la couleur secondaire : le texte des boutons serait difficile à lire.",
       "contrasteSombre": "Trop foncée pour le mode sombre : elle serait difficile à lire sur fond noir.",
       "contrasteTexte": "Trop claire : le texte et le pied de page seraient difficiles à lire.",
-      "contrasteLien": "Trop claire : les liens seraient difficiles à lire sur fond blanc."
+      "contrasteLien": "Trop claire : les liens seraient difficiles à lire sur fond blanc.",
+      "typeVideo": "Format non accepté : choisissez une vidéo MP4 ou WebM.",
+      "poidsVideo": "Vidéo trop lourde : 50 Mo maximum. Allégez-la d'abord.",
+      "videoVide": "Ajoutez une vidéo, ou retirez cette publicité."
     }
   },
   "profil": {
@@ -160,7 +206,11 @@
       "titre": "Cartes flottantes autour de la photo",
       "carte": "Carte",
       "icone": "Icône",
-      "icones": { "briefcase": "Mallette (travail)", "trophy": "Trophée (prix)", "badge": "Badge (certification)" },
+      "icones": {
+        "briefcase": "Mallette (travail)",
+        "trophy": "Trophée (prix)",
+        "badge": "Badge (certification)"
+      },
       "surTitre": "Petit titre",
       "texte": "Texte"
     },
@@ -229,7 +279,11 @@
       "titreBloc": "Titre du bloc",
       "element": "Centre d'intérêt",
       "icone": "Icône",
-      "icones": { "lecture": "Livre (lecture)", "voyage": "Avion (voyage)", "sport": "Haltère (sport)" },
+      "icones": {
+        "lecture": "Livre (lecture)",
+        "voyage": "Avion (voyage)",
+        "sport": "Haltère (sport)"
+      },
       "texte": "Texte",
       "ajouter": "Ajouter un centre d'intérêt"
     }
@@ -518,9 +572,18 @@
       "lienCv": "Lien dans la section Contact"
     },
     "suggestions": {
-      "bouton_cv": { "fr": "Télécharger mon CV", "en": "Download my résumé" },
-      "libelle_cv": { "fr": "CV", "en": "Résumé" },
-      "lien_cv": { "fr": "Télécharger en PDF", "en": "Download as PDF" }
+      "bouton_cv": {
+        "fr": "Télécharger mon CV",
+        "en": "Download my résumé"
+      },
+      "libelle_cv": {
+        "fr": "CV",
+        "en": "Résumé"
+      },
+      "lien_cv": {
+        "fr": "Télécharger en PDF",
+        "en": "Download as PDF"
+      }
     }
   },
   "textes": {
@@ -559,6 +622,18 @@
       "interface_badge": {
         "titre": "Badge (section À propos)",
         "aide": "Badge avec votre photo, dans la section « À propos ». Au clic, il se retourne et montre vos coordonnées."
+      },
+      "creations_section": {
+        "titre": "Section Créations",
+        "aide": "Titres, noms des classeurs et boutons de la section Créations (page d'accueil)."
+      },
+      "publicites_section": {
+        "titre": "Section Publicités",
+        "aide": "Titres de la section des vidéos publicitaires (page d'accueil)."
+      },
+      "chargement": {
+        "titre": "Écran de chargement",
+        "aide": "Affiché à la première page vue pendant une visite, sous le nom du logo."
       }
     },
     "libelles": {
@@ -652,7 +727,29 @@
       "interface.introuvable.accueil": "Bouton « Retour à l'accueil »",
       "interface.introuvable.projets": "Bouton « Voir mes projets »",
       "interface.badge.retourner": "Bouton qui retourne le badge (lu par les lecteurs d'écran)",
-      "interface.badge.titre_dos": "Titre au dos du badge"
+      "interface.badge.titre_dos": "Titre au dos du badge",
+      "creations.sur_titre": "Petit titre au-dessus",
+      "creations.titre_debut": "Début du grand titre",
+      "creations.titre_mot_cle": "Mot surligné en orange",
+      "creations.introduction": "Phrase d'introduction",
+      "creations.filtre_affiches": "Nom du classeur « affiches »",
+      "creations.filtre_logos": "Nom du classeur « logos »",
+      "creations.filtre_brochures": "Nom du classeur « brochures et supports »",
+      "creations.filtres": "Nom de la liste des classeurs (lu par les lecteurs d'écran)",
+      "creations.agrandir": "Bouton « agrandir » (lu par les lecteurs d'écran)",
+      "creations.fermer": "Bouton « fermer » de la grande image",
+      "creations.precedente": "Bouton « image précédente »",
+      "creations.suivante": "Bouton « image suivante »",
+      "publicites.sur_titre": "Petit titre au-dessus",
+      "publicites.titre_debut": "Début du grand titre",
+      "publicites.titre_mot_cle": "Fin du titre, en orange",
+      "publicites.introduction": "Phrase d'introduction",
+      "publicites.lire": "Bouton « lire la vidéo » (lu par les lecteurs d'écran)",
+      "chargement.sous_titre": "Petite ligne en bas à gauche (après le nom)",
+      "chargement.texte": "Message lu par les lecteurs d'écran pendant le chargement",
+      "creations.visuels": "Mot après le nombre de visuels (ex. « 9 visuels »)",
+      "creations.ouvrir": "« Ouvrir le classeur » (lu par les lecteurs d'écran)",
+      "creations.refermer": "« Refermer le classeur » (lu par les lecteurs d'écran)"
     }
   },
   "apparence": {
@@ -861,5 +958,47 @@
     "surTitre": "Module à venir",
     "texte": "Ce module sera construit à l'étape 12 du projet. En attendant, son contenu reste modifiable directement dans Supabase.",
     "retour": "Retour au tableau de bord"
+  },
+  "creations": {
+    "surTitre": "Contenu du site",
+    "introduction": "Vos affiches, logos et brochures (section « Créations ») et vos vidéos publicitaires (section « Publicités »). Les titres de ces sections se modifient dans « Textes des sections ».",
+    "creations": {
+      "titre": "Créations",
+      "aide": "Chaque création est une image de la mosaïque. Le filtre du site dépend de son type.",
+      "element": "Création",
+      "ajouter": "Ajouter une création",
+      "type": "Type",
+      "types": {
+        "affiche": "Affiche",
+        "logo": "Logo",
+        "brochure": "Brochure ou support imprimé"
+      },
+      "titreCreation": "Titre",
+      "client": "Client ou contexte (petite ligne sous le titre)",
+      "image": "Image"
+    },
+    "publicites": {
+      "titre": "Publicités",
+      "aide": "Chaque publicité est une carte avec sa vidéo. La vidéo ne se télécharge qu'au clic sur « Lire ».",
+      "element": "Publicité",
+      "ajouter": "Ajouter une publicité",
+      "titrePublicite": "Titre",
+      "description": "Description",
+      "format": "Format de la vidéo",
+      "formats": {
+        "paysage": "Paysage (16:9, télévision, YouTube)",
+        "portrait": "Portrait (9:16, réseaux sociaux)"
+      },
+      "apercu": "Image d'aperçu (affichée avant la lecture)",
+      "video": {
+        "titre": "Vidéo",
+        "aucune": "Aucune vidéo.",
+        "choisir": "Choisir une vidéo",
+        "changer": "Remplacer la vidéo",
+        "aide": "MP4 ou WebM, 50 Mo maximum. Allégez d'abord une longue vidéo (720p suffit pour le web). Envoyée tout de suite ; elle apparaîtra sur le site après « Enregistrer ».",
+        "envoi": "Envoi de la vidéo…",
+        "envoyee": "Vidéo envoyée. Pensez à enregistrer."
+      }
+    }
   }
 }

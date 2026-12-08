@@ -37,8 +37,10 @@ export const NOMBRES = {
 
 /** Adresse de la page : lettres minuscules sans accent, chiffres et tirets (ex. ikigai-market). */
 export const MOTIF_SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-/** Chemin d'une image du projet dans le bucket « images » (ex. projets/1733412345-ab12.webp). */
-export const MOTIF_CHEMIN_IMAGE = /^projets\/[a-z0-9][a-z0-9_-]*(\/[a-z0-9][a-z0-9_-]*)*\.(webp|jpe?g|png)$/i;
+/** Chemin d'une image du projet dans le bucket « images » (ex. projets/1733412345-ab12.webp),
+ *  ou image de départ rangée dans le dossier public/creations du site (ex. /creations/ikigai-maquette-panneau.webp). */
+export const MOTIF_CHEMIN_IMAGE =
+  /^(projets\/[a-z0-9][a-z0-9_-]*(\/[a-z0-9][a-z0-9_-]*)*|\/creations\/[a-z0-9][a-z0-9-]*)\.(webp|jpe?g|png)$/i;
 
 /** Propose une adresse à partir d'un titre : « Ikigai Market ! » → « ikigai-market ». */
 export function slugDepuis(titre: string) {

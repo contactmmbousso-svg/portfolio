@@ -24,7 +24,7 @@ export async function lireProfilAdmin() {
     client
       .from("profil")
       .select(
-        "prenom, nom, nom_logo, titre_fr, titre_en, accroche_fr, accroche_en, disponible, disponibilite_fr, disponibilite_en, localisation_fr, localisation_en, photo_url, photo_detouree, alt_photo_fr, alt_photo_en"
+        "prenom, nom, nom_logo, titre_fr, titre_en, accroche_fr, accroche_en, disponible, disponibilite_fr, disponibilite_en, localisation_fr, localisation_en, photo_url, photo_detouree, alt_photo_fr, alt_photo_en",
       )
       .eq("id", 1)
       .single(),
@@ -140,6 +140,36 @@ export async function lireCompetencesAdmin() {
 }
 
 export type DonneesCompetencesAdmin = Awaited<ReturnType<typeof lireCompetencesAdmin>>;
+
+/** Contenu du module « Créations et publicités » : les deux listes, dans l'ordre du site. */
+export async function lireCreationsAdmin() {
+  await exigerAdministratrice();
+  const client = await clientServeur();
+  const [creations, publicites] = await Promise.all([
+    client.from("creations").select("*").order("ordre"),
+    client.from("publicites").select("*").order("ordre"),
+  ]);
+  if (creations.error || publicites.error) throw new Error("Créations introuvables");
+  return {
+    creations: creations.data.map((c) => ({
+      cle: String(c.id),
+      type: c.categorie as string,
+      image: c.image_url as string,
+      titre: { fr: c.titre_fr as string, en: c.titre_en as string },
+      client: { fr: c.client_fr as string, en: c.client_en as string },
+    })),
+    publicites: publicites.data.map((p) => ({
+      cle: String(p.id),
+      format: p.format as string,
+      video: p.video_url as string,
+      apercu: (p.apercu_url as string | null) ?? "",
+      titre: { fr: p.titre_fr as string, en: p.titre_en as string },
+      description: { fr: p.description_fr as string, en: p.description_en as string },
+    })),
+  };
+}
+
+export type DonneesCreationsAdmin = Awaited<ReturnType<typeof lireCreationsAdmin>>;
 
 /** Liste des projets (publiés ET masqués : l'administratrice voit tout) et titres de la section. */
 export async function lireProjetsAdmin() {
@@ -291,7 +321,14 @@ export async function lireParcoursAdmin() {
 export type DonneesParcoursAdmin = Awaited<ReturnType<typeof lireParcoursAdmin>>;
 
 type ImageAdmin = { cle: string; url: string; alt: { fr: string; en: string } };
-type SceneAdmin = { cle: string; date_debut: string; date_fin: string; titre: { fr: string; en: string }; recit: { fr: string; en: string }; images: ImageAdmin[] };
+type SceneAdmin = {
+  cle: string;
+  date_debut: string;
+  date_fin: string;
+  titre: { fr: string; en: string };
+  recit: { fr: string; en: string };
+  images: ImageAdmin[];
+};
 
 /** Un chapitre (une année) de la salle de cinéma ; null si l'identifiant n'existe pas. Sans identifiant : chapitre vide. */
 export async function lireChapitreAdmin(id: number | null) {
@@ -299,7 +336,11 @@ export async function lireChapitreAdmin(id: number | null) {
   if (id === null) return { id: null, annee: "", titre: deux("", ""), scenes: [] as SceneAdmin[] };
 
   const client = await clientServeur();
-  const { data: c, error } = await client.from("annees_parcours").select("*, scenes_parcours(*, images_scenes(*))").eq("id", id).maybeSingle();
+  const { data: c, error } = await client
+    .from("annees_parcours")
+    .select("*, scenes_parcours(*, images_scenes(*))")
+    .eq("id", id)
+    .maybeSingle();
   if (error) throw new Error("Chapitre illisible");
   if (!c) return null;
 
@@ -309,20 +350,18 @@ export async function lireChapitreAdmin(id: number | null) {
     id: c.id as number,
     annee: c.annee as string,
     titre: deux(c.titre_fr, c.titre_en),
-    scenes: parOrdre(c.scenes_parcours as (Ligne & Record<string, unknown>)[]).map(
-      (s): SceneAdmin => ({
-        cle: String(s.id),
-        date_debut: (s.date_debut as string | null) ?? "",
-        date_fin: (s.date_fin as string | null) ?? "",
-        titre: deux(s.titre_fr as string, s.titre_en as string),
-        recit: deux(s.recit_fr as string, s.recit_en as string),
-        images: parOrdre(s.images_scenes as (Ligne & { url: string; alt_fr: string; alt_en: string })[]).map((i) => ({
-          cle: String(i.id),
-          url: i.url,
-          alt: deux(i.alt_fr, i.alt_en),
-        })),
-      })
-    ),
+    scenes: parOrdre(c.scenes_parcours as (Ligne & Record<string, unknown>)[]).map((s): SceneAdmin => ({
+      cle: String(s.id),
+      date_debut: (s.date_debut as string | null) ?? "",
+      date_fin: (s.date_fin as string | null) ?? "",
+      titre: deux(s.titre_fr as string, s.titre_en as string),
+      recit: deux(s.recit_fr as string, s.recit_en as string),
+      images: parOrdre(s.images_scenes as (Ligne & { url: string; alt_fr: string; alt_en: string })[]).map((i) => ({
+        cle: String(i.id),
+        url: i.url,
+        alt: deux(i.alt_fr, i.alt_en),
+      })),
+    })),
   };
 }
 
@@ -436,9 +475,14 @@ export async function lireMessagesAdmin({ nonLusSeulement, page }: { nonLusSeule
   if (liste.error) throw new Error("Messages introuvables");
 
   return {
-    messages: liste.data.map(
-      (m): ApercuMessage => ({ id: String(m.id), nom: m.nom, email: m.email, message: m.message, lu: m.lu, creeLe: m.cree_le }),
-    ),
+    messages: liste.data.map((m): ApercuMessage => ({
+      id: String(m.id),
+      nom: m.nom,
+      email: m.email,
+      message: m.message,
+      lu: m.lu,
+      creeLe: m.cree_le,
+    })),
     page: pageAffichee,
     pages,
     total: total.count ?? 0,
@@ -509,9 +553,14 @@ export async function lireTableauDeBord() {
       competences: competences.count ?? 0,
       experiences: experiences.count ?? 0,
     },
-    derniersMessages: (derniers.data ?? []).map(
-      (m): ApercuMessage => ({ id: String(m.id), nom: m.nom, email: m.email, message: m.message, lu: m.lu, creeLe: m.cree_le })
-    ),
+    derniersMessages: (derniers.data ?? []).map((m): ApercuMessage => ({
+      id: String(m.id),
+      nom: m.nom,
+      email: m.email,
+      message: m.message,
+      lu: m.lu,
+      creeLe: m.cree_le,
+    })),
   };
 }
 

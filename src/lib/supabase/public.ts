@@ -10,10 +10,11 @@ export function clientPublic() {
   return createClient(url, cle, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
-/** Adresse publique d'un fichier du bucket « images » (ex. « parcours/2025-1.webp »). */
+/** Adresse publique d'un fichier du bucket « images » (ex. « parcours/2025-1.webp »).
+ *  Un chemin qui commence par « / » désigne un fichier du dossier public/ du site (contenu de départ). */
 export function urlImage(chemin: string | null | undefined): string | undefined {
   if (!chemin) return undefined;
-  if (/^https?:\/\//.test(chemin)) return chemin;
+  if (/^https?:\/\//.test(chemin) || chemin.startsWith("/")) return chemin;
   return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/${chemin}`;
 }
 
@@ -22,4 +23,11 @@ export function urlDocument(chemin: string | null | undefined): string | undefin
   if (!chemin) return undefined;
   if (/^https?:\/\//.test(chemin)) return chemin;
   return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/documents/${chemin}`;
+}
+
+/** Adresse publique d'une vidéo du bucket « videos » (ou du dossier public/ si le chemin commence par « / »). */
+export function urlVideo(chemin: string | null | undefined): string | undefined {
+  if (!chemin) return undefined;
+  if (/^https?:\/\//.test(chemin) || chemin.startsWith("/")) return chemin;
+  return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/videos/${chemin}`;
 }
