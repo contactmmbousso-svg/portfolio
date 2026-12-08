@@ -756,6 +756,20 @@
 
 ---
 
+### Étape 17 nonies — Petit lecteur flottant pour les publicités
+- **Date :** 2026-12-08
+- **Prompt initial (résumé) :**
+  > C'est parfait que la vidéo s'ouvre en grand. Mais si on continue de faire défiler la page, il faut une lecture flottante, avec la possibilité de la fermer ou de la mettre en pause.
+- **Résultat obtenu :** quand on fait défiler la page pendant une vidéo agrandie, elle se réduit en petit lecteur dans le coin en bas à droite et continue de jouer sans repartir à zéro. Boutons : pause / reprendre, agrandir (retour en grand au même moment de la vidéo), fermer. Une seule vidéo à la fois. 3 nouveaux textes (migration 11), modifiables dans Textes des sections.
+- **Problèmes rencontrés :** sur mobile, le titre ne tenait pas dans le petit lecteur d'une vidéo verticale → masqué à l'écran (toujours lu par les lecteurs d'écran).
+- **Prompt amélioré :**
+  > Quand on fait défiler la page pendant une vidéo agrandie, réduis-la en petit lecteur flottant (pause, agrandir, fermer) qui continue la lecture ; vérifie sur mobile avec la vidéo verticale.
+- **Leçon :** pour que la vidéo ne recommence pas, on garde le même lecteur et on change seulement sa taille et sa place.
+- **Vérification :** prettier, `tsc --noEmit`, lint et `next build` réussis ; testé à 1280 px (Jumia) et 375 px (IKIGAÏ) : réduction au défilement, pause, reprise au même moment (9,8 s), Échap.
+- **Commit :** `feat: petit lecteur flottant pour les publicités pendant le défilement`
+
+---
+
 ### Étape 17 octies — Logo African Skin & Hair, étiquettes du badge sur mobile et vidéos agrandies
 - **Date :** 2026-12-08
 - **Prompt initial (résumé) :**

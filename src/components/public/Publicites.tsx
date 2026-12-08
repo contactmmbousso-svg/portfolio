@@ -29,9 +29,8 @@ export async function Publicites() {
               apercu={p.apercu}
               format={p.format}
               titre={p.titre}
-              libelleLire={t.lire}
-              libelleFermer={t.fermer}
               numero={i + 1}
+              libelles={{ lire: t.lire, fermer: t.fermer, pause: t.pause, reprendre: t.reprendre, agrandir: t.agrandir }}
             />
             <div className="flex flex-col gap-1 p-5 sm:p-6">
               <h3 className="text-h3">{p.titre}</h3>

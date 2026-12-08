@@ -494,6 +494,15 @@
     transform: scale(0.6);
   }
 }
+@keyframes reduire-video {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.85);
+  }
+}
+@utility animer-mini-video {
+  animation: reduire-video 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.05) both;
+}
 @utility animer-fondu-video {
   animation: fondu-video 0.3s ease-out both;
 }
