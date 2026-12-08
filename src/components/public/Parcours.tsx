@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { BilletSalle } from "@/components/public/BilletSalle";
 import { Clapperboard, Play } from "lucide-react";
 import { Section } from "@/components/public/Section";
 import { langueCourante } from "@/i18n/dictionnaires";
@@ -23,7 +23,7 @@ function BobineDecor({ className }: { className: string }) {
 }
 
 // Section 5 de l'accueil — Parcours : bande orange avec un projecteur de lumière et un grand
-// billet de cinéma. Tout le billet est cliquable et mène à la « salle de cinéma » (/[langue]/parcours).
+// billet de cinéma. Un clic sur le billet coupe son talon, puis mène à la « salle de cinéma » (/[langue]/parcours).
 export async function Parcours() {
   const langue = await langueCourante();
   const { t, annees } = await lireParcours(langue);
@@ -62,39 +62,33 @@ export async function Parcours() {
         </h2>
 
         {/* --- Le billet de cinéma (lien vers la salle) --- */}
-        <Link
+        {/* Un seul clic : le talon se coupe, puis on entre dans la salle */}
+        <BilletSalle
           href={`/${langue}/parcours`}
-          aria-label={`${t.boutonEntrer} : ${t.titrePage}`}
-          className="group relative flex w-full max-w-3xl -rotate-2 flex-col rounded-3xl bg-background text-left text-foreground no-underline shadow-[0_24px_60px_-20px_color-mix(in_srgb,var(--encre),transparent_40%)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-0 sm:flex-row"
-        >
-          {/* Partie principale du billet */}
-          <div className="flex flex-1 flex-col gap-4 p-6 sm:p-8">
-            <p className="text-petit font-bold uppercase tracking-[0.25em] text-lien">{t.billetSeance}</p>
-            <p className="font-heading text-h1 leading-none font-extrabold">{t.titrePage}</p>
-            <dl className="grid grid-cols-3 gap-4 border-t-2 border-dashed pt-4">
-              {infos.map((i) => (
-                <div key={i.libelle} className="flex flex-col gap-1">
-                  <dt className="text-etiquette font-bold uppercase tracking-widest text-muted-foreground">{i.libelle}</dt>
-                  <dd className="font-heading text-corps font-extrabold">{i.valeur}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          {/* Séparation en pointillés, avec les deux encoches du billet */}
-          <div aria-hidden className="relative mx-6 border-t-2 border-dashed sm:mx-0 sm:my-6 sm:border-t-0 sm:border-l-2">
-            <span className="absolute -top-10 left-1/2 hidden size-8 -translate-x-1/2 rounded-full bg-primary sm:block" />
-            <span className="absolute -bottom-10 left-1/2 hidden size-8 -translate-x-1/2 rounded-full bg-primary sm:block" />
-          </div>
-
-          {/* Talon du billet : l'appel à l'action */}
-          <div className="flex items-center justify-center gap-4 p-6 sm:w-48 sm:flex-col sm:p-8">
-            <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 group-hover:scale-110">
-              <Play className="size-7 translate-x-0.5 fill-current" aria-hidden />
-            </span>
-            <span className="font-heading text-corps leading-tight font-extrabold sm:text-center">{t.boutonEntrer}</span>
-          </div>
-        </Link>
+          label={`${t.boutonEntrer} : ${t.titrePage}`}
+          principal={
+            <>
+              <p className="text-petit font-bold uppercase tracking-[0.25em] text-lien">{t.billetSeance}</p>
+              <p className="font-heading text-h1 leading-none font-extrabold">{t.titrePage}</p>
+              <dl className="grid grid-cols-3 gap-4 border-t-2 border-dashed pt-4">
+                {infos.map((i) => (
+                  <div key={i.libelle} className="flex flex-col gap-1">
+                    <dt className="text-etiquette font-bold uppercase tracking-widest text-muted-foreground">{i.libelle}</dt>
+                    <dd className="font-heading text-corps font-extrabold">{i.valeur}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          }
+          talon={
+            <>
+              <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 group-hover:scale-110">
+                <Play className="size-7 translate-x-0.5 fill-current" aria-hidden />
+              </span>
+              <span className="font-heading text-corps leading-tight font-extrabold sm:text-center">{t.boutonEntrer}</span>
+            </>
+          }
+        />
       </div>
     </Section>
   );

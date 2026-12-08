@@ -58,11 +58,6 @@ export type TextesCinema = {
   detailsAnnee: string;
   etapes: string;
   moments: string;
-  boutonEntrer: string;
-  billetSeance: string;
-  billetDebut: string;
-  billetChapitres: string;
-  billetFin: string;
 };
 
 // Grains de poussière dans le faisceau du projecteur : positions fixes (identiques côté serveur et navigateur)
@@ -180,13 +175,13 @@ export function SalleCinema({
   const [lecture, setLecture] = useState(false);
   const [compte, setCompte] = useState(3); // compte à rebours d'ouverture (3, 2, 1)
   const [son, setSon] = useState(true); // ambiance sonore voulue par le visiteur
-  const [entree, setEntree] = useState<"billet" | "ouverture" | "fini">("billet"); // billet et portes d'entrée
+  const [entreeFinie, setEntreeFinie] = useState(false); // rideaux d'entrée ouverts
   const pellicule = useRef<HTMLOListElement>(null);
   const listeScenes = useRef<HTMLOListElement>(null);
   const ambiance = useRef<Ambiance | null>(null);
 
   // Avec « réduire les animations », pas d'entrée animée : on arrive directement dans la salle
-  const entreeVisible = entree !== "fini" && !reduit;
+  const entreeVisible = !entreeFinie && !reduit;
   const introVisible = compte > 0 && !reduit;
   const fin = position.chapitre >= total;
   const enLecture = lecture && !fin && !introVisible;
@@ -242,14 +237,8 @@ export function SalleCinema({
     ambiance.current?.projecteur(enLecture);
   }, [enLecture]);
 
-  // Entrée : le talon se déchire, les portes s'ouvrent (1,4 s), puis la salle apparaît
-  const entrer = useCallback(() => setEntree("ouverture"), []);
-  const passerEntree = useCallback(() => setEntree("fini"), []);
-  useEffect(() => {
-    if (entree !== "ouverture") return;
-    const minuteur = setTimeout(() => setEntree("fini"), 1500);
-    return () => clearTimeout(minuteur);
-  }, [entree]);
+  // Entrée : les rideaux s'ouvrent tout seuls (≈ 2 s), puis le compte à rebours démarre
+  const finirEntree = useCallback(() => setEntreeFinie(true), []);
 
   // Compte à rebours (une fois les portes ouvertes), puis le film démarre tout seul
   useEffect(() => {
@@ -332,16 +321,7 @@ export function SalleCinema({
   return (
     // Classe « dark » : la salle est toujours plongée dans le noir, quel que soit le thème choisi
     <section aria-labelledby="titre-parcours" className="dark relative isolate overflow-hidden bg-background py-8 text-foreground lg:py-12">
-      {entreeVisible && (
-        <EntreeCinema
-          textes={textes}
-          premiereAnnee={chapitres[0]?.annee ?? ""}
-          nombreChapitres={total}
-          ouverture={entree === "ouverture"}
-          onEntrer={entrer}
-          onPasser={passerEntree}
-        />
-      )}
+      {entreeVisible && <EntreeCinema onFini={finirEntree} />}
       {/* Décor : halo orange en haut et deux projecteurs qui balaient le ciel, comme une avant-première */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem] overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--primary),transparent_80%),transparent_65%)]" />

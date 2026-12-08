@@ -290,6 +290,47 @@
   animation: balayer 7s ease-in-out infinite alternate;
 }
 
+/* Billet de l'accueil (section Parcours), au clic : le billet tressaille, puis le talon se coupe
+   lentement le long des pointillés et tombe (1,4 s, exception validée : on doit bien voir la coupure) */
+@keyframes secouer-billet {
+  0%,
+  100% {
+    transform: none;
+  }
+  8% {
+    transform: translateY(3px);
+  }
+  18% {
+    transform: translateY(-2px);
+  }
+  28% {
+    transform: none;
+  }
+}
+@utility animer-secousse-billet {
+  animation: secouer-billet 1.4s ease-out both;
+}
+@keyframes couper-talon {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  20% {
+    transform: rotate(2deg);
+  }
+  40% {
+    transform: translate(6px, 4px) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(80px, 260px) rotate(34deg);
+    opacity: 0;
+  }
+}
+@utility animer-coupure-talon {
+  animation: couper-talon 1.4s cubic-bezier(0.55, 0, 0.75, 0.4) both;
+}
+
 /* Salle de cinéma : grains de poussière qui flottent dans le faisceau du projecteur
    (durée et décalage propres à chaque grain, donnés par le composant) */
 @keyframes flotter-poussiere {
