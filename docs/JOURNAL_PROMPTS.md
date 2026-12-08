@@ -717,6 +717,21 @@
 - **Vérification :** prettier, `tsc --noEmit` et lint réussis ; testé dans l'aperçu en clair et en sombre.
 - **Commits :** `style: traînée de la souris claire, digitale et discrète` · `style: effet souris en constellation (points reliés par des fils fins)` · `style: effet souris en grille de points lumineuse`
 
+### Étape 17 sexies — Projet IKIGAÏ Market complet et refonte de la salle de cinéma
+- **Date :** 2026-12-08
+- **Prompts initiaux (résumés) :**
+  > IKIGAÏ Market, ce n'est pas que Scrumban et Trello : c'est tout le Référent Digital. Tout ce que j'ai appris à Sonatel Academy, je l'ai appliqué sur ce projet, et j'ai tout réalisé moi-même.
+  > Je veux qu'on repense carrément la page Parcours : quelque chose de wow, très moderne, qu'on sache tout de suite que c'est une salle de ciné, avec la projection.
+- **Résultat obtenu :**
+  1. IKIGAÏ Market (dans Supabase, FR/EN) : catégorie « Référent Digital », description « tout réalisé moi-même », 8 étapes tirées du CV (gestion de projet, étude de marché, identité visuelle, affiches, maquettes Figma, site web et SEO, vidéo, communication) et 8 étiquettes.
+  2. Salle de cinéma : Claude a proposé 3 maquettes animées (vue depuis les fauteuils, billet et portes, bande-annonce). Choix : billet + portes, puis vue depuis les fauteuils. Le talon du billet se déchire, les portes de velours s'ouvrent, puis l'écran en perspective, le faisceau plein de poussière, les rangées de fauteuils et la lumière de l'écran qui déborde dans la salle.
+- **Problèmes rencontrés :** les portes restent sous la barre de menu (la salle forme son propre « calque ») → gardé, la barre sert de cadre au site. Dans l'éditeur SQL de Supabase, les crochets se ferment tout seuls → requête tapée sur une seule ligne, puis vérifiée caractère par caractère avant de l'exécuter.
+- **Prompt amélioré :**
+  > Lis les règles. Propose-moi 3 maquettes animées pour refaire la page Parcours en vraie salle de cinéma (entrée, écran, projection, fauteuils), en gardant mes contenus modifiables dans l'Admin, le son et « réduire les animations ». Je choisis, puis tu codes et tu vérifies sur ordinateur et mobile.
+- **Leçon :** voir les pistes en maquette avant de coder évite de refaire le travail ; et on peut combiner deux pistes.
+- **Vérification :** prettier, `tsc --noEmit` et lint réussis ; testé dans l'aperçu sur ordinateur et mobile (entrée, bouton « Passer », lecture, pas de défilement horizontal, aucune erreur) ; IKIGAÏ Market vérifié sur le site en ligne.
+- **Commits :** `feat: salle de cinéma avec billet d'entrée, portes et vue depuis les fauteuils`
+
 ---
 
 ## Sélection finale

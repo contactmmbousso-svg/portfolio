@@ -16,16 +16,16 @@
 
 :root {
   /* --- Palette de base (section 2) --- */
-  --orange: #f97316;            /* couleur principale (provisoire, futur logo) */
-  --orange-fonce: #c2410c;      /* liens et petits textes orange sur fond clair */
-  --encre: #0f172a;             /* couleur secondaire */
-  --surface-douce: #fff7ed;     /* fond secondaire clair */
+  --orange: #f97316; /* couleur principale (provisoire, futur logo) */
+  --orange-fonce: #c2410c; /* liens et petits textes orange sur fond clair */
+  --encre: #0f172a; /* couleur secondaire */
+  --surface-douce: #fff7ed; /* fond secondaire clair */
   --texte-secondaire: #475569;
   --bordure: #e5e7eb;
   --succes: #16a34a;
   --erreur: #dc2626;
   --avertissement: #d97706;
-  --fond-clair: #ffffff;        /* reste blanc même en mode sombre (aperçu Apparence, texte des boutons rouges) */
+  --fond-clair: #ffffff; /* reste blanc même en mode sombre (aperçu Apparence, texte des boutons rouges) */
 
   /* --- Correspondance avec les noms attendus par shadcn/ui --- */
   --background: #ffffff;
@@ -35,7 +35,7 @@
   --popover: #ffffff;
   --popover-foreground: var(--encre);
   --primary: var(--orange);
-  --primary-foreground: var(--encre);   /* jamais de texte blanc sur l'orange */
+  --primary-foreground: var(--encre); /* jamais de texte blanc sur l'orange */
   --secondary: var(--encre);
   --secondary-foreground: #ffffff;
   --muted: var(--surface-douce);
@@ -90,7 +90,7 @@
   --border: rgb(245 245 244 / 0.12);
   --input: rgb(245 245 244 / 0.16);
   --ring: var(--orange);
-  --lien: var(--orange);        /* #F97316 sur #0B0B0C : contraste ≈ 7:1 */
+  --lien: var(--orange); /* #F97316 sur #0B0B0C : contraste ≈ 7:1 */
   --pied: #161616;
 
   --sidebar: #161616;
@@ -145,25 +145,25 @@
   --font-heading: var(--font-titres);
 
   /* Tailles (section 3) : mobile → ordinateur, de façon fluide */
-  --text-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);      /* 40 → 72 px */
+  --text-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem); /* 40 → 72 px */
   --text-h1--line-height: 1.1;
-  --text-h2: clamp(2rem, 1.55rem + 1.8vw, 3rem);         /* 32 → 48 px */
+  --text-h2: clamp(2rem, 1.55rem + 1.8vw, 3rem); /* 32 → 48 px */
   --text-h2--line-height: 1.1;
-  --text-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);   /* 22 → 28 px */
+  --text-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem); /* 22 → 28 px */
   --text-h3--line-height: 1.2;
-  --text-corps: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);  /* 16 → 18 px */
+  --text-corps: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); /* 16 → 18 px */
   --text-corps--line-height: 1.6;
-  --text-petit: 0.875rem;                                /* 14 px */
+  --text-petit: 0.875rem; /* 14 px */
   --text-petit--line-height: 1.5;
-  --text-etiquette: 0.75rem;                             /* 12 px : pastilles courtes en gras uniquement */
+  --text-etiquette: 0.75rem; /* 12 px : pastilles courtes en gras uniquement */
   --text-etiquette--line-height: 1.4;
 
   /* Arrondis dérivés de --radius */
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
-  --radius-lg: var(--radius);                 /* 12 px : champs de formulaire */
+  --radius-lg: var(--radius); /* 12 px : champs de formulaire */
   --radius-xl: calc(var(--radius) * 1.5);
-  --radius-2xl: calc(var(--radius) * 2);      /* 24 px : cartes */
+  --radius-2xl: calc(var(--radius) * 2); /* 24 px : cartes */
   --radius-3xl: calc(var(--radius) * 2.5);
   --radius-4xl: calc(var(--radius) * 3);
 }
@@ -288,6 +288,26 @@
 }
 @utility animer-balayage {
   animation: balayer 7s ease-in-out infinite alternate;
+}
+
+/* Salle de cinéma : grains de poussière qui flottent dans le faisceau du projecteur
+   (durée et décalage propres à chaque grain, donnés par le composant) */
+@keyframes flotter-poussiere {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  25%,
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(6px, -40px);
+    opacity: 0;
+  }
+}
+@utility animer-poussiere {
+  animation: flotter-poussiere 5s ease-in-out infinite;
 }
 
 /* Badge du Hero (section 7 : exception validée, plus longue que 600 ms, jouée une seule fois).

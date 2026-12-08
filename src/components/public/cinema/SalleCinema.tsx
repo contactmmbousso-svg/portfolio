@@ -6,6 +6,7 @@ import { Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Ambiance } from "./ambiance";
+import { EntreeCinema } from "./EntreeCinema";
 
 // Une étape (formation, expérience, événement) racontée dans le détail d'une année
 export type DetailCinema = {
@@ -57,7 +58,29 @@ export type TextesCinema = {
   detailsAnnee: string;
   etapes: string;
   moments: string;
+  boutonEntrer: string;
+  billetSeance: string;
+  billetDebut: string;
+  billetChapitres: string;
+  billetFin: string;
 };
+
+// Grains de poussière dans le faisceau du projecteur : positions fixes (identiques côté serveur et navigateur)
+const POUSSIERES = Array.from({ length: 26 }, (_, i) => ({
+  gauche: 50 + Math.sin(i * 12.9898) * 26 * ((i % 7) / 7 + 0.2),
+  bas: 8 + ((i * 37) % 84),
+  duree: 4 + ((i * 13) % 5),
+  delai: -((i * 7) % 9),
+  taille: i % 3 === 0 ? 3 : 2,
+}));
+
+// Rangées de fauteuils, du fond de la salle (petites, près de l'écran) au premier rang (grandes, au premier plan)
+const RANGEES = [
+  { nombre: 17, classe: "h-4 w-5 sm:h-5 sm:w-7", ecart: "gap-1", lumiere: "border-foreground/25" },
+  { nombre: 15, classe: "h-5 w-7 sm:h-7 sm:w-10", ecart: "gap-1 sm:gap-1.5", lumiere: "border-foreground/20" },
+  { nombre: 11, classe: "h-8 w-10 sm:h-11 sm:w-16", ecart: "gap-1.5 sm:gap-2", lumiere: "border-foreground/15" },
+  { nombre: 9, classe: "h-12 w-14 sm:h-16 sm:w-24", ecart: "gap-2 sm:gap-3", lumiere: "border-foreground/10" },
+];
 
 // Durée de projection de chaque image (ou du carton d'une scène sans photo)
 const DUREE_IMAGE = 5500;
@@ -71,13 +94,21 @@ function abonner(rappel: () => void) {
   return () => requete.removeEventListener("change", rappel);
 }
 function usePrefereMoinsDAnimations() {
-  return useSyncExternalStore(abonner, () => window.matchMedia(REQUETE_MOUVEMENT).matches, () => false);
+  return useSyncExternalStore(
+    abonner,
+    () => window.matchMedia(REQUETE_MOUVEMENT).matches,
+    () => false,
+  );
 }
 
 // Le navigateur sait-il produire du son (Web Audio) ? (faux côté serveur)
 const sansAbonnement = () => () => {};
 function useSonDisponible() {
-  return useSyncExternalStore(sansAbonnement, () => "AudioContext" in window || "webkitAudioContext" in window, () => false);
+  return useSyncExternalStore(
+    sansAbonnement,
+    () => "AudioContext" in window || "webkitAudioContext" in window,
+    () => false,
+  );
 }
 
 // Bobine de film (dessin) : tourne quand le film est en lecture
@@ -149,10 +180,13 @@ export function SalleCinema({
   const [lecture, setLecture] = useState(false);
   const [compte, setCompte] = useState(3); // compte à rebours d'ouverture (3, 2, 1)
   const [son, setSon] = useState(true); // ambiance sonore voulue par le visiteur
+  const [entree, setEntree] = useState<"billet" | "ouverture" | "fini">("billet"); // billet et portes d'entrée
   const pellicule = useRef<HTMLOListElement>(null);
   const listeScenes = useRef<HTMLOListElement>(null);
   const ambiance = useRef<Ambiance | null>(null);
 
+  // Avec « réduire les animations », pas d'entrée animée : on arrive directement dans la salle
+  const entreeVisible = entree !== "fini" && !reduit;
   const introVisible = compte > 0 && !reduit;
   const fin = position.chapitre >= total;
   const enLecture = lecture && !fin && !introVisible;
@@ -208,15 +242,24 @@ export function SalleCinema({
     ambiance.current?.projecteur(enLecture);
   }, [enLecture]);
 
-  // Compte à rebours, puis le film démarre tout seul
+  // Entrée : le talon se déchire, les portes s'ouvrent (1,4 s), puis la salle apparaît
+  const entrer = useCallback(() => setEntree("ouverture"), []);
+  const passerEntree = useCallback(() => setEntree("fini"), []);
   useEffect(() => {
-    if (!introVisible) return;
+    if (entree !== "ouverture") return;
+    const minuteur = setTimeout(() => setEntree("fini"), 1500);
+    return () => clearTimeout(minuteur);
+  }, [entree]);
+
+  // Compte à rebours (une fois les portes ouvertes), puis le film démarre tout seul
+  useEffect(() => {
+    if (!introVisible || entreeVisible) return;
     const minuteur = setTimeout(() => {
       setCompte((c) => c - 1);
       if (compte === 1) setLecture(true);
     }, 1000);
     return () => clearTimeout(minuteur);
-  }, [compte, introVisible]);
+  }, [compte, introVisible, entreeVisible]);
 
   // Image suivante, sinon scène suivante, sinon année suivante
   const avancer = useCallback(() => {
@@ -289,6 +332,16 @@ export function SalleCinema({
   return (
     // Classe « dark » : la salle est toujours plongée dans le noir, quel que soit le thème choisi
     <section aria-labelledby="titre-parcours" className="dark relative isolate overflow-hidden bg-background py-8 text-foreground lg:py-12">
+      {entreeVisible && (
+        <EntreeCinema
+          textes={textes}
+          premiereAnnee={chapitres[0]?.annee ?? ""}
+          nombreChapitres={total}
+          ouverture={entree === "ouverture"}
+          onEntrer={entrer}
+          onPasser={passerEntree}
+        />
+      )}
       {/* Décor : halo orange en haut et deux projecteurs qui balaient le ciel, comme une avant-première */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem] overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--primary),transparent_80%),transparent_65%)]" />
@@ -299,10 +352,7 @@ export function SalleCinema({
       <div className="conteneur flex flex-col items-center gap-6">
         <header className="flex flex-col items-center gap-2 text-center">
           <p className="text-petit font-bold uppercase tracking-[0.3em] text-lien">{textes.presente}</p>
-          <h1
-            id="titre-parcours"
-            className="text-h1 [text-shadow:0_0_40px_color-mix(in_srgb,var(--primary),transparent_45%)]"
-          >
+          <h1 id="titre-parcours" className="text-h1 [text-shadow:0_0_40px_color-mix(in_srgb,var(--primary),transparent_45%)]">
             {textes.titrePage}
           </h1>
           <p className="text-muted-foreground">{textes.sousTitrePage}</p>
@@ -312,7 +362,7 @@ export function SalleCinema({
               onClick={() => setSon((s) => !s)}
               className={cn(
                 "mt-2 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-petit backdrop-blur transition-colors",
-                son ? "border-primary/60 bg-primary/10 text-lien" : "border-foreground/20 text-muted-foreground"
+                son ? "border-primary/60 bg-primary/10 text-lien" : "border-foreground/20 text-muted-foreground",
               )}
             >
               {son ? <Volume2 className="size-4" aria-hidden /> : <VolumeX className="size-4" aria-hidden />}
@@ -355,7 +405,7 @@ export function SalleCinema({
                         <span
                           className={cn(
                             "h-1.5 w-full rounded-full transition-colors duration-500",
-                            allume ? "bg-primary shadow-[0_0_10px_var(--primary)]" : vecu ? "bg-primary/30" : "bg-foreground/10"
+                            allume ? "bg-primary shadow-[0_0_10px_var(--primary)]" : vecu ? "bg-primary/30" : "bg-foreground/10",
                           )}
                         />
                         <span className={cn("text-etiquette font-bold", allume ? "text-lien" : "text-muted-foreground")}>{initiale}</span>
@@ -368,8 +418,18 @@ export function SalleCinema({
           )}
         </div>
 
-        {/* --- Scène : rideaux de velours + écran --- */}
-        <div className="relative w-full max-w-4xl px-5 pt-8 pb-6 sm:px-12 sm:pt-11 lg:px-16">
+        {/* --- Scène : rideaux de velours + écran, vu depuis les fauteuils (légère perspective) --- */}
+        <div className="relative w-full max-w-4xl px-5 pt-8 pb-6 [perspective:1600px] sm:px-12 sm:pt-11 lg:px-16">
+          {/* Lumière de l'écran qui se reflète dans la salle : la photo projetée, très floue, déborde autour */}
+          {image && !introVisible && (
+            <div
+              key={`lumiere-${image.src}`}
+              aria-hidden
+              className="animate-in fade-in pointer-events-none absolute -inset-x-[15%] -top-[10%] -bottom-[30%] -z-10 duration-1000"
+            >
+              <Image src={image.src} alt="" fill sizes="10vw" className="object-cover opacity-25 blur-[90px] saturate-150" />
+            </div>
+          )}
           <div aria-hidden className="absolute inset-y-0 left-0 z-10 w-6 rounded-br-3xl sm:w-12 lg:w-16" style={styleVelours} />
           <div aria-hidden className="absolute inset-y-0 right-0 z-10 w-6 rounded-bl-3xl sm:w-12 lg:w-16" style={styleVelours} />
           <div
@@ -378,9 +438,12 @@ export function SalleCinema({
             style={styleVelours}
           />
           {/* Lumière douce au bord de la scène */}
-          <span aria-hidden className="absolute inset-x-[15%] bottom-1 z-20 h-px bg-linear-to-r from-transparent via-primary to-transparent shadow-[0_0_18px_3px_var(--primary)]" />
+          <span
+            aria-hidden
+            className="absolute inset-x-[15%] bottom-1 z-20 h-px bg-linear-to-r from-transparent via-primary to-transparent shadow-[0_0_18px_3px_var(--primary)]"
+          />
 
-          <div className="relative aspect-video overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10 shadow-[0_0_120px_-12px_color-mix(in_srgb,var(--foreground),transparent_65%)]">
+          <div className="relative aspect-video origin-bottom overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10 shadow-[0_0_140px_-10px_color-mix(in_srgb,var(--foreground),transparent_55%)] [transform:rotateX(4deg)]">
             {introVisible ? (
               // Amorce de film : compte à rebours 3, 2, 1
               <div className="absolute inset-0 flex items-center justify-center">
@@ -483,30 +546,54 @@ export function SalleCinema({
           </div>
         )}
 
-        {/* --- La salle : faisceau lumineux au-dessus des rangées de fauteuils, disposées en arc --- */}
-        <div aria-hidden className="relative -my-6 h-24 w-full max-w-4xl sm:h-32">
-          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 overflow-hidden pb-1">
-            {[13, 15, 17].map((nombre, rang) => (
-              <div key={rang} className="flex gap-1 sm:gap-1.5">
-                {Array.from({ length: nombre }, (_, i) => {
-                  const ecart = i - (nombre - 1) / 2;
+        {/* --- La salle, vue depuis les fauteuils : rangées de plus en plus grandes vers nous,
+             éclairées par l'écran, et le faisceau du projecteur qui passe au-dessus, plein de poussière --- */}
+        <div aria-hidden className="relative -mt-8 -mb-4 h-44 w-full max-w-5xl sm:h-60">
+          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1.5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] sm:gap-2">
+            {RANGEES.map((rangee, rang) => (
+              <div key={rang} className={cn("flex", rangee.ecart, rang === RANGEES.length - 1 && "-mb-6 sm:-mb-8")}>
+                {Array.from({ length: rangee.nombre }, (_, i) => {
+                  const ecart = i - (rangee.nombre - 1) / 2;
                   return (
                     <span
                       key={i}
-                      className="h-5 w-6 rounded-t-[45%] border-t border-foreground/15 bg-card sm:h-7 sm:w-9"
-                      style={{ transform: `translateY(${-(ecart * ecart) * 0.25}px)` }}
+                      className={cn(
+                        "shrink-0 rounded-t-[42%] border-t-2 bg-linear-to-b from-card to-background",
+                        rangee.classe,
+                        rangee.lumiere,
+                      )}
+                      // Rangées en arc, comme dans une vraie salle
+                      style={{ transform: `translateY(${-(ecart * ecart) * (0.15 + rang * 0.12)}px)` }}
                     />
                   );
                 })}
               </div>
             ))}
           </div>
+          {/* Faisceau : part de l'objectif du projecteur (en bas, au centre) et s'élargit vers l'écran */}
           <div
             className={cn(
-              "absolute inset-0 bg-linear-to-t from-foreground/30 to-foreground/0 mix-blend-screen [clip-path:polygon(0_0,100%_0,52%_100%,48%_100%)]",
-              enLecture && "animer-scintillement"
+              "absolute inset-x-0 -top-10 bottom-0 bg-linear-to-t from-foreground/35 via-foreground/10 to-foreground/0 mix-blend-screen [clip-path:polygon(4%_0,96%_0,51.5%_100%,48.5%_100%)]",
+              enLecture && "animer-scintillement",
             )}
           />
+          {/* Poussière qui flotte dans la lumière */}
+          <div className="absolute inset-x-0 -top-10 bottom-0 [clip-path:polygon(4%_0,96%_0,51.5%_100%,48.5%_100%)]">
+            {POUSSIERES.map((p, i) => (
+              <span
+                key={i}
+                className="animer-poussiere absolute rounded-full bg-foreground/70"
+                style={{
+                  left: `${p.gauche.toFixed(2)}%`,
+                  bottom: `${p.bas}%`,
+                  width: p.taille,
+                  height: p.taille,
+                  animationDuration: `${p.duree}s`,
+                  animationDelay: `${p.delai}s`,
+                }}
+              />
+            ))}
+          </div>
         </div>
 
         {/* --- Le projecteur : bobines, objectif et commandes --- */}
@@ -520,13 +607,27 @@ export function SalleCinema({
             <Bobine tourne={enLecture} />
           </div>
           <div className="-mt-2 flex items-center gap-2 rounded-full border border-primary/40 bg-card/90 p-1.5 shadow-[0_0_40px_-16px_var(--primary)] backdrop-blur">
-            <Button variant="ghost" size="icon-sm" className="rounded-full" onClick={() => aller(position.chapitre - 1)} disabled={position.chapitre === 0} aria-label={textes.precedent}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="rounded-full"
+              onClick={() => aller(position.chapitre - 1)}
+              disabled={position.chapitre === 0}
+              aria-label={textes.precedent}
+            >
               <SkipBack aria-hidden />
             </Button>
             <Button size="icon" className="rounded-full" onClick={basculerLecture} aria-label={enLecture ? textes.pause : textes.lecture}>
               {enLecture ? <Pause aria-hidden /> : <Play aria-hidden />}
             </Button>
-            <Button variant="ghost" size="icon-sm" className="rounded-full" onClick={() => aller(position.chapitre + 1)} disabled={fin} aria-label={textes.suivant}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="rounded-full"
+              onClick={() => aller(position.chapitre + 1)}
+              disabled={fin}
+              aria-label={textes.suivant}
+            >
               <SkipForward aria-hidden />
             </Button>
             {sonDisponible && (
@@ -561,10 +662,12 @@ export function SalleCinema({
                       aria-current={actif ? "step" : undefined}
                       className={cn(
                         "flex w-44 flex-col gap-1 rounded-2xl border px-4 py-3 text-left transition-colors",
-                        actif ? "border-primary bg-primary/15" : "border-foreground/10 bg-card hover:border-primary/50"
+                        actif ? "border-primary bg-primary/15" : "border-foreground/10 bg-card hover:border-primary/50",
                       )}
                     >
-                      <span className={cn("text-etiquette font-bold uppercase tracking-wider", actif ? "text-lien" : "text-muted-foreground")}>
+                      <span
+                        className={cn("text-etiquette font-bold uppercase tracking-wider", actif ? "text-lien" : "text-muted-foreground")}
+                      >
                         {String(i + 1).padStart(2, "0")}
                         {s.periode && ` · ${s.periode}`}
                       </span>
@@ -601,7 +704,7 @@ export function SalleCinema({
                     aria-label={c ? `${textes.chapitre} ${i + 1} : ${c.annee}, ${c.titre}` : textes.fin}
                     className={cn(
                       "relative block h-20 w-28 overflow-hidden rounded-md border-2 transition-[opacity,transform] duration-300 sm:h-24 sm:w-36",
-                      actif ? "scale-105 border-primary opacity-100" : "border-transparent opacity-60 hover:opacity-100"
+                      actif ? "scale-105 border-primary opacity-100" : "border-transparent opacity-60 hover:opacity-100",
                     )}
                   >
                     {vignette ? (
@@ -610,7 +713,7 @@ export function SalleCinema({
                       <span
                         className={cn(
                           "flex h-full items-center justify-center bg-background px-2 text-center font-heading font-extrabold",
-                          c ? "text-h3" : "text-petit italic"
+                          c ? "text-h3" : "text-petit italic",
                         )}
                       >
                         {c ? c.annee : textes.fin}
@@ -634,7 +737,10 @@ export function SalleCinema({
             </h2>
             <ol className={cn("mt-6 grid gap-4", chapitre.details.length > 1 && "sm:grid-cols-2")}>
               {chapitre.details.map((d) => (
-                <li key={`${d.intitule}-${d.organisation}`} className="flex flex-col gap-2 rounded-2xl border border-foreground/10 border-l-4 border-l-primary bg-card p-5">
+                <li
+                  key={`${d.intitule}-${d.organisation}`}
+                  className="flex flex-col gap-2 rounded-2xl border border-foreground/10 border-l-4 border-l-primary bg-card p-5"
+                >
                   <p className="flex flex-wrap items-center gap-2 text-petit font-bold uppercase tracking-wider text-lien">
                     {d.periode}
                     {d.enCours && (
