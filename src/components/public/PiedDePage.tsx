@@ -28,8 +28,9 @@ export async function PiedDePage() {
   ];
   const lienClair = "text-pied-texte no-underline transition-colors hover:text-primary";
 
+  // max-lg:pb-24 : place pour le menu du bas sur mobile (MenuBasMobile)
   return (
-    <footer className="mt-auto bg-pied text-pied-texte">
+    <footer className="mt-auto bg-pied text-pied-texte max-lg:pb-24">
       <div className="conteneur grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4">
           <Logo nom={profil.nomLogo} href={accueil} image={profil.logo} className="text-2xl" />

@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { CarteProjet } from "@/components/public/CarteProjet";
+import { InclinaisonCarte } from "@/components/public/InclinaisonCarte";
 import { Section } from "@/components/public/Section";
 import { langueCourante, obtenirDictionnaire } from "@/i18n/dictionnaires";
 import { lireProjets } from "@/lib/data/contenu";
@@ -28,10 +30,12 @@ export async function Projets() {
       }
     >
       <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {liste.map((p) => {
+        {liste.map((p, i) => {
+          // --i : les cartes d'une même ligne apparaissent l'une après l'autre (cascade)
           return (
-            <li key={p.slug} className="apparition-defilement flex">
-              <CarteProjet
+            <li key={p.slug} className="apparition-defilement flex" style={{ "--i": i % 3 } as CSSProperties}>
+              <InclinaisonCarte>
+                <CarteProjet
                 libelles={libelles}
                 projet={{
                   titre: p.titre,
@@ -43,7 +47,8 @@ export async function Projets() {
                   lienDemo: p.lienDemo ?? undefined,
                   lienCode: p.lienCode ?? undefined,
                 }}
-              />
+                />
+              </InclinaisonCarte>
             </li>
           );
         })}

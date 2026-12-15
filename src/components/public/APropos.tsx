@@ -2,6 +2,7 @@ import { BookOpen, Dumbbell, Languages, Plane } from "lucide-react";
 import { BadgePortrait } from "@/components/public/BadgePortrait";
 import { Pastille } from "@/components/public/Pastille";
 import { Section } from "@/components/public/Section";
+import { TexteAllume } from "@/components/public/TexteAllume";
 import { langueCourante, obtenirDictionnaire } from "@/i18n/dictionnaires";
 import { lireAPropos, lireHero, lireProfil, lireReseaux } from "@/lib/data/contenu";
 import { cn } from "@/lib/utils";
@@ -46,10 +47,9 @@ export async function APropos() {
           </header>
 
           <div className="flex flex-col gap-4">
+            {/* Les paragraphes s'allument mot à mot pendant le défilement */}
             {t.paragraphes.map((p, i) => (
-              <p key={i} className={cn(i > 0 && "text-muted-foreground")}>
-                {p}
-              </p>
+              <TexteAllume key={i} nom={`a-propos-${i}`} texte={p} className={cn(i > 0 && "text-muted-foreground")} />
             ))}
           </div>
 

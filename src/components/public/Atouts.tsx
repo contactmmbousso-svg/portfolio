@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Compteur } from "@/components/public/Compteur";
 import { Section } from "@/components/public/Section";
 import { langueCourante } from "@/i18n/dictionnaires";
@@ -36,6 +37,7 @@ export async function Atouts() {
             return (
               <li
                 key={c.libelle}
+                style={{ "--i": i % 2 } as CSSProperties}
                 className={cn(
                   "flex flex-col gap-2 rounded-3xl border p-4 sm:p-6 lg:p-8",
                   accent ? "border-transparent bg-primary text-primary-foreground" : "bg-card",

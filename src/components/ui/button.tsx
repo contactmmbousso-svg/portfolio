@@ -7,17 +7,21 @@ import { Slot } from "radix-ui"
 // - forme pilule, hauteur 48 px pour les boutons d'action ;
 // - survol : légère montée (−2 px) ; clic : 98 % ; désactivé : opacité 50 % ;
 // - focus clavier : anneau orange 2 px (défini globalement dans globals.css).
+// Boutons « vivants » (principal et secondaire, validés le 2026-12-15, inspiration Blackbuur) :
+// au survol, un cercle se remplit depuis l'endroit où la souris est entrée (--x / --y, posés par
+// SourisBoutons.tsx ; sinon depuis le centre) et le libellé sort par le haut puis revient par le bas.
+const VIVANT =
+  "relative isolate overflow-hidden before:pointer-events-none before:absolute before:top-[var(--y,50%)] before:left-[var(--x,50%)] before:-z-10 before:size-3 before:-translate-1/2 before:scale-0 before:rounded-full before:transition-transform before:duration-500 before:ease-out hover:before:scale-[60]"
+
 const buttonVariants = cva(
   "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-[transform,background-color,border-color,color] duration-200 outline-none select-none hover:-translate-y-0.5 active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         // Principal : fond orange, texte encre (jamais de blanc sur l'orange)
-        default:
-          "bg-primary text-primary-foreground hover:bg-[color-mix(in_srgb,var(--primary),var(--encre)_12%)]",
+        default: `${VIVANT} bg-primary text-primary-foreground before:bg-[color-mix(in_srgb,var(--primary),var(--encre)_14%)]`,
         // Secondaire : contour 2 px orange, texte orange foncé, rempli d'orange au survol
-        outline:
-          "border-2 border-primary bg-transparent text-lien hover:bg-primary hover:text-primary-foreground",
+        outline: `${VIVANT} border-2 border-primary bg-transparent text-lien before:bg-primary hover:text-primary-foreground`,
         // Plein encre : réservé à l'espace Admin (interdit en aplat sur le site public)
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_srgb,var(--secondary),var(--primary)_15%)]",
@@ -45,17 +49,37 @@ const buttonVariants = cva(
   }
 )
 
+// Libellé animé des boutons vivants (voir VIVANT)
+function Libelle({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-2 group-hover/button:animate-[relancer-libelle_0.55s_cubic-bezier(0.2,0.9,0.3,1)]">
+      {children}
+    </span>
+  )
+}
+
 function Button({
   className,
   variant = "default",
   size = "default",
   asChild = false,
+  children,
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
   }) {
   const Comp = asChild ? Slot.Root : "button"
+
+  // Boutons vivants : on enveloppe le libellé (avec asChild, celui du lien reçu)
+  let contenu = children
+  if (variant === "default" || variant === "outline") {
+    if (asChild && React.isValidElement<{ children?: React.ReactNode }>(children)) {
+      contenu = React.cloneElement(children, undefined, <Libelle>{children.props.children}</Libelle>)
+    } else if (!asChild) {
+      contenu = <Libelle>{children}</Libelle>
+    }
+  }
 
   return (
     <Comp
@@ -64,7 +88,9 @@ function Button({
       data-size={size}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
-    />
+    >
+      {contenu}
+    </Comp>
   )
 }
 

@@ -1,6 +1,7 @@
 import { obtenirDictionnaire, langueCourante } from "@/i18n/dictionnaires";
 import { lireApparence, lireProfil } from "@/lib/data/contenu";
 import { BarreNavigation } from "./BarreNavigation";
+import { MenuBasMobile } from "./MenuBasMobile";
 
 // Partie serveur : prépare les textes dans la bonne langue, puis délègue
 // l'affichage interactif (menu mobile, thème, langue) à BarreNavigation.
@@ -10,6 +11,7 @@ export async function Navigation() {
   const [profil, apparence] = await Promise.all([lireProfil(langue), lireApparence()]);
 
   return (
+    <>
     <BarreNavigation
       langue={langue}
       nomLogo={profil.nomLogo}
@@ -34,5 +36,18 @@ export async function Navigation() {
         allerAuContenu: n.allerAuContenu,
       }}
     />
+    {/* Sur mobile : menu du bas avec icônes (5 raccourcis ; le reste reste dans le menu du haut) */}
+    <MenuBasMobile
+      langue={langue}
+      libelle={n.menuBas}
+      liens={[
+        { ancre: "accueil", libelle: n.accueil },
+        { ancre: "a-propos", libelle: n.aPropos },
+        { ancre: "projets", libelle: n.projets },
+        { ancre: "parcours", libelle: n.parcours },
+        { ancre: "contact", libelle: n.contact },
+      ]}
+    />
+    </>
   );
 }

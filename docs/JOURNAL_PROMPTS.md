@@ -756,6 +756,30 @@
 
 ---
 
+### Étape 17 decies — Animations inspirées de Blackbuur et menu du bas sur mobile
+- **Date :** 2026-12-15
+- **Prompts initiaux (résumés) :**
+  > Ajoute un peu d'animation, ça en manque. Le portfolio de Blackbuur a beaucoup d'animations, j'adore.
+  > Et pour la partie mobile, j'aime bien son menu en bas, avec les icônes.
+  > (Ensuite) Il a animé son menu quand on défile ; et tu as recopié son design, change un peu. Fais-moi ça.
+  > (Ensuite) Quand je clique sur une rubrique, la pastille orange doit s'y déplacer et on doit voir son nom en gros, comme pour Accueil.
+- **Résultat obtenu :**
+  1. Claude a étudié le site de Blackbuur (parallaxe, texte qui s'allume, boutons, cartes, chapitres épinglés, menu du bas), puis montré une démo de 5 animations à essayer ; Mame Bousso les a toutes validées.
+  2. « À propos » : les paragraphes s'allument mot à mot pendant le défilement (en CSS, sans JavaScript).
+  3. Boutons principal et secondaire : cercle de couleur qui part de la souris et libellé qui glisse.
+  4. Cartes de projets : légère inclinaison vers la souris.
+  5. Accueil : le contenu monte et s'efface en descendant, un halo orange grossit derrière.
+  6. Apparitions en cascade dans les grilles (projets, compétences, chiffres, classeurs, publicités).
+  7. Mobile : menu du bas flottant avec 5 raccourcis à icônes (Accueil, À propos, Projets, Parcours, Contact). Dessin propre au portfolio (différent de Blackbuur) : une seule pastille orange qui glisse sous la rubrique à l'écran, seule rubrique à afficher son nom ; le menu monte à l'arrivée, se resserre en descendant, montre l'avancée dans la page par un fin trait orange et s'efface quand le clavier est ouvert. Le petit lecteur vidéo flottant remonte au-dessus de ce menu.
+- **Problèmes rencontrés :** l'outil de mise en forme du code (Prettier) n'était plus disponible sur l'ordinateur → vérification faite avec TypeScript, le lint et la construction du site. La pastille orange restait sur « Accueil » : sa place était mesurée par rapport au mauvais repère → mesurée depuis le début de la liste, et la rubrique cliquée est gardée pendant que la page défile vers elle.
+- **Prompt amélioré :**
+  > Inspire-toi des animations de <site> sans le copier : montre-moi d'abord une démo à essayer, puis applique celles que je choisis. Respecte « réduire les animations » et vérifie sur mobile.
+- **Leçon :** une démo qu'on peut toucher vaut mieux qu'une description : on choisit une animation en la voyant bouger.
+- **Vérification :** `tsc --noEmit`, lint et `next build` réussis ; testé dans l'aperçu à 1280 px (texte qui s'allume, boutons, inclinaison, profondeur de l'accueil) et à 375 px en mode clair et sombre (menu du bas, rubrique active, pas de défilement horizontal).
+- **Commit :** `feat: animations inspirées de Blackbuur et menu du bas sur mobile`
+
+---
+
 ### Étape 17 nonies — Petit lecteur flottant pour les publicités
 - **Date :** 2026-12-08
 - **Prompt initial (résumé) :**

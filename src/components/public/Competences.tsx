@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Clapperboard, Megaphone, MessagesSquare, Palette, SquareKanban, Workflow } from "lucide-react";
 import { Pastille } from "@/components/public/Pastille";
 import { Section } from "@/components/public/Section";
@@ -44,6 +45,7 @@ export async function Competences() {
           return (
             <li
               key={c.titre}
+              style={{ "--i": i % 2 } as CSSProperties}
               className={cn(
                 "flex flex-col gap-6 rounded-3xl border p-6 transition-shadow lg:p-8",
                 accent

@@ -10,7 +10,9 @@ const apparition = "animate-in fade-in slide-in-from-bottom-4 fill-mode-both dur
 
 // Section 1 — Hero (REGLES_DESIGN.md) : une seule colonne centrée (inspiration portfolio Montana),
 // pour un accueil aéré. Le badge avec la photo est dans la section « À propos ».
-// Derrière les textes : l'encre orange qui suit la souris (EncreSouris).
+// Derrière les textes : l'encre orange qui suit la souris (EncreSouris) et un halo orange.
+// Profondeur (inspiration Blackbuur) : en descendant, le contenu monte et s'efface pendant que
+// le halo grossit (animations liées au défilement, en CSS : profondeur-accueil / profondeur-halo).
 export async function Hero() {
   const langue = await langueCourante();
   const [{ t }, { cv }] = await Promise.all([lireHero(langue), lireProfil(langue)]);
@@ -18,8 +20,12 @@ export async function Hero() {
 
   return (
     <section id="accueil" className="relative overflow-x-clip">
+      <div
+        aria-hidden
+        className="profondeur-halo pointer-events-none absolute top-1/2 left-1/2 size-[min(42rem,120vw)] -translate-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--primary),transparent_82%),transparent_65%)]"
+      />
       <EncreSouris />
-      <div className="conteneur relative flex flex-col items-center justify-center gap-6 py-16 text-center lg:min-h-[calc(100svh-5rem)]">
+      <div className="profondeur-accueil conteneur relative flex flex-col items-center justify-center gap-6 py-16 text-center lg:min-h-[calc(100svh-5rem)]">
         <p className={`${apparition} inline-flex items-center gap-2 rounded-full border px-4 py-2 text-petit font-medium`}>
           <span className="relative flex size-2.5">
             <span aria-hidden className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />

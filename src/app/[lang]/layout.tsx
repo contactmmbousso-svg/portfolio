@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EcranChargement } from "@/components/public/EcranChargement";
 import { Navigation } from "@/components/public/Navigation";
 import { PiedDePage } from "@/components/public/PiedDePage";
+import { SourisBoutons } from "@/components/public/SourisBoutons";
 import { TransitionPages } from "@/components/public/TransitionPages";
 import { StyleApparence } from "@/components/StyleApparence";
 import { langueCourante, obtenirDictionnaire } from "@/i18n/dictionnaires";
@@ -51,6 +52,7 @@ export default async function RacinePublique({ children }: LayoutProps<"/[lang]"
       <body className="min-h-full flex flex-col">
         <EcranChargement nom={profil.nomLogo} sousTitre={chargement.sousTitre} texte={chargement.texte} />
         <TransitionPages nom={profil.nomLogo} accueil={d.navigation.accueil} />
+        <SourisBoutons />
         <Navigation />
         {/* Décalage pour la barre de navigation fixe (64 px mobile, 80 px ordinateur) */}
         <main id="contenu" className="flex-1 pt-16 lg:pt-20">

@@ -75,11 +75,11 @@ export function GalerieCreations({
     <div className="flex flex-col gap-10">
       {/* Les classeurs */}
       <ul aria-label={libelles.filtres} className="grid grid-cols-3 gap-3 pt-8 sm:gap-6 sm:pt-10">
-        {classeurs.map(({ categorie, cartes: contenu }) => {
+        {classeurs.map(({ categorie, cartes: contenu }, rang) => {
           const actif = classeur === categorie;
           const apercus = contenu.slice(0, 3);
           return (
-            <li key={categorie} className="apparition-defilement">
+            <li key={categorie} className="apparition-defilement" style={{ "--i": rang } as CSSProperties}>
               <button
                 type="button"
                 aria-expanded={actif}

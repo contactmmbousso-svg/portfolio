@@ -418,7 +418,7 @@
   animation: apparaitre-mot 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Apparition douce vers le haut au défilement (section 7). Animation liée au défilement,
+/* Apparition douce vers le haut au défilement (section 7), en cascade grâce à --i. Animation liée au défilement,
    sans JavaScript : l'élément apparaît pendant qu'il entre à l'écran. Les navigateurs qui ne
    connaissent pas encore cette fonction affichent simplement le contenu, sans animation.
    Désactivée avec « réduire les animations ». */
@@ -437,7 +437,8 @@
     @supports (animation-timeline: view()) {
       animation: apparaitre-defilement linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 70%;
+      /* --i : rang de l'élément dans sa ligne (0, 1, 2…) → apparition en cascade, l'une après l'autre */
+      animation-range: entry calc(var(--i, 0) * 12%) entry calc(70% + var(--i, 0) * 12%);
     }
   }
 }
@@ -564,5 +565,101 @@ html[data-sans-chargement] .ecran-chargement {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Animations inspirées du portfolio Blackbuur (validées le 2026-12-15) ===== */
+
+/* 1. Texte qui s'allume mot à mot pendant le défilement (À propos).
+   --frise : nom de la frise du paragraphe ; --debut / --fin : moment où le mot s'allume. */
+@keyframes allumer-mot {
+  from {
+    opacity: 0.18;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@utility mot-allume {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: allumer-mot linear both;
+      animation-timeline: var(--frise);
+      animation-range: cover var(--debut) cover var(--fin);
+    }
+  }
+}
+
+/* 2. Boutons vivants : le libellé sort par le haut et revient par le bas au survol */
+@keyframes relancer-libelle {
+  0% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-160%);
+  }
+  46% {
+    transform: translateY(160%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* 4. Profondeur de l'accueil : en descendant, le contenu monte et s'efface, le halo grossit */
+@keyframes quitter-accueil {
+  to {
+    transform: translateY(-12vh) scale(0.96);
+    opacity: 0.1;
+  }
+}
+@keyframes grossir-halo {
+  to {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0.35;
+  }
+}
+@utility profondeur-accueil {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      animation: quitter-accueil linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 85vh;
+    }
+  }
+}
+@utility profondeur-halo {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      animation: grossir-halo linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 85vh;
+    }
+  }
+}
+
+/* Menu du bas sur mobile : il monte depuis le bas à l'arrivée ; le trait orange suit l'avancée dans la page */
+@keyframes arriver-menu-bas {
+  from {
+    transform: translateY(140%);
+    opacity: 0;
+  }
+}
+@utility animer-arrivee-menu-bas {
+  animation: arriver-menu-bas 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+@keyframes progresser {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@utility progression-menu-bas {
+  transform: scaleX(0);
+  @supports (animation-timeline: scroll()) {
+    animation: progresser linear both;
+    animation-timeline: scroll(root);
   }
 }

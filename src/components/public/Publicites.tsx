@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { LecteurPublicite } from "@/components/public/LecteurPublicite";
 import { Section } from "@/components/public/Section";
 import { langueCourante } from "@/i18n/dictionnaires";
@@ -23,7 +24,7 @@ export async function Publicites() {
     >
       <ul className="grid items-start gap-6 md:grid-cols-2">
         {liste.map((p, i) => (
-          <li key={p.id} className="apparition-defilement flex flex-col overflow-hidden rounded-3xl border bg-background">
+          <li key={p.id} style={{ "--i": i % 2 } as CSSProperties} className="apparition-defilement flex flex-col overflow-hidden rounded-3xl border bg-background">
             <LecteurPublicite
               video={p.video}
               apercu={p.apercu}

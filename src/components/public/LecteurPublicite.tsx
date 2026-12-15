@@ -123,7 +123,7 @@ export function LecteurPublicite({
               grand
                 ? "animer-fondu-video inset-0 flex flex-col items-center justify-center gap-4 bg-secondary/90 p-4 backdrop-blur-sm sm:p-10"
                 : cn(
-                    "animer-mini-video right-4 bottom-4 flex flex-col gap-2 rounded-2xl bg-secondary p-2 shadow-2xl",
+                    "animer-mini-video right-4 bottom-24 lg:bottom-4 flex flex-col gap-2 rounded-2xl bg-secondary p-2 shadow-2xl",
                     portrait ? "w-40 sm:w-48" : "w-64 sm:w-80",
                   ),
             )}
